@@ -72,6 +72,7 @@ input[dir=ltr]{text-align:left}
 <header class="hd"><div class="top"><b>لوحة تحكم الموقع</b><span class="dirty" id="dirty" hidden>غير منشور</span><a href="visitors.html" target="_blank">👥 الزوار</a><a href="tanourko-links.html" target="_blank">فتح الموقع</a><button class="lnk" id="logout" type="button">خروج</button></div>
 <nav class="tabs" role="tablist" id="tabs">
   <button class="tab" role="tab" data-t="celebs" aria-selected="true">⭐ المشاهير</button>
+  <button class="tab" role="tab" data-t="reviews" aria-selected="false">💬 آراء جوجل</button>
   <button class="tab" role="tab" data-t="links" aria-selected="false">🔗 الأزرار والروابط</button>
   <button class="tab" role="tab" data-t="promos" aria-selected="false">📣 الإعلانات</button>
   <button class="tab" role="tab" data-t="general" aria-selected="false">✏️ النصوص العامة</button>
@@ -100,6 +101,7 @@ var DEFAULT={v:1,savedAt:0,
     celebTitle_ar:'⭐ تعاوننا مع المشاهير',celebTitle_en:'⭐ Our Celebrity Collabs',
     loyalty:{show:true,ar:'بطاقة ولاء: 4 وجبات والخامسة مجانًا 🎁',en:'Loyalty Card: 4 meals & the 5th free 🎁',url:'tanourko-loyalty.html'}},
   celebs:[{id:'c1',show:true,name_ar:'عائشة الكتبي',name_en:'Aysha Al Ketbi',desc_ar:'',desc_en:'',platform:'snapchat',url:'',avatar:'',media:[]}],
+  reviews:{show:true,btn_ar:'',btn_en:'',title_ar:'',title_en:'',write_url:'',map_url:'',media:[]},
   promos:[{id:'p1',show:true,img:'hamad.png.jpg',ar:'شاهد إعلان حمد سعيد رغش الشامسي',en:"Watch Hamad Saeed Al Shamsi's Ad",url:'https://www.instagram.com/reel/DdZj_vSqUeL/'}],
   links:[
     {id:'l1',k:'menu',show:true,icon:'📋',ar:'قائمة طعام',en:'Menu',url:'menu.html'},
@@ -129,6 +131,7 @@ function normalize(d){
   o.settings.loyalty=Object.assign(clone(DEFAULT.settings.loyalty),(d.settings||{}).loyalty||{});
   ['celebs','promos','links'].forEach(function(k){if(Array.isArray(d[k]))o[k]=d[k]});
   o.celebs.forEach(function(c){c.media=c.media||[]});
+  o.reviews=Object.assign(clone(DEFAULT.reviews),d.reviews||{});if(!Array.isArray(o.reviews.media))o.reviews.media=[];
   return o;
 }
 
@@ -205,6 +208,26 @@ async function uploadFile(file,kind){
   if(r.error)throw r.error;
   return sb.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
 }
+/* صورة غلاف للفيديو (أول لقطة) حتى تظهر قبل التشغيل */
+function videoPoster(file){
+  return new Promise(function(res){
+    var v=document.createElement('video'),u=URL.createObjectURL(file),done=false;
+    var fin=function(b){if(done)return;done=true;URL.revokeObjectURL(u);res(b)};
+    setTimeout(function(){fin(null)},8000);
+    v.muted=true;v.playsInline=true;v.preload='auto';v.src=u;
+    v.onloadeddata=function(){try{v.currentTime=Math.min(0.5,(v.duration||1)/2)}catch(e){fin(null)}};
+    v.onseeked=function(){try{var k=Math.min(1,900/Math.max(v.videoWidth,v.videoHeight));var c=document.createElement('canvas');
+      c.width=Math.round(v.videoWidth*k);c.height=Math.round(v.videoHeight*k);c.getContext('2d').drawImage(v,0,0,c.width,c.height);
+      c.toBlob(function(b){fin(b)},'image/jpeg',0.8)}catch(e){fin(null)}};
+    v.onerror=function(){fin(null)};
+  });
+}
+async function uploadPoster(file){
+  try{var b=await videoPoster(file);if(!b)return '';
+    var path='site/reviews/'+Date.now()+'-'+Math.random().toString(36).slice(2,8)+'-poster.jpg';
+    var r=await sb.storage.from(BUCKET).upload(path,b,{contentType:'image/jpeg',cacheControl:'31536000'});if(r.error)return '';
+    return sb.storage.from(BUCKET).getPublicUrl(path).data.publicUrl}catch(e){return ''}
+}
 /* ---------- render ---------- */
 Array.prototype.forEach.call(document.querySelectorAll('.tab'),function(t){
   t.onclick=function(){tab=t.getAttribute('data-t');Array.prototype.forEach.call(document.querySelectorAll('.tab'),function(x){x.setAttribute('aria-selected',x===t)});render();window.scrollTo(0,0)};
@@ -241,6 +264,18 @@ function render(){
         }).join('')+'</div></div>';
     });
     h+='<button class="add" data-a="add" data-l="celebs">+ إضافة مشهور جديد</button>';
+  }else if(tab==='reviews'){
+    var R=S.reviews;
+    h+='<p class="hint">صوّر آراء الزبائن من جوجل ماب (سكرين شوت) أو سجّل فيديو، وارفعها هنا. تظهر في الموقع كزر «آراء زبائننا على جوجل ماب» ⭐، ولما الزبون يضغط عليه تفتح كل الصور والفيديوهات. الزر يختفي تلقائياً إذا ما في ملفات.</p>';
+    h+='<div class="card'+(R.show===false?' off':'')+'"><div class="card-h"><span class="ttl">💬 زر آراء الزبائن</span><label class="sw"><input type="checkbox" data-p="reviews.show"'+(R.show!==false?' checked':'')+'> ظاهر</label></div>'+
+      '<div class="grid">'+fld('نص الزر (عربي) — اختياري','reviews.btn_ar',R.btn_ar,{ph:'آراء زبائننا على جوجل ماب'})+fld('نص الزر (English) — اختياري','reviews.btn_en',R.btn_en,{ltr:1,ph:"Our Customers' Google Maps Reviews"})+
+      fld('عنوان النافذة (عربي) — اختياري','reviews.title_ar',R.title_ar,{ph:'آراء زبائننا'})+fld('عنوان النافذة (English) — اختياري','reviews.title_en',R.title_en,{ltr:1,ph:'What our customers say'})+
+      '</div><div class="row"><button class="btn primary" data-a="rvmedia">➕ إضافة صور / فيديو</button><span class="prog" id="rvprog"></span></div>'+
+      '<p class="hint" style="margin:8px 0 0">'+R.media.length+' ملف — الترتيب هنا هو نفس ترتيبها في الموقع. زر ‹› يقدّم الملف خطوة.</p>'+
+      '<div class="media">'+R.media.map(function(m,j){
+        return '<div class="mi">'+(m.t==='video'?'<video src="'+esc(m.u)+'#t=0.5" muted playsinline preload="metadata"'+(m.poster?' poster="'+esc(m.poster)+'"':'')+'></video><span class="tg">🎬 فيديو</span>':'<img alt="" loading="lazy" src="'+esc(m.u)+'">')+
+          '<div class="ctl"><button data-a="rvup" data-j="'+j+'" aria-label="قبل">‹›</button><button data-a="rvdel" data-j="'+j+'" aria-label="حذف">🗑️</button></div></div>';
+      }).join('')+'</div></div>';
   }else if(tab==='links'){
     h+='<p class="hint">كل أزرار الصفحة. تقدر تعدل الاسم والرابط، تخفي أو تحذف، ترتب بالأسهم، أو تضيف زر جديد. الأيقونة: اكتب إيموجي (مثل 🎉) أو اختر شعار جاهز.</p>';
     S.links.forEach(function(l,i){
@@ -323,6 +358,21 @@ $('main').addEventListener('click',async function(e){
       if(failed.length)toast('⚠️ تم رفع '+done+'، وفشل: '+failed.join(' | '),7000);
       else toast('✅ تم رفع '+done+' — اضغط «حفظ ونشر»');
     }
+    else if(a==='rvmedia'){
+      var rf=await pickFile('image/*,video/*',true);if(!rf.length)return;
+      var rd=0,rfail=[];
+      for(var q=0;q<rf.length;q++){
+        var isV=/^video\//.test(rf[q].type),rp=$('rvprog');if(rp)rp.textContent='جارٍ الرفع '+(q+1)+' من '+rf.length+'…'+(isV?' (الفيديو ياخذ وقت)':'');
+        try{var ru=await uploadFile(rf[q],'reviews');var it2={t:isV?'video':'img',u:ru};if(isV){var po=await uploadPoster(rf[q]);if(po)it2.poster=po}
+          S.reviews.media.push(it2);rd++;setDirty(true)}
+        catch(err){rfail.push(rf[q].name+': '+(err.message||err))}
+      }
+      render();
+      if(rfail.length)toast('⚠️ تم رفع '+rd+'، وفشل: '+rfail.join(' | '),7000);
+      else toast('✅ تم رفع '+rd+' — اضغط «حفظ ونشر»');
+    }
+    else if(a==='rvdel'){if(!confirm('حذف هذا الملف؟'))return;S.reviews.media.splice(j,1);setDirty(true);render()}
+    else if(a==='rvup'){var rm=S.reviews.media;if(j<=0)return;var y=rm[j];rm[j]=rm[j-1];rm[j-1]=y;setDirty(true);render()}
     else if(a==='mdel'){if(!confirm('حذف هذا الملف؟'))return;S.celebs[i].media.splice(j,1);setDirty(true);render()}
     else if(a==='mup'){var md=S.celebs[i].media;if(j<=0)return;var x=md[j];md[j]=md[j-1];md[j-1]=x;setDirty(true);render()}
   }catch(err){toast('❌ '+(err.message||err),6000);render()}
