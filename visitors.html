@@ -70,6 +70,46 @@ main{max-width:900px;margin:0 auto;padding:14px 16px 40px}
 .foot label{display:inline-flex;gap:6px;align-items:center;cursor:pointer;font-weight:700}
 .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;z-index:3000;max-width:calc(100% - 32px);text-align:center}
 .toast.on{opacity:1}
+/* ---- تقارير PDF ---- */
+.repbar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:8px 10px;margin-bottom:12px}
+.repbar b{font-size:14px;margin-inline-end:4px}
+.repbar .btn{padding:7px 12px;font-size:14px}
+.rdlg{position:fixed;inset:0;z-index:2500;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+.rdlg[hidden]{display:none}
+.rdlg .bx{background:var(--surface);color:var(--ink);border-radius:18px;padding:20px 18px;width:100%;max-width:380px;text-align:center}
+.rdlg h3{margin:0 0 4px;font-size:18px}.rdlg p{margin:0 0 14px;color:var(--muted);font-size:13.5px;word-break:break-all}
+.rdlg .row{display:grid;gap:8px}.rdlg .btn{padding:12px;font-size:16px}
+/* محتوى التقرير (يُرسم خارج الشاشة ثم يتحول PDF) — ألوان ثابتة فاتحة */
+#rpRoot{position:fixed;top:0;left:-10000px;width:794px;background:#fff;color:#2b1a10;font-family:'Tajawal',system-ui,sans-serif;direction:rtl;font-size:15px;line-height:1.5}
+.rp-sec{padding:10px 34px;background:#fff}
+.rp-hd{display:flex;align-items:center;gap:16px;border-bottom:3px solid #d9691f;padding:26px 34px 16px}
+.rp-hd img{width:76px;height:76px;object-fit:cover;border-radius:16px}
+.rp-hd h1{margin:0;font-size:26px;font-weight:800}.rp-hd p{margin:2px 0 0;color:#7a6a5e;font-size:14px}
+.rp-k{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.rp-k div{border:1px solid #e5dacd;border-radius:12px;padding:10px 12px;background:#fbf6ef}
+.rp-k b{display:block;font-size:26px;font-weight:800;line-height:1.15}
+.rp-k span{display:block;color:#7a6a5e;font-size:13px;font-weight:700}
+.rp-k em{display:block;font-style:normal;font-size:12.5px;font-weight:700;margin-top:2px}
+.rp-up{color:#1e8e3e}.rp-dn{color:#c0392b}.rp-eq{color:#7a6a5e}
+.rp-h{font-size:17px;font-weight:800;margin:6px 0 8px;padding-bottom:4px;border-bottom:1px solid #e5dacd}
+.rp-c2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.rp-b{list-style:none;margin:0;padding:0}
+.rp-b li{display:flex;align-items:center;gap:8px;font-size:13.5px;padding:3px 0}
+.rp-b .nm{flex:0 0 46%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rp-b .tr{flex:1;height:10px;background:#f3ece3;border-radius:5px;overflow:hidden}
+.rp-b .tr i{display:block;height:100%;background:#d9691f;border-radius:5px}
+.rp-b .n{flex:0 0 44px;text-align:left;font-weight:800}
+.rp-none{color:#7a6a5e;font-size:13.5px;padding:4px 0}
+.rp-ch{display:flex;align-items:flex-end;gap:3px;height:150px;padding-top:16px}
+.rp-ch div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:2px}
+.rp-ch i{display:block;width:100%;max-width:26px;background:#d9691f;border-radius:3px 3px 0 0;min-height:1px}
+.rp-ch b{font-size:10px}.rp-ch small{font-size:9.5px;color:#7a6a5e;white-space:nowrap;height:13px}
+.rp-t{width:100%;border-collapse:collapse;font-size:12.5px}
+.rp-t th{background:#2b1a10;color:#fff;font-weight:700;padding:6px 8px;text-align:right}
+.rp-t td{padding:5px 8px;border-bottom:1px solid #eee3d6}
+.rp-t tr:nth-child(even) td{background:#fbf6ef}
+.rp-conv{font-size:15px;margin:8px 0 0}.rp-conv b{color:#1e8e3e;font-size:19px}
+.rp-ft{padding:14px 34px 26px;color:#7a6a5e;font-size:12px;text-align:center}
 .chats{display:grid;gap:6px}
 .cv{border:1px solid var(--line);border-radius:12px;background:var(--soft)}
 .cv summary{cursor:pointer;list-style:none;padding:9px 11px;display:grid;grid-template-columns:1fr auto;gap:2px 8px}
@@ -105,6 +145,11 @@ main{max-width:900px;margin:0 auto;padding:14px 16px 40px}
     <button class="chip" data-r="30" aria-pressed="false">آخر 30 يوم</button>
     <button class="chip" data-r="90" aria-pressed="false">آخر 90 يوم</button>
   </div>
+  <div class="repbar" role="group" aria-label="تقرير PDF"><b>📄 تقرير PDF:</b>
+    <button class="btn" type="button" data-rep="today">يومي</button>
+    <button class="btn" type="button" data-rep="7">أسبوعي</button>
+    <button class="btn" type="button" data-rep="30">شهري</button>
+  </div>
   <div id="body"><div class="empty">جارٍ التحميل…</div></div>
   <div class="foot">
     <label><input type="checkbox" id="notrack"> لا تحسب زياراتي من هذا الجهاز</label>
@@ -113,6 +158,12 @@ main{max-width:900px;margin:0 auto;padding:14px 16px 40px}
   </div>
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="rdlg" id="repDlg" hidden><div class="bx" role="dialog" aria-modal="true" aria-labelledby="repT">
+  <h3 id="repT">✅ التقرير جاهز</h3><p id="repName"></p>
+  <div class="row"><button class="btn primary" id="repShare" type="button">📤 إرسال (واتساب، إيميل…)</button>
+  <button class="btn" id="repDl" type="button">⬇️ تنزيل الملف</button><button class="btn" id="repClose" type="button">إغلاق</button></div>
+</div></div>
+<div id="rpRoot" aria-hidden="true"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.79.0/dist/umd/supabase.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
@@ -389,6 +440,132 @@ function render(liveCount){
   bindChatCard();
   drawMap();
 }
+
+/* ================= تقارير PDF (يومي / أسبوعي / شهري) ================= */
+var REP_NAMES={today:['يومي','daily','اليوم','أمس'],'7':['أسبوعي','weekly','آخر 7 أيام','الأسبوع اللي قبله'],'30':['شهري','monthly','آخر 30 يوم','الشهر اللي قبله']};
+function loadLib(src,test){
+  return new Promise(function(res,rej){if(test())return res();var s=document.createElement('script');s.src=src;s.onload=function(){test()?res():rej(new Error('lib'))};s.onerror=function(){rej(new Error('تعذر تحميل أداة PDF — تأكد من الإنترنت'))};document.head.appendChild(s)});
+}
+function repPeriod(kind){
+  var now=new Date(),st=new Date();st.setHours(0,0,0,0);var ps,pe;
+  if(kind==='today'){ps=new Date(st);ps.setDate(ps.getDate()-1);pe=new Date(now.getTime()-864e5)}
+  else{var n=+kind;st.setDate(st.getDate()-(n-1));ps=new Date(st);ps.setDate(ps.getDate()-n);pe=new Date(st)}
+  return {start:st,end:now,pstart:ps,pend:pe};
+}
+function stats(list){
+  var v=list.filter(function(r){return !isClick(r)}),c=list.filter(isClick);
+  var people=new Set(v.map(function(r){return r.visitor})).size;
+  var contact=new Set(c.filter(function(r){return CONTACT[clickName(r)]}).map(function(r){return r.visitor})).size;
+  return {v:v,c:c,people:people,visits:v.length,contact:contact,
+    countries:count(function(r){return r.country_code||r.country||null},v).length,
+    cities:count(function(r){return r.city?(r.city+'|'+(r.country_code||'')):null},v).length};
+}
+function delta(a,b,lbl){
+  if(!b&&!a)return '<em class="rp-eq">— نفس '+lbl+'</em>';
+  if(!b)return '<em class="rp-up">▲ جديد مقارنة بـ'+lbl+'</em>';
+  var p=Math.round((a-b)/b*100);
+  return p>0?'<em class="rp-up">▲ '+p+'% عن '+lbl+'</em>':p<0?'<em class="rp-dn">▼ '+Math.abs(p)+'% عن '+lbl+'</em>':'<em class="rp-eq">= نفس '+lbl+'</em>';
+}
+function rbars(list,label,limit){
+  if(!list.length)return '<div class="rp-none">ما في بيانات</div>';
+  var mx=list[0].n;
+  return '<ul class="rp-b">'+list.slice(0,limit||10).map(function(o){
+    return '<li><span class="nm">'+label(o)+'</span><span class="tr"><i style="width:'+Math.max(2,o.n/mx*100).toFixed(1)+'%"></i></span><span class="n">'+num(o.n)+'</span></li>'}).join('')+'</ul>';
+}
+function rchart(kind,v,P){
+  var cols=[];
+  if(kind==='today'){
+    var hrs=new Array(24).fill(0);v.forEach(function(r){hrs[new Date(r.created_at).getHours()]++});
+    cols=hrs.map(function(n,h){return [n,h%2===0?h+':00':'']});
+  }else{
+    var n=+kind,cnt={},keys=[];
+    for(var i=0;i<n;i++){var x=new Date(P.start);x.setDate(x.getDate()+i);keys.push(x);cnt[x.toDateString()]=0}
+    v.forEach(function(r){var k=new Date(r.created_at).toDateString();if(k in cnt)cnt[k]++});
+    var every=n>7?3:1;
+    cols=keys.map(function(x,i){return [cnt[x.toDateString()],i%every===0?x.getDate()+'/'+(x.getMonth()+1):'']});
+  }
+  var mx=Math.max.apply(null,cols.map(function(c){return c[0]}))||1;
+  return '<div class="rp-ch">'+cols.map(function(c){return '<div><b>'+(c[0]||'')+'</b><i style="height:'+(c[0]/mx*100)+'%"></i><small>'+c[1]+'</small></div>'}).join('')+'</div>';
+}
+function fdate(d,t){return d.toLocaleDateString('ar-AE',{weekday:t?undefined:'long',day:'numeric',month:'long',year:'numeric'})}
+function buildReport(kind,all,P){
+  var cur=all.filter(function(r){var t=new Date(r.created_at);return t>=P.start&&t<=P.end});
+  var prev=all.filter(function(r){var t=new Date(r.created_at);return t>=P.pstart&&t<P.pend});
+  var A=stats(cur),B=stats(prev),N=REP_NAMES[kind],pl=N[3];
+  var rate=A.people?Math.round(A.contact/A.people*1000)/10:0;
+  var per=kind==='today'?fdate(P.start)+' (حتى '+P.end.toLocaleTimeString('ar-AE',{hour:'numeric',minute:'2-digit'})+')':'من '+fdate(P.start,1)+' إلى '+fdate(P.end,1);
+  var secs=[];
+  secs.push('<div class="rp-hd"><img src="icon-192.png" alt=""><div><h1>تقرير زوار موقع تنوركو — '+N[0]+'</h1><p>'+esc(per)+'</p><p>أُنشئ في '+esc(new Date().toLocaleString('ar-AE',{day:'numeric',month:'long',year:'numeric',hour:'numeric',minute:'2-digit'}))+'</p></div></div>');
+  secs.push('<div class="rp-sec"><div class="rp-h">📊 الملخص</div><div class="rp-k">'+
+    '<div><b>'+num(A.people)+'</b><span>زوار مختلفين</span>'+delta(A.people,B.people,pl)+'</div>'+
+    '<div><b>'+num(A.visits)+'</b><span>عدد الزيارات</span>'+delta(A.visits,B.visits,pl)+'</div>'+
+    '<div><b>'+num(A.contact)+'</b><span>تواصلوا (واتساب/طلب/اتصال)</span>'+delta(A.contact,B.contact,pl)+'</div>'+
+    '<div><b>'+num(A.countries)+' / '+num(A.cities)+'</b><span>دول / مدن</span></div></div>'+
+    '<p class="rp-conv">من كل 100 زائر، <b>'+rate+'</b> تواصلوا مع المطعم.</p></div>');
+  var byT={};A.c.forEach(function(r){var k=clickName(r);byT[k]=(byT[k]||0)+1});
+  secs.push('<div class="rp-sec"><div class="rp-h">💬 الضغطات اللي تجيب طلبات</div><div class="rp-k">'+
+    ['whatsapp','order','call','map'].map(function(k){return '<div><b>'+num(byT[k]||0)+'</b><span>'+CLICKS[k]+'</span></div>'}).join('')+'</div></div>');
+  secs.push('<div class="rp-sec"><div class="rp-h">📈 '+(kind==='today'?'الزيارات حسب الساعة':'الزيارات حسب اليوم')+'</div>'+rchart(kind,A.v,P)+'</div>');
+  secs.push('<div class="rp-sec rp-c2"><div><div class="rp-h">🌍 الدول</div>'+rbars(count(function(r){return r.country_code||r.country||null},A.v),function(o){return flag(o.r.country_code)+' '+esc(countryName(o.r))})+'</div>'+
+    '<div><div class="rp-h">🏙️ المدن</div>'+rbars(count(function(r){return r.city?(r.city+'|'+(r.country_code||'')):null},A.v),function(o){return flag(o.r.country_code)+' '+esc(o.r.city)})+'</div></div>');
+  secs.push('<div class="rp-sec rp-c2"><div><div class="rp-h">🧭 من وين جاو</div>'+rbars(count(function(r){return r.source},A.v),function(o){return esc(sourceName(o.k))})+'</div>'+
+    '<div><div class="rp-h">📄 الصفحات</div>'+rbars(count(function(r){return r.page},A.v),function(o){return esc(pageName(o.k))})+'</div></div>');
+  secs.push('<div class="rp-sec rp-c2"><div><div class="rp-h">📱 الأجهزة</div>'+rbars(count(function(r){return r.device},A.v),function(o){return esc(DEVICES[o.k]||o.k)})+'</div>'+
+    '<div><div class="rp-h">👆 كل الضغطات</div>'+rbars(count(clickName,A.c),function(o){return esc(CLICKS[o.k]||o.k)},12)+'</div></div>');
+  var recent=cur.slice(0,kind==='today'?60:40);
+  for(var i=0;i<recent.length;i+=20){
+    secs.push('<div class="rp-sec">'+(i===0?'<div class="rp-h">🕒 آخر الزيارات والضغطات</div>':'')+'<table class="rp-t"><thead><tr><th>الوقت</th><th>المكان</th><th>الصفحة / الضغطة</th><th>الجهاز</th><th>من وين</th></tr></thead><tbody>'+
+      recent.slice(i,i+20).map(function(r){var c=isClick(r),p=[r.city,countryName(r)].filter(Boolean).join('، ');
+        return '<tr><td>'+esc(new Date(r.created_at).toLocaleString('ar-AE',kind==='today'?{hour:'numeric',minute:'2-digit'}:{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}))+'</td><td>'+flag(r.country_code)+' '+esc(p)+'</td><td>'+(c?'<b>'+esc(CLICKS[clickName(r)]||clickName(r))+'</b>':esc(pageName(r.page)))+'</td><td>'+esc(DEVICES[r.device]||r.device||'')+'</td><td>'+esc(sourceName(r.source))+'</td></tr>'}).join('')+'</tbody></table></div>');
+  }
+  if(!recent.length)secs.push('<div class="rp-sec"><div class="rp-none">ما في زيارات في هذي الفترة.</div></div>');
+  secs.push('<div class="rp-ft">تقرير تلقائي من صفحة «زوار الموقع» — مطعم ومطبخ تنوركو · العين</div>');
+  return {html:secs.join(''),A:A};
+}
+var repFile=null,repBusy=false;
+async function makeReport(kind,btn){
+  if(repBusy)return;repBusy=true;var old=btn.textContent;btn.disabled=true;btn.textContent='⏳ جارٍ التجهيز…';
+  try{
+    await Promise.all([
+      loadLib('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js',function(){return !!window.html2canvas}),
+      loadLib('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js',function(){return !!(window.jspdf&&window.jspdf.jsPDF)})]);
+    var P=repPeriod(kind),all=await fetchAll(P.pstart);
+    var R=buildReport(kind,all,P),root=$('rpRoot');root.innerHTML=R.html;
+    if(document.fonts&&document.fonts.ready)await document.fonts.ready;
+    await Promise.all(Array.prototype.map.call(root.querySelectorAll('img'),function(im){return im.complete?0:new Promise(function(r){im.onload=im.onerror=r})}));
+    var pdf=new window.jspdf.jsPDF({unit:'pt',format:'a4',compress:true}),PW=595.28,PH=841.89,M=20,W=PW-2*M,y=M,k=W/794;
+    var els=root.children;
+    for(var i=0;i<els.length;i++){
+      var cv=await window.html2canvas(els[i],{scale:2,backgroundColor:'#ffffff',useCORS:true,logging:false});
+      var h=cv.height/2*k;
+      if(y+h>PH-M-14&&y>M){pdf.addPage();y=M}
+      pdf.addImage(cv.toDataURL('image/jpeg',0.92),'JPEG',M,y,W,h);y+=h;
+    }
+    var np=pdf.getNumberOfPages();
+    for(var p=1;p<=np;p++){pdf.setPage(p);pdf.setFontSize(9);pdf.setTextColor(150);pdf.text(p+' / '+np,PW/2,PH-12,{align:'center'})}
+    root.innerHTML='';
+    var d=new Date(),ds=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+    var name='tanourko-visitors-'+REP_NAMES[kind][1]+'-'+ds+'.pdf';
+    var blob=pdf.output('blob');
+    repFile={blob:blob,name:name,title:'تقرير زوار تنوركو — '+REP_NAMES[kind][0],text:'تقرير زوار موقع تنوركو ('+REP_NAMES[kind][2]+'): '+num(R.A.people)+' زائر، '+num(R.A.visits)+' زيارة، '+num(R.A.contact)+' تواصلوا.'};
+    var f=null;try{f=new File([blob],name,{type:'application/pdf'})}catch(e){}
+    repFile.file=f;
+    $('repShare').hidden=!(f&&navigator.canShare&&navigator.canShare({files:[f]}));
+    $('repName').textContent=name+' · '+Math.max(1,Math.round(blob.size/1024))+' KB';
+    $('repDlg').hidden=false;
+  }catch(e){toast('❌ ما تم إنشاء التقرير: '+(e.message||e),6000)}
+  $('rpRoot').innerHTML='';btn.disabled=false;btn.textContent=old;repBusy=false;
+}
+Array.prototype.forEach.call(document.querySelectorAll('[data-rep]'),function(b){b.onclick=function(){makeReport(b.getAttribute('data-rep'),b)}});
+$('repShare').onclick=async function(){
+  if(!repFile||!repFile.file)return;
+  try{await navigator.share({files:[repFile.file],title:repFile.title,text:repFile.text})}catch(e){if(e&&e.name!=='AbortError')toast('تعذر الإرسال — نزّل الملف وأرسله يدوياً',5000)}
+};
+$('repDl').onclick=function(){
+  if(!repFile)return;var u=URL.createObjectURL(repFile.blob),a=document.createElement('a');a.href=u;a.download=repFile.name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);
+};
+$('repClose').onclick=function(){$('repDlg').hidden=true};
+$('repDlg').addEventListener('click',function(e){if(e.target===this)this.hidden=true});
 function drawMap(){
   if(!window.L){$('map').innerHTML='<div class="empty">تعذر تحميل الخريطة</div>';return}
   map=L.map('map',{scrollWheelZoom:false,attributionControl:true}).setView([24.2,55.7],6);
