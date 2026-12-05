@@ -541,6 +541,34 @@
   .cm-media img,.cm-media video{width:100%;border-radius:14px;display:block;background:#000}
   .cm-media img{aspect-ratio:1/1;object-fit:cover;cursor:zoom-in}
   .cm-media video{max-height:70vh}
+  /* ===== زر وآراء الزبائن من جوجل مابس ===== */
+  .rv-btn{appearance:none;cursor:pointer;font:inherit;display:flex;align-items:center;gap:14px;width:100%;max-width:520px;margin:4px auto 16px;
+    padding:14px 16px;border-radius:20px;text-align:start;color:var(--ink);
+    background:linear-gradient(135deg,#ffffff 0%,#fff6e6 100%);border:0;
+    box-shadow:0 14px 30px rgba(10,5,2,.28),inset 0 1px 0 #fff;transition:transform .15s ease}
+  .rv-btn[hidden]{display:none}
+  .rv-btn:active{transform:scale(.97)}
+  .rv-g{flex:0 0 auto;width:50px;height:50px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 2px 8px rgba(0,0,0,.15)}
+  .rv-g svg{width:28px;height:28px}
+  .rv-txt{flex:1;min-width:0}
+  .rv-t{display:block;font-size:17px;font-weight:900;line-height:1.3}
+  .rv-st{display:block;color:#f5a623;font-size:16px;letter-spacing:2px;margin-top:2px;direction:ltr;text-align:inherit}
+  .rv-n{display:block;color:#7a6a5e;font-size:12.5px;font-weight:700;margin-top:1px}
+  .rv-th{flex:0 0 auto;display:flex}
+  .rv-th img,.rv-th span{width:38px;height:38px;border-radius:10px;object-fit:cover;border:2px solid #fff;box-shadow:0 0 0 1px #d9cbb8,0 2px 6px rgba(0,0,0,.2);background:#222;
+    margin-inline-start:-14px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px}
+  .rv-th :first-child{margin-inline-start:0}
+  .cm-head .rv-gbig{width:64px;height:64px;border-radius:50%;background:#fff;display:inline-flex;align-items:center;justify-content:center;border:3px solid var(--gold)}
+  .cm-head .rv-gbig svg{width:34px;height:34px}
+  .cm-head .rv-stars{color:#f5a623;font-size:22px;letter-spacing:3px;direction:ltr;margin:2px 0 12px}
+  .cm-rv-acts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:16px}
+  .cm-rv-acts a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:800;font-size:14px;padding:10px 16px;border-radius:100px}
+  .cm-rv-acts .w{background:#fff;color:#1a73e8}
+  .cm-rv-acts .m{background:rgba(255,255,255,.12);color:var(--cream);border:1px solid rgba(255,255,255,.3)}
+  .cm-media.rv{grid-template-columns:1fr;gap:12px}
+  .cm-media.rv img{aspect-ratio:auto;object-fit:contain;background:#fff}
+  .cm-empty{opacity:.75;font-size:14px;padding:20px 0}
   .zoom{position:fixed;inset:0;z-index:60;background:#000;display:flex;align-items:center;justify-content:center}
   .zoom img{max-width:100%;max-height:100%;user-select:none;-webkit-user-select:none;transition:opacity .15s}
   .zoom-side{position:fixed;top:0;bottom:0;width:50%;z-index:60;border:0;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -757,6 +785,13 @@
   </div>
 
   <div id="celebs" class="celebs" hidden></div>
+
+  <button type="button" class="rv-btn" id="reviewsBtn" hidden>
+    <span class="rv-g" aria-hidden="true"><svg viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></span>
+    <span class="rv-txt"><span class="rv-t" id="reviewsT" data-ar="آراء زبائننا على جوجل ماب" data-en="Our Customers' Google Maps Reviews">آراء زبائننا على جوجل ماب</span>
+      <span class="rv-st">★★★★★</span><small class="rv-n" id="reviewsN"></small></span>
+    <span class="rv-th" id="reviewsTh" aria-hidden="true"></span>
+  </button>
 
   <div class="divider" id="contactDivider" data-ar="— تواصلوا معنا —" data-en="— Contact Us —">— تواصلوا معنا —</div>
 
@@ -1020,7 +1055,7 @@
         var lw=logo.offsetWidth,cx=lr.left+lr.width/2,L=cx-lw/2,Rt=cx+lw/2;
         var top=lr.top+sy-20,h=Math.max(160,lr.height*.75);
         fx.style.top=top+'px';fx.style.width=vw+'px';fx.style.height=h+'px';
-        var side=Math.max(70,Math.min(170,L-4)),mid=20+lr.height*.33;
+        var side=Math.max(70,Math.min(170,L-4)),mid=20+lr.height*.22;
         fx.style.setProperty('--ndr',Math.round(Math.min(40,side*.37))+'px');
         fx.style.setProperty('--ndl',Math.round(Math.min(86,side*.78))+'px');
         /* يمين الشاشة = بعد اللوجو */
@@ -1263,6 +1298,40 @@
     $('celebModal').hidden=false;document.body.style.overflow='hidden';$('cmBody').scrollTop=0;
     try{history.pushState({tkCeleb:1},'')}catch(e){}
   }
+  /* ===== آراء الزبائن من جوجل مابس (صور وفيديوهات من لوحة التحكم) ===== */
+  var REV=null,GREVIEW='https://search.google.com/local/writereview?placeid=ChIJ79DIMwC5ij4RUu2PUr16T4I',
+      GMAP='https://www.google.com/maps/search/?api=1&query=tanourko&query_place_id=ChIJ79DIMwC5ij4RUu2PUr16T4I';
+  function renderReviews(d){
+    var b=$('reviewsBtn');if(!b)return;
+    var r=d.reviews||{},media=(r.media||[]).filter(function(m){return m&&m.u});
+    if(r.show===false||!media.length){b.hidden=true;REV=null;return}
+    REV={r:r,media:media};b.hidden=false;
+    if(r.btn_ar)setTxt($('reviewsT'),r.btn_ar,r.btn_en);
+    var nI=media.filter(function(m){return m.t!=='video'}).length,nV=media.length-nI;
+    var n=$('reviewsN');n.setAttribute('data-ar',(nI?nI+' صورة':'')+(nI&&nV?' · ':'')+(nV?nV+' فيديو':''));
+    n.setAttribute('data-en',(nI?nI+(nI>1?' photos':' photo'):'')+(nI&&nV?' · ':'')+(nV?nV+(nV>1?' videos':' video'):''));
+    n.textContent=n.getAttribute('data-'+lang());
+    $('reviewsTh').innerHTML=media.slice(0,3).map(function(m){
+      return m.t==='video'?(m.poster?'<img alt="" src="'+esc(m.poster)+'">':'<span>▶</span>'):'<img alt="" loading="lazy" src="'+esc(m.u)+'">';
+    }).join('');
+  }
+  function openReviews(){
+    if(!REV)return;var en=lang()==='en',r=REV.r;IMGS=[];
+    var gw=safeUrl(r.write_url)||GREVIEW,gm=safeUrl(r.map_url)||GMAP;
+    var h='<div class="cm-head"><span class="rv-gbig">'+$('reviewsBtn').querySelector('.rv-g').innerHTML+'</span>'+
+      '<h3>'+esc(tx(r,'title')||(en?'What our customers say':'آراء زبائننا'))+'</h3><div class="rv-stars">★★★★★</div>'+
+      '<div class="cm-rv-acts"><a class="w" target="_blank" rel="noopener" href="'+esc(gw)+'">✍️ '+(en?'Write your review':'اكتب تقييمك')+'</a>'+
+      '<a class="m" target="_blank" rel="noopener" href="'+esc(gm)+'">📍 '+(en?'All reviews on Google Maps':'كل التقييمات على جوجل ماب')+'</a></div></div><div class="cm-media rv">';
+    REV.media.forEach(function(m){
+      if(m.t==='video')h+='<video class="full" src="'+esc(m.u)+'" controls playsinline preload="metadata"'+(m.poster?' poster="'+esc(m.poster)+'"':'')+'></video>';
+      else{h+='<img loading="lazy" alt="" data-k="'+IMGS.length+'" src="'+esc(m.u)+'">';IMGS.push(m.u)}
+    });
+    h+='</div>';
+    $('cmBody').innerHTML=h;
+    $('celebModal').hidden=false;document.body.style.overflow='hidden';$('cmBody').scrollTop=0;
+    try{history.pushState({tkCeleb:1},'')}catch(e){}
+  }
+  if($('reviewsBtn'))$('reviewsBtn').onclick=openReviews;
   var IMGS=[],ZI=0;
   function closeZoom(){var z=document.querySelector('.zoom');if(z){z.remove();return true}return false}
   /* زر الرجوع في الجوال يسكّر الصورة ثم النافذة */
@@ -1324,6 +1393,7 @@
       }
       if(Array.isArray(d.promos))renderPromos(d.promos);
       renderCelebs(d);
+      renderReviews(d);
       if(Array.isArray(d.links)&&d.links.length)renderLinks(d.links);
     }catch(e){console.warn('site content',e)}
   }
