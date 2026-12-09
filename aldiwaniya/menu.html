@@ -14,8 +14,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#FDF4EC; --card:#FFFFFF; --line:#F0DFD0; --ink:#2A1A0E; --muted:#7A6555;
-  --orange:#E8692F; --pill:#FBEDE2; --pill-line:#EED7C5; --green:#4FA463; --green-d:#3F8D52;
+  --bg:#F7F0E6; --card:#FFFFFF; --line:#E6D8C4; --ink:#2A1A0E; --muted:#7A6555;
+  --orange:#5a4130; --pill:#F1E6D6; --pill-line:#E0CFB7; --green:#4FA463; --green-d:#3F8D52;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-padding-top:calc(86px + env(safe-area-inset-top,0px))}
@@ -25,7 +25,7 @@ button{font-family:inherit;cursor:pointer}
 img{max-width:100%;display:block}
 
 /* header */
-.hero{background:var(--orange);padding:calc(18px + env(safe-area-inset-top,0px)) 18px 18px;display:flex;align-items:center;gap:14px;color:#fff}
+.hero{background:linear-gradient(160deg,#cfae86,#b8936b);padding:calc(18px + env(safe-area-inset-top,0px)) 18px 18px;display:flex;align-items:center;gap:14px;color:#fff}
 .hero img{width:62px;height:62px;border-radius:50%;object-fit:cover;border:3px solid #fff;flex:none;background:#211814}
 .hero h1{font-size:20px;font-weight:900;line-height:1.3}
 .hero p{font-size:13px;font-weight:600;opacity:.92}
@@ -51,7 +51,7 @@ main{max-width:980px;margin:0 auto;padding:6px 14px 40px}
 .sec{padding-top:22px}
 .sec-h{display:flex;align-items:center;gap:14px;margin:4px 4px 16px}
 .sec-h h2{font-size:27px;font-weight:900;white-space:nowrap}
-.sec-h i{flex:1;height:3px;border-radius:3px;background:linear-gradient(to left,var(--orange),rgba(232,105,47,0))}
+.sec-h i{flex:1;height:3px;border-radius:3px;background:linear-gradient(to left,var(--orange),rgba(90,65,48,0))}
 .note{font-size:13px;font-weight:700;color:var(--muted);margin:-8px 6px 14px}
 
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
@@ -69,7 +69,7 @@ main{max-width:980px;margin:0 auto;padding:6px 14px 40px}
 .price s{font-size:12px;color:var(--muted);font-weight:700}
 button.price{cursor:pointer}
 button.price.sel{background:var(--orange);border-color:var(--orange);color:#fff}
-button.price.sel s{color:#ffe2d2}
+button.price.sel s{color:#e9dccb}
 .acts{display:flex;gap:8px;margin-top:auto}
 .wa{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--green);color:#fff;border:0;border-radius:14px;
   font-size:17px;font-weight:900;padding:10px 6px;text-decoration:none}
@@ -143,7 +143,7 @@ footer a{color:var(--orange);text-decoration:none;font-weight:800}
 /* ===== السلة ===== */
 .fab{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;display:flex;align-items:center;gap:10px;
   background:var(--orange);color:#fff;border:0;border-radius:999px;padding:9px 18px 9px 10px;font:inherit;font-size:15px;font-weight:900;
-  box-shadow:0 10px 26px rgba(232,105,47,.45);transition:bottom .25s}
+  box-shadow:0 10px 26px rgba(90,65,48,.45);transition:bottom .25s}
 .fab .ic{position:relative;width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center}
 .fab .ic svg{width:22px;height:22px}
 .fab .cnt{position:absolute;top:-6px;right:-6px;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--green);color:#fff;font-size:12.5px;line-height:22px;text-align:center;border:2px solid #fff}
@@ -240,7 +240,7 @@ body.has-cart footer{padding-bottom:110px}
 
 <!-- زر السلة العائم -->
 <button class="fab hide" id="fab" aria-label="عرض السلة">
-  <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#E8692F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20.5" r="1.3"/><circle cx="17" cy="20.5" r="1.3"/></svg><b class="cnt" id="fabCnt">0</b></span>
+  <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#5a4130" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20.5" r="1.3"/><circle cx="17" cy="20.5" r="1.3"/></svg><b class="cnt" id="fabCnt">0</b></span>
   <span><span id="fabTot"></span><small>اضغط لإرسال الطلب</small></span>
 </button>
 
