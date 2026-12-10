@@ -103,6 +103,15 @@ td.num{font-variant-numeric:tabular-nums;direction:ltr;text-align:right}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:100px;font-weight:700;z-index:40;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;text-align:center}
 .toast.show{opacity:1}
 .sync{font-size:12px;font-weight:700}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
+.seg button{border:0;background:transparent;padding:8px 16px;font-weight:800;min-height:40px}
+.seg button.on{background:var(--brand);color:#faf1e2}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chips button{border:1px solid var(--line);background:var(--surface);border-radius:100px;padding:7px 14px;font-weight:800}
+.chips button.on{background:var(--gold);border-color:var(--gold)}
+a.nml{color:inherit;text-decoration:none;border-bottom:1px dashed var(--muted)}
+a.nml:hover{color:var(--accent)}
+tr.fut td{color:#b9a48f}
 .note{background:var(--warn-bg);color:#6b4a12;border-radius:12px;padding:10px 12px;font-size:13px;margin-top:12px;line-height:1.7}
 
 @media (max-width:640px){
@@ -133,6 +142,7 @@ td.num{font-variant-numeric:tabular-nums;direction:ltr;text-align:right}
   <button data-tab="kiosk" class="on" role="tab">التبصيم</button>
   <button data-tab="today" role="tab">حضور اليوم</button>
   <button data-tab="report" role="tab">التقرير الشهري</button>
+  <button data-tab="emp" role="tab">تقرير كل موظف</button>
   <button data-tab="log" role="tab">سجل البصمات</button>
   <button data-tab="staff" role="tab">الموظفين والإعدادات</button>
 </nav>
@@ -164,6 +174,27 @@ td.num{font-variant-numeric:tabular-nums;direction:ltr;text-align:right}
     <div class="card">
       <div class="sec-title" id="reportTitle">التقرير الشهري</div>
       <div class="tbl-wrap"><table><thead><tr><th>الموظف</th><th>أيام الحضور</th><th>مجموع الساعات</th><th>متوسط اليوم</th><th>مرات التأخير</th><th>دقائق التأخير</th><th>بصمة ناقصة</th></tr></thead><tbody id="reportBody"></tbody></table></div>
+    </div>
+  </section>
+
+  <!-- تقرير كل موظف: يومي / أسبوعي / شهري -->
+  <section id="tab-emp" class="hidden">
+    <div class="chips" id="erChips"></div>
+    <div class="controls">
+      <select id="erEmp" aria-label="الموظف"></select>
+      <div class="seg" id="erPeriod"><button data-p="day">يومي</button><button data-p="week">أسبوعي</button><button data-p="month">شهري</button></div>
+      <button class="btn" id="erPrev" aria-label="الفترة السابقة">→</button>
+      <input type="date" id="erDate" aria-label="التاريخ">
+      <button class="btn" id="erNext" aria-label="الفترة التالية">←</button>
+      <button class="btn" id="erToday">اليوم</button>
+      <button class="btn gold" id="erLink">نسخ رابط التقرير 🔗</button>
+      <button class="btn" id="erCsv">Excel (CSV)</button>
+      <button class="btn" id="erPrint">طباعة</button>
+    </div>
+    <div class="stats" id="erStats"></div>
+    <div class="card">
+      <div class="sec-title" id="erTitle"></div>
+      <div class="tbl-wrap"><table><thead><tr><th>اليوم</th><th>الحالة</th><th>الدخول</th><th>الخروج</th><th>الساعات</th><th>التأخير</th></tr></thead><tbody id="erBody"></tbody></table></div>
     </div>
   </section>
 
@@ -439,12 +470,12 @@ function renderToday(){
   var present=0,inNow=0,late=0,absent=0,rows='';
   cfg.staff.forEach(function(s){
     var d=daySummary(s,day),status;
-    if(!d){absent++;status='<span class="pill bad">غائب</span>';rows+='<tr><td><b>'+esc(s.name)+'</b></td><td>'+status+'</td><td>—</td><td>—</td><td>—</td><td>—</td><td></td></tr>';return}
+    if(!d){absent++;status='<span class="pill bad">غائب</span>';rows+='<tr><td>'+nameLink(s,'day',day)+'</td><td>'+status+'</td><td>—</td><td>—</td><td>—</td><td>—</td><td></td></tr>';return}
     present++;if(d.late)late++;
     if(d.open){inNow++;status='<span class="pill ok">داخل الآن</span>'}
     else if(d.missing)status='<span class="pill warn">بصمة ناقصة</span>';
     else status='<span class="pill">انصرف</span>';
-    rows+='<tr><td><b>'+esc(s.name)+'</b></td><td>'+status+'</td><td class="num">'+(d.firstIn?hm(d.firstIn):'—')+'</td><td class="num">'+(d.lastOut&&!d.open?hm(d.lastOut):'—')+'</td><td class="num">'+dur(d.work)+'</td><td>'+(d.late?'<span class="pill warn">'+(d.late>=60?dur(d.late*60000)+' س':d.late+' د')+'</span>':'—')+'</td><td><button class="btn danger" data-absent="'+s.id+'">إزالة البصمة (غائب)</button></td></tr>';
+    rows+='<tr><td>'+nameLink(s,'day',day)+'</td><td>'+status+'</td><td class="num">'+(d.firstIn?hm(d.firstIn):'—')+'</td><td class="num">'+(d.lastOut&&!d.open?hm(d.lastOut):'—')+'</td><td class="num">'+dur(d.work)+'</td><td>'+(d.late?'<span class="pill warn">'+(d.late>=60?dur(d.late*60000)+' س':d.late+' د')+'</span>':'—')+'</td><td><button class="btn danger" data-absent="'+s.id+'">إزالة البصمة (غائب)</button></td></tr>';
   });
   $('todayBody').innerHTML=rows;
   $('todayStats').innerHTML=
@@ -470,7 +501,7 @@ function renderReport(){
   var mk=$('monthPick').value;if(!months[mk])return;
   var p=mk.split('-');$('reportTitle').textContent='تقرير شهر '+MONTHS[+p[1]-1]+' '+p[0];
   $('reportBody').innerHTML=monthReport(mk).map(function(r){
-    return '<tr><td><b>'+esc(r.s.name)+'</b></td><td class="num">'+r.days+'</td><td class="num">'+dur(r.total)+'</td><td class="num">'+dur(r.avg)+'</td><td class="num">'+r.lateN+'</td><td class="num">'+r.lateM+'</td><td>'+(r.missing?'<span class="pill warn">'+r.missing+'</span>':'—')+'</td></tr>';
+    return '<tr><td>'+nameLink(r.s,'month',mk+'-01')+'</td><td class="num">'+r.days+'</td><td class="num">'+dur(r.total)+'</td><td class="num">'+dur(r.avg)+'</td><td class="num">'+r.lateN+'</td><td class="num">'+r.lateM+'</td><td>'+(r.missing?'<span class="pill warn">'+r.missing+'</span>':'—')+'</td></tr>';
   }).join('');
 }
 function renderLog(){
@@ -486,12 +517,97 @@ async function renderStaff(){
   var fp=await fpAvailable();
   $('staffBody').innerHTML=cfg.staff.map(function(s){
     return '<tr><td><b>'+esc(s.name)+'</b></td><td class="num">'+esc(s.shift)+'</td><td>'+(s.creds.length?'<span class="pill ok">مسجّلة ('+s.creds.length+')</span>':'<span class="pill">غير مسجّلة</span>')+'</td><td>'+(s.pin?'<span class="pill ok">مفعّل</span>':'—')+'</td>'+
-      '<td><div class="row-actions">'+(fp?'<button class="btn gold" data-reg="'+s.id+'">تسجيل البصمة</button>':'')+'<button class="btn" data-editemp="'+s.id+'">تعديل</button></div></td></tr>';
+      '<td><div class="row-actions"><button class="btn" data-er="'+s.id+'" data-p="week">التقرير</button>'+(fp?'<button class="btn gold" data-reg="'+s.id+'">تسجيل البصمة</button>':'')+'<button class="btn" data-editemp="'+s.id+'">تعديل</button></div></td></tr>';
   }).join('');
   if(!fp)$('staffBody').insertAdjacentHTML('beforeend','<tr><td colspan="5" class="muted">هذا الجهاز/المتصفح ما يدعم البصمة. افتح الصفحة من جوال أو تابلت فيه حساس بصمة (Chrome أو Safari).</td></tr>');
   $('graceIn').value=cfg.grace;
 }
-function renderAll(){renderKiosk();if(tab==='today')renderToday();if(tab==='report')renderReport();if(tab==='log')renderLog()}
+function renderAll(){renderKiosk();if(tab==='today')renderToday();if(tab==='report')renderReport();if(tab==='log')renderLog();if(tab==='emp')renderEmp()}
+
+/* ============ تقرير كل موظف (يومي / أسبوعي / شهري) ============ */
+var er={sid:null,p:'week',d:null};
+var PERIOD={day:'يومي',week:'أسبوعي',month:'شهري'};
+function parseD(k){var a=String(k).split('-');return new Date(+a[0],+a[1]-1,+(a[2]||1))}
+function staffById(id){return cfg.staff.find(function(x){return x.id===id})}
+function nameLink(s,p,d){return '<a class="nml" href="#emp='+encodeURIComponent(s.id)+'&p='+p+'&d='+d+'" data-er="'+s.id+'" data-p="'+p+'" data-d="'+d+'"><b>'+esc(s.name)+'</b></a>'}
+function erRange(){
+  var d=parseD(er.d),from,to;
+  if(er.p==='day'){from=to=d}
+  else if(er.p==='week'){var off=(d.getDay()+1)%7;from=new Date(d.getFullYear(),d.getMonth(),d.getDate()-off);to=new Date(from.getFullYear(),from.getMonth(),from.getDate()+6)} // الأسبوع من السبت إلى الجمعة
+  else{from=new Date(d.getFullYear(),d.getMonth(),1);to=new Date(d.getFullYear(),d.getMonth()+1,0)}
+  var days=[];for(var x=new Date(from);x<=to;x=new Date(x.getFullYear(),x.getMonth(),x.getDate()+1))days.push(dkey(x));
+  return {from:from,to:to,days:days};
+}
+function fmtD(d,withDay){return (withDay?DAYS[d.getDay()]+' ':'')+d.getDate()+' '+MONTHS[d.getMonth()]+' '+d.getFullYear()}
+function erTitle(s,r){
+  if(er.p==='day')return 'التقرير اليومي — '+s.name+' — '+fmtD(r.from,true);
+  if(er.p==='week')return 'التقرير الأسبوعي — '+s.name+' — من '+DAYS[r.from.getDay()]+' '+r.from.getDate()+'/'+(r.from.getMonth()+1)+' إلى '+DAYS[r.to.getDay()]+' '+r.to.getDate()+'/'+(r.to.getMonth()+1)+'/'+r.to.getFullYear();
+  return 'التقرير الشهري — '+s.name+' — '+MONTHS[r.from.getMonth()]+' '+r.from.getFullYear();
+}
+function erData(){
+  var s=staffById(er.sid),r=erRange(),today=dkey(Date.now()),rows=[],t={present:0,absent:0,work:0,lateN:0,lateM:0,missing:0};
+  r.days.forEach(function(day){
+    if(day>today){rows.push({day:day,fut:true});return}
+    var d=daySummary(s,day);
+    if(!d&&day===today){rows.push({day:day,wait:true});return}
+    if(!d){t.absent++;rows.push({day:day});return}
+    t.present++;t.work+=d.work;if(d.late){t.lateN++;t.lateM+=d.late}if(d.missing)t.missing++;
+    rows.push({day:day,d:d});
+  });
+  return {s:s,r:r,rows:rows,t:t};
+}
+function lateTxt(m){return m>=60?dur(m*60000)+' س':m+' د'}
+function erStatus(x){
+  if(x.fut)return '<span class="muted">—</span>';
+  if(x.wait)return '<span class="pill">لم يبصم بعد</span>';
+  if(!x.d)return '<span class="pill bad">غائب</span>';
+  if(x.d.open)return '<span class="pill ok">داخل الآن</span>';
+  if(x.d.missing)return '<span class="pill warn">بصمة ناقصة</span>';
+  return '<span class="pill ok">حاضر</span>';
+}
+function erSync(){
+  $('erEmp').value=er.sid;$('erDate').value=er.d;
+  document.querySelectorAll('#erPeriod button').forEach(function(b){b.classList.toggle('on',b.dataset.p===er.p)});
+  document.querySelectorAll('#erChips button').forEach(function(b){b.classList.toggle('on',b.dataset.sid===er.sid)});
+  try{history.replaceState(null,'','#emp='+encodeURIComponent(er.sid)+'&p='+er.p+'&d='+er.d)}catch(e){}
+}
+function renderEmp(){
+  if(!cfg.staff.length){$('erBody').innerHTML='';$('erTitle').textContent='ما فيه موظفين';return}
+  if(!staffById(er.sid))er.sid=cfg.staff[0].id;
+  if(!er.d)er.d=dkey(Date.now());
+  erSync();
+  var R=erData(),t=R.t,missingMonth=R.r.days.some(function(k){return !months[k.slice(0,7)]});
+  if(missingMonth)return;
+  $('erTitle').innerHTML=esc(erTitle(R.s,R.r))+(t.missing?' <span class="pill warn">'+t.missing+' بصمة ناقصة</span>':'');
+  $('erStats').innerHTML=
+    '<div class="stat ok"><div class="v">'+t.present+'</div><div class="l">أيام الحضور</div></div>'+
+    '<div class="stat"><div class="v">'+dur(t.work)+'</div><div class="l">مجموع الساعات'+(t.present>1?' — متوسط '+dur(t.work/t.present):'')+'</div></div>'+
+    '<div class="stat warn"><div class="v">'+t.lateN+'</div><div class="l">مرات التأخير'+(t.lateM?' ('+lateTxt(t.lateM)+')':'')+'</div></div>'+
+    '<div class="stat bad"><div class="v">'+t.absent+'</div><div class="l">أيام الغياب</div></div>';
+  $('erBody').innerHTML=R.rows.filter(function(x){return !(x.fut&&er.p==='month')}).map(function(x){
+    var dd=parseD(x.day),d=x.d;
+    return '<tr'+(x.fut?' class="fut"':'')+'><td>'+DAYS[dd.getDay()]+' '+dd.getDate()+'/'+(dd.getMonth()+1)+'</td><td>'+erStatus(x)+'</td>'+
+      '<td class="num">'+(d&&d.firstIn?hm(d.firstIn):'—')+'</td><td class="num">'+(d&&d.lastOut&&!d.open?hm(d.lastOut):'—')+'</td>'+
+      '<td class="num">'+(d?dur(d.work):'—')+'</td><td>'+(d&&d.late?'<span class="pill warn">'+lateTxt(d.late)+'</span>':'—')+'</td></tr>';
+  }).join('')+'<tr><td><b>المجموع</b></td><td><b>'+t.present+' حضور / '+t.absent+' غياب</b></td><td></td><td></td><td class="num"><b>'+dur(t.work)+'</b></td><td>'+(t.lateM?'<b>'+lateTxt(t.lateM)+'</b>':'—')+'</td></tr>';
+}
+async function loadEmp(){
+  if(!er.d)er.d=dkey(Date.now());
+  var ks={};erRange().days.forEach(function(k){ks[k.slice(0,7)]=1});
+  await Promise.all(Object.keys(ks).map(function(k){return loadMonth(k)}));
+  renderEmp();
+}
+function openEmp(sid,p,d){er.sid=sid||er.sid;if(p)er.p=p;if(d)er.d=d;showTab('emp')}
+function erShift(dir){
+  var d=parseD(er.d);
+  if(er.p==='day')d.setDate(d.getDate()+dir);
+  else if(er.p==='week')d.setDate(d.getDate()+7*dir);
+  else d=new Date(d.getFullYear(),d.getMonth()+dir,1);
+  er.d=dkey(d);loadEmp();
+}
+function fillErChips(){
+  $('erChips').innerHTML=cfg.staff.map(function(s){return '<button type="button" data-sid="'+s.id+'">'+esc(s.name)+'</button>'}).join('');
+}
 
 /* ============ النماذج ============ */
 function empForm(s){
@@ -593,11 +709,13 @@ $('kioskBtn').onclick=function(){
 function showTab(t){
   tab=t;
   document.querySelectorAll('#tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.tab===t)});
-  ['kiosk','today','report','log','staff'].forEach(function(x){$('tab-'+x).classList.toggle('hidden',x!==t)});
+  ['kiosk','today','report','emp','log','staff'].forEach(function(x){$('tab-'+x).classList.toggle('hidden',x!==t)});
   if(t==='today')loadMonth($('dayPick').value.slice(0,7)).then(renderToday);
   if(t==='report')loadMonth($('monthPick').value).then(renderReport);
   if(t==='log')loadMonth($('logMonth').value).then(renderLog);
   if(t==='staff')renderStaff();
+  if(t==='emp')loadEmp();
+  else if(/^#emp=/.test(location.hash)){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
 }
 $('tabs').onclick=function(e){var b=e.target.closest('button');if(b)showTab(b.dataset.tab)};
 $('kioskGrid').onclick=function(e){var b=e.target.closest('[data-sid]');if(!b)return;var s=cfg.staff.find(function(x){return x.id===b.dataset.sid});if(s)startPunch(s)};
@@ -620,6 +738,34 @@ $('logBody').onclick=async function(e){
   }
 };
 $('addEmpBtn').onclick=function(){empForm(null)};
+document.addEventListener('click',function(e){
+  var a=e.target.closest('[data-er]');if(!a)return;e.preventDefault();
+  openEmp(a.dataset.er,a.dataset.p,a.dataset.d);
+});
+$('erChips').onclick=function(e){var b=e.target.closest('[data-sid]');if(b){er.sid=b.dataset.sid;loadEmp()}};
+$('erEmp').onchange=function(){er.sid=this.value;loadEmp()};
+$('erPeriod').onclick=function(e){var b=e.target.closest('[data-p]');if(b){er.p=b.dataset.p;loadEmp()}};
+$('erDate').onchange=function(){if(this.value){er.d=this.value;loadEmp()}};
+$('erPrev').onclick=function(){erShift(-1)};
+$('erNext').onclick=function(){erShift(1)};
+$('erToday').onclick=function(){er.d=dkey(Date.now());loadEmp()};
+$('erLink').onclick=function(){
+  var url=location.origin+location.pathname+'#emp='+encodeURIComponent(er.sid)+'&p='+er.p+'&d='+er.d;
+  function ok(){toast('تم نسخ رابط تقرير '+staffById(er.sid).name+' ✓')}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(ok,function(){prompt('انسخ الرابط:',url)});
+  else prompt('انسخ الرابط:',url);
+};
+$('erPrint').onclick=function(){window.print()};
+$('erCsv').onclick=function(){
+  var R=erData(),rows=[[erTitle(R.s,R.r)],[],['التاريخ','اليوم','الحالة','الدخول','الخروج','الساعات','التأخير (دقيقة)']];
+  R.rows.forEach(function(x){
+    if(x.fut)return;var d=x.d,dd=parseD(x.day);
+    rows.push([x.day,DAYS[dd.getDay()],x.wait?'لم يبصم بعد':!d?'غائب':d.open?'داخل الآن':d.missing?'بصمة ناقصة':'حاضر',d&&d.firstIn?hm(d.firstIn):'',d&&d.lastOut&&!d.open?hm(d.lastOut):'',d?dur(d.work):'',d?d.late:'']);
+  });
+  rows.push([]);rows.push(['أيام الحضور',R.t.present]);rows.push(['أيام الغياب',R.t.absent]);rows.push(['مجموع الساعات',dur(R.t.work)]);rows.push(['مرات التأخير',R.t.lateN]);rows.push(['دقائق التأخير',R.t.lateM]);rows.push(['بصمة ناقصة',R.t.missing]);
+  var csv='﻿'+rows.map(function(r){return r.map(function(c){c=String(c==null?'':c);return /[",\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c}).join(',')}).join('\n');
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='tanourko-'+R.s.name+'-'+er.p+'-'+er.d+'.csv';a.click();
+};
 $('staffBody').onclick=async function(e){
   var r=e.target.closest('[data-reg]'),ed=e.target.closest('[data-editemp]');
   if(ed)empForm(cfg.staff.find(function(x){return x.id===ed.dataset.editemp}));
@@ -644,7 +790,7 @@ $('csvBtn').onclick=function(){
 };
 $('printBtn').onclick=function(){window.print()};
 $('logoutBtn').onclick=async function(){await sb.auth.signOut();location.reload()};
-function fillEmpSelect(){var v=$('logEmp').value;$('logEmp').innerHTML=cfg.staff.map(function(s){return '<option value="'+s.id+'">'+esc(s.name)+'</option>'}).join('');if(v)$('logEmp').value=v}
+function fillEmpSelect(){var v=$('logEmp').value,opts=cfg.staff.map(function(s){return '<option value="'+s.id+'">'+esc(s.name)+'</option>'}).join('');$('logEmp').innerHTML=opts;$('erEmp').innerHTML=opts;if(v)$('logEmp').value=v;if(er.sid)$('erEmp').value=er.sid;fillErChips()}
 
 function tick(){var d=new Date();$('clockT').textContent=hm(d)+':'+pad(d.getSeconds());$('clockD').textContent=DAYS[d.getDay()]+' '+d.getDate()+' '+MONTHS[d.getMonth()]+' '+d.getFullYear()}
 setInterval(tick,1000);tick();
@@ -659,8 +805,10 @@ async function boot(){
   setSync(true);flushQueue();
   setKiosk(lsGet(KIOSK_KEY,false));
   renderKiosk();
-  if(/^#(manage|today|report|log|staff)$/.test(location.hash)&&!lsGet(KIOSK_KEY,false))showTab(location.hash==='#manage'?'today':location.hash.slice(1));
-  setInterval(function(){flushQueue();renderKiosk();if(tab==='today')renderToday()},60000);
+  var hm2=location.hash.match(/^#emp=([^&]+)(?:&p=(day|week|month))?(?:&d=(\d{4}-\d{2}-\d{2}))?/);
+  if(hm2&&!lsGet(KIOSK_KEY,false))openEmp(decodeURIComponent(hm2[1]),hm2[2]||'week',hm2[3]||dkey(now));
+  else if(/^#(manage|today|report|emp|log|staff)$/.test(location.hash)&&!lsGet(KIOSK_KEY,false))showTab(location.hash==='#manage'?'today':location.hash.slice(1));
+  setInterval(function(){flushQueue();renderKiosk();if(tab==='today')renderToday();if(tab==='emp')renderEmp()},60000);
   window.addEventListener('online',flushQueue);
 }
 async function enter(user){
@@ -681,8 +829,8 @@ $('loginForm').onsubmit=async function(e){
 })();
 </script>
 <style media="print">
-  .top,.tabs,.controls,#tab-kiosk,#tab-today,#tab-log,#tab-staff,.toast{display:none !important}
-  #tab-report{display:block !important}
+  .top,.tabs,.controls,.chips,#tab-kiosk,.toast,[data-absent],.row-actions{display:none !important}
+  a.nml{border:0}
   body,.card{background:#fff;border:none}
 </style>
 </body>
