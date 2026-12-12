@@ -551,7 +551,8 @@
     padding:14px 16px;border-radius:20px;text-align:start;color:var(--ink);
     background:linear-gradient(135deg,#ffffff 0%,#fff6e6 100%);border:0;
     box-shadow:0 14px 30px rgba(10,5,2,.28),inset 0 1px 0 #fff;transition:transform .15s ease}
-  .rv-btn[hidden]{display:none}
+  .rv-btn[hidden],.link-btn[hidden]{display:none!important}
+  .link-btn .icon .brand-ic{width:30px;height:30px;border-radius:8px;display:block;box-shadow:0 1px 3px rgba(0,0,0,.25)}
   .rv-btn:active{transform:scale(.97)}
   .rv-g{flex:0 0 auto;width:50px;height:50px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;
     box-shadow:0 2px 8px rgba(0,0,0,.15)}
@@ -854,6 +855,15 @@
 
     <a data-k="whatsapp" class="link-btn" href="https://wa.me/message/G4E6Y3D42IJNJ1" target="_blank" rel="noopener">
       <span class="label"><span class="icon"><svg viewBox="0 0 24 24" fill="#25D366"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.8 14.2c-.3.7-1.4 1.3-1.9 1.3-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3.1s.8-2.2 1.1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .5-.1.7.5.3.7.9 2.2 1 2.4.1.2.1.3 0 .5-.1.2-.2.3-.3.5-.2.2-.3.3-.5.5-.2.2-.3.4-.1.7.2.3.9 1.4 1.9 2.3 1.3 1.1 2.4 1.5 2.7 1.6.3.1.5.1.7-.1.2-.2.8-.9 1-1.2.2-.3.4-.2.7-.1.3.1 1.8.8 2.1 1 .3.2.5.2.6.4.1.2.1.7-.2 1.3z"/></svg></span> <span data-ar="اطلب عبر واتساب" data-en="Order via WhatsApp">اطلب عبر واتساب</span></span>
+      <span class="arrow">‹</span>
+    </a>
+    <a data-k="talabat" class="link-btn" href="https://www.talabat.com/uae/tanourko-restaurant" target="_blank" rel="noopener">
+      <span class="label"><span class="icon"><img class="brand-ic" src="talabat.webp" alt="" width="30" height="30"></span> <span data-ar="طلبات" data-en="Talabat">طلبات</span></span>
+      <span class="arrow">‹</span>
+    </a>
+
+    <a data-k="keeta" class="link-btn" href="" target="_blank" rel="noopener" hidden>
+      <span class="label"><span class="icon"><img class="brand-ic" src="keeta.webp" alt="" width="30" height="30"></span> <span data-ar="كيتا" data-en="Keeta">كيتا</span></span>
       <span class="arrow">‹</span>
     </a>
 
@@ -1267,6 +1277,18 @@
   }
   function isExt(u){return /^https?:/i.test(u)||/\.html?(\?|#|$)/i.test(u)}
 
+  /* أزرار جديدة تنضاف تلقائياً بعد زر الواتساب لين يحفظ المشرف من لوحة التحكم (بعدها هو يتحكم فيها) */
+  var NEWLINKS=[{id:'l13',k:'talabat',show:true,icon:'svg:talabat',ar:'طلبات',en:'Talabat',url:'https://www.talabat.com/uae/tanourko-restaurant'},
+                {id:'l14',k:'keeta',show:true,icon:'svg:keeta',ar:'كيتا',en:'Keeta',url:''}];
+  function withNew(list,known){
+    known=known||[];var out=list.slice(),at=-1;
+    out.forEach(function(x,i){if(x&&x.k==='whatsapp')at=i});
+    NEWLINKS.forEach(function(n){
+      if(known.indexOf(n.k)>=0||out.some(function(x){return x&&x.k===n.k}))return;
+      if(at<0)out.push(n);else{out.splice(at+1,0,n);at++}
+    });
+    return out;
+  }
   function renderLinks(list){
     var frag=document.createDocumentFragment();
     list.forEach(function(it){
@@ -1429,7 +1451,7 @@
       if(Array.isArray(d.promos))renderPromos(d.promos);
       renderCelebs(d);
       renderReviews(d);
-      if(Array.isArray(d.links)&&d.links.length)renderLinks(d.links);
+      if(Array.isArray(d.links)&&d.links.length)renderLinks(withNew(d.links,d.known));
     }catch(e){console.warn('site content',e)}
   }
   var cached=null;

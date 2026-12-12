@@ -6,7 +6,7 @@ var CACHE = 'tanourko-app-v2';
 var FONTS = 'tanourko-fonts-v1';
 var HOME = './tanourko-links.html';
 var ASSETS = [HOME, './logo.webp', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './favicon-64.png', './hamad.png.jpg', './visit.js'];
-var STATIC = /\/(logo\.webp|icon-192\.png|icon-512\.png|apple-touch-icon\.png|favicon-64\.png|hamad\.png\.jpg|visit\.js)$/;
+var STATIC = /\/(logo\.webp|icon-192\.png|icon-512\.png|apple-touch-icon\.png|favicon-64\.png|hamad\.png\.jpg|talabat\.webp|keeta\.webp|visit\.js)$/;
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(ASSETS); }).catch(function () {}));

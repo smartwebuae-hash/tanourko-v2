@@ -109,6 +109,8 @@ var DEFAULT={v:1,savedAt:0,
     {id:'l3',k:'greview',show:true,icon:'svg:greview',ar:'تقييم جوجل مابس',en:'Google Maps Review',url:'https://search.google.com/local/writereview?placeid=ChIJ79DIMwC5ij4RUu2PUr16T4I'},
     {id:'l4',k:'rate',show:true,icon:'📝',ar:'تقييم الموظفين',en:'Rate Our Staff',url:'rate-staff.html'},
     {id:'l5',k:'whatsapp',show:true,icon:'svg:whatsapp',ar:'اطلب عبر واتساب',en:'Order via WhatsApp',url:'https://wa.me/message/G4E6Y3D42IJNJ1'},
+    {id:'l13',k:'talabat',show:true,icon:'svg:talabat',ar:'طلبات',en:'Talabat',url:'https://www.talabat.com/uae/tanourko-restaurant'},
+    {id:'l14',k:'keeta',show:true,icon:'svg:keeta',ar:'كيتا',en:'Keeta',url:''},
     {id:'l6',k:'call',show:true,icon:'☎',ar:'اتصل بنا',en:'Call Us',url:'tel:+971500888917'},
     {id:'l7',k:'instagram',show:true,icon:'svg:instagram',ar:'تابعونا على إنستغرام',en:'Follow us on Instagram',url:'https://www.instagram.com/tanourko.ae'},
     {id:'l8',k:'snapchat',show:true,icon:'svg:snapchat',ar:'سناب شات',en:'Snapchat',url:'https://www.snapchat.com/add/tanourko'},
@@ -117,7 +119,8 @@ var DEFAULT={v:1,savedAt:0,
     {id:'l11',k:'vcard',show:true,icon:'👤',ar:'حفظ جهة الاتصال',en:'Save Contact',url:''},
     {id:'l12',k:'map',show:true,icon:'📍',ar:'الموقع — افتح الخريطة',en:'Location — Open Map',url:'https://www.google.com/maps/search/?api=1&query=tanourko&query_place_id=ChIJ79DIMwC5ij4RUu2PUr16T4I'}
   ]};
-var ICON_OPTS=[['svg:instagram','شعار إنستغرام'],['svg:snapchat','شعار سناب شات'],['svg:tiktok','شعار تيك توك'],['svg:whatsapp','شعار واتساب'],['svg:greview','شعار جوجل']];
+var ICON_OPTS=[['svg:instagram','شعار إنستغرام'],['svg:snapchat','شعار سناب شات'],['svg:tiktok','شعار تيك توك'],['svg:whatsapp','شعار واتساب'],['svg:greview','شعار جوجل'],['svg:talabat','شعار طلبات'],['svg:keeta','شعار كيتا']];
+var NEWKEYS=['talabat','keeta'];
 
 function clone(o){return JSON.parse(JSON.stringify(o))}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -130,6 +133,12 @@ function normalize(d){
   o.settings=Object.assign(o.settings,d.settings||{});
   o.settings.loyalty=Object.assign(clone(DEFAULT.settings.loyalty),(d.settings||{}).loyalty||{});
   ['celebs','promos','links'].forEach(function(k){if(Array.isArray(d[k]))o[k]=d[k]});
+  /* أزرار جديدة (طلبات، كيتا) تنضاف مرة وحدة بعد الواتساب؛ لو حذفتها ما ترجع */
+  if(Array.isArray(d.links)){var known=d.known||[],at=-1;o.links.forEach(function(x,i){if(x.k==='whatsapp')at=i});
+    DEFAULT.links.filter(function(x){return NEWKEYS.indexOf(x.k)>=0}).forEach(function(n){
+      if(known.indexOf(n.k)>=0||o.links.some(function(x){return x.k===n.k}))return;
+      if(at<0)o.links.push(clone(n));else{o.links.splice(at+1,0,clone(n));at++}})}
+  o.known=NEWKEYS.slice();
   o.celebs.forEach(function(c){c.media=c.media||[]});
   o.reviews=Object.assign(clone(DEFAULT.reviews),d.reviews||{});if(!Array.isArray(o.reviews.media))o.reviews.media=[];
   return o;
@@ -282,7 +291,7 @@ function render(){
       var special=l.k==='vcard';
       h+='<div class="card'+(l.show===false?' off':'')+'">'+headBtns('links',i,(l.icon&&l.icon.indexOf('svg:')!==0?l.icon+' ':'')+l.ar,undefined,l.show)+
         '<div class="grid">'+fld('الاسم (عربي)','links.'+i+'.ar',l.ar)+fld('الاسم (English)','links.'+i+'.en',l.en,{ltr:1})+
-        (special?'<p class="hint full" style="margin:0">هذا الزر يحفظ رقم المطعم في جوال الزبون — ما يحتاج رابط.</p>':fld('الرابط','links.'+i+'.url',l.url,{ltr:1,full:1,ph:'https://...  أو  tel:+971...'}))+
+        (special?'<p class="hint full" style="margin:0">هذا الزر يحفظ رقم المطعم في جوال الزبون — ما يحتاج رابط.</p>':fld('الرابط','links.'+i+'.url',l.url,{ltr:1,full:1,ph:l.k==='keeta'?'الصق رابط تنوركو في كيتا هنا (الزر مخفي لين تحطه)':'https://...  أو  tel:+971...'}))+
         '<label class="f">الأيقونة<select data-icon="'+i+'"><option value="">إيموجي</option>'+ICON_OPTS.map(function(o){return '<option value="'+o[0]+'"'+(l.icon===o[0]?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select></label>'+
         (l.icon&&l.icon.indexOf('svg:')===0?'':fld('الإيموجي','links.'+i+'.icon',l.icon))+
         '</div></div>';

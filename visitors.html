@@ -183,8 +183,8 @@ var SQL="create table if not exists public.site_visits (\n  id bigint generated 
 
 var PAGES={'tanourko-links.html':'🏠 الموقع الرئيسي','index.html':'🏠 الموقع الرئيسي','menu.html':'📖 المنيو','buffets.html':'🥘 البوفيهات','rate-staff.html':'⭐ تقييم الموظفين','tanourko-loyalty.html':'🎁 بطاقة الولاء','leaderboard.html':'🏆 ترتيب الموظفين'};
 var SOURCES={direct:'🔗 رابط مباشر / QR',internal:'↩️ من صفحة ثانية في الموقع',app:'📱 تطبيق تنوركو',google:'🔎 جوجل',instagram:'📸 إنستغرام',snapchat:'👻 سناب شات',tiktok:'🎵 تيك توك',facebook:'📘 فيسبوك',whatsapp:'💬 واتساب',linktree:'🌳 Linktree',qr:'🔳 QR',other:'أخرى'};
-var CLICKS={whatsapp:'💬 اطلب عبر واتساب',order:'🛒 أرسل طلب من المنيو',call:'☎️ اتصل',map:'📍 فتح الخريطة',vcard:'👤 حفظ رقم المطعم',greview:'⭐ تقييم جوجل',instagram:'📸 إنستغرام',snapchat:'👻 سناب شات',tiktok:'🎵 تيك توك',linktree:'🌳 Linktree',promo:'📣 إعلان',celeb:'🌟 المشاهير',chat:'🤖 فتح مساعد الشات'};
-var CONTACT={whatsapp:1,order:1,call:1};
+var CLICKS={talabat:'🛵 طلبات',keeta:'🛵 كيتا',whatsapp:'💬 اطلب عبر واتساب',order:'🛒 أرسل طلب من المنيو',call:'☎️ اتصل',map:'📍 فتح الخريطة',vcard:'👤 حفظ رقم المطعم',greview:'⭐ تقييم جوجل',instagram:'📸 إنستغرام',snapchat:'👻 سناب شات',tiktok:'🎵 تيك توك',linktree:'🌳 Linktree',promo:'📣 إعلان',celeb:'🌟 المشاهير',chat:'🤖 فتح مساعد الشات'};
+var CONTACT={whatsapp:1,order:1,call:1,talabat:1,keeta:1};
 function isClick(r){return r.page&&r.page.indexOf('click:')===0}
 function clickName(r){return r.page.slice(6)}
 var DEVICES={mobile:'📱 جوال',tablet:'📲 تابلت',desktop:'💻 كمبيوتر'};

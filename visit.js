@@ -155,6 +155,8 @@
     if (/snapchat\.com/i.test(h)) return 'snapchat';
     if (/tiktok\.com/i.test(h)) return 'tiktok';
     if (/linktr\.ee/i.test(h)) return 'linktree';
+    if (/talabat\.com/i.test(h)) return 'talabat';
+    if (/keeta/i.test(h) || k === 'keeta') return 'keeta';
     return null;
   }
   document.addEventListener('click', function (e) {
