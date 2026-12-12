@@ -862,7 +862,7 @@
       <span class="arrow">‹</span>
     </a>
 
-    <a data-k="keeta" class="link-btn" href="" target="_blank" rel="noopener" hidden>
+    <a data-k="keeta" class="link-btn" href="https://url-eu.mykeeta.com/KIUtaKWz" target="_blank" rel="noopener">
       <span class="label"><span class="icon"><img class="brand-ic" src="keeta.webp" alt="" width="30" height="30"></span> <span data-ar="كيتا" data-en="Keeta">كيتا</span></span>
       <span class="arrow">‹</span>
     </a>
@@ -1279,7 +1279,7 @@
 
   /* أزرار جديدة تنضاف تلقائياً بعد زر الواتساب لين يحفظ المشرف من لوحة التحكم (بعدها هو يتحكم فيها) */
   var NEWLINKS=[{id:'l13',k:'talabat',show:true,icon:'svg:talabat',ar:'طلبات',en:'Talabat',url:'https://www.talabat.com/uae/tanourko-restaurant'},
-                {id:'l14',k:'keeta',show:true,icon:'svg:keeta',ar:'كيتا',en:'Keeta',url:''}];
+                {id:'l14',k:'keeta',show:true,icon:'svg:keeta',ar:'كيتا',en:'Keeta',url:'https://url-eu.mykeeta.com/KIUtaKWz'}];
   function withNew(list,known){
     known=known||[];var out=list.slice(),at=-1;
     out.forEach(function(x,i){if(x&&x.k==='whatsapp')at=i});
@@ -1296,7 +1296,7 @@
       var a;
       if(it.k==='vcard'||it.k==='map'){a=ORIG[it.k];if(!a)return;}
       else{
-        var url=safeUrl(it.url);if(!url)return;
+        var url=safeUrl(it.url||(it.k==='keeta'?NEWLINKS[1].url:''));if(!url)return;
         a=document.createElement('a');a.className='link-btn';a.href=url;
         if(isExt(url)){a.target='_blank';a.rel='noopener';}
         a.innerHTML='<span class="label"><span class="icon"></span> <span class="t"></span></span><span class="arrow">‹</span>';
