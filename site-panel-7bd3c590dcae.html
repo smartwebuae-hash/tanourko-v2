@@ -110,7 +110,7 @@ var DEFAULT={v:1,savedAt:0,
     {id:'l4',k:'rate',show:true,icon:'📝',ar:'تقييم الموظفين',en:'Rate Our Staff',url:'rate-staff.html'},
     {id:'l5',k:'whatsapp',show:true,icon:'svg:whatsapp',ar:'اطلب عبر واتساب',en:'Order via WhatsApp',url:'https://wa.me/message/G4E6Y3D42IJNJ1'},
     {id:'l13',k:'talabat',show:true,icon:'svg:talabat',ar:'طلبات',en:'Talabat',url:'https://www.talabat.com/uae/tanourko-restaurant'},
-    {id:'l14',k:'keeta',show:true,icon:'svg:keeta',ar:'كيتا',en:'Keeta',url:''},
+    {id:'l14',k:'keeta',show:true,icon:'svg:keeta',ar:'كيتا',en:'Keeta',url:'https://url-eu.mykeeta.com/KIUtaKWz'},
     {id:'l6',k:'call',show:true,icon:'☎',ar:'اتصل بنا',en:'Call Us',url:'tel:+971500888917'},
     {id:'l7',k:'instagram',show:true,icon:'svg:instagram',ar:'تابعونا على إنستغرام',en:'Follow us on Instagram',url:'https://www.instagram.com/tanourko.ae'},
     {id:'l8',k:'snapchat',show:true,icon:'svg:snapchat',ar:'سناب شات',en:'Snapchat',url:'https://www.snapchat.com/add/tanourko'},
@@ -138,6 +138,7 @@ function normalize(d){
     DEFAULT.links.filter(function(x){return NEWKEYS.indexOf(x.k)>=0}).forEach(function(n){
       if(known.indexOf(n.k)>=0||o.links.some(function(x){return x.k===n.k}))return;
       if(at<0)o.links.push(clone(n));else{o.links.splice(at+1,0,clone(n));at++}})}
+  o.links.forEach(function(x){if(x.k==='keeta'&&!x.url)x.url=DEFAULT.links.filter(function(y){return y.k==='keeta'})[0].url});
   o.known=NEWKEYS.slice();
   o.celebs.forEach(function(c){c.media=c.media||[]});
   o.reviews=Object.assign(clone(DEFAULT.reviews),d.reviews||{});if(!Array.isArray(o.reviews.media))o.reviews.media=[];
