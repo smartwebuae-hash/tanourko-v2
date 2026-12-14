@@ -92,9 +92,6 @@ button.price.sel s{color:#ffe2d2}
 .row .call{width:40px;height:38px;border-radius:12px}
 .row .call svg{width:18px;height:18px}
 
-.pdfb{flex:none;width:46px;display:grid;place-items:center;border:1.5px solid var(--line);border-radius:14px;background:#fff;font-size:19px;cursor:pointer;padding:0}
-.card .acts{gap:6px}.card .acts .call,.card .acts .pdfb{width:40px}.card .wa{min-width:0;font-size:15px;gap:5px;padding:10px 4px}.card .wa svg{width:18px;height:18px}
-.row .pdfb{width:40px;height:38px;border-radius:12px;font-size:16px}
 .sec-pdf{flex:none;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:6px 10px;font:inherit;font-size:13px;font-weight:800;color:var(--ink);cursor:pointer}
 .pdfall{display:flex;align-items:center;justify-content:center;gap:8px;margin:10px 16px 0;width:calc(100% - 32px);padding:12px;border:1.5px dashed var(--orange);border-radius:16px;background:var(--card);color:var(--ink);font:inherit;font-size:15px;font-weight:900;cursor:pointer}
 .pdfwait{position:fixed;inset:0;z-index:90;background:rgba(30,18,10,.55);display:flex;align-items:center;justify-content:center;padding:20px}
@@ -437,7 +434,7 @@ function priceHtml(it,k){
   return `<span class="price">${it.p} <small>درهم</small>${it.old?` <s>${it.old}</s>`:''}</span>`+skw;
 }
 function actions(k){
-  return `<div class="acts"><a class="wa" href="#" data-k="${k}">${ICON_CART}<span>أضف</span></a><button class="pdfb" data-pdf="${k}" aria-label="أرسل الصنف PDF">📄</button><a class="call" href="tel:${CALL}" aria-label="اتصال">${ICON_CALL}</a></div>`;
+  return `<div class="acts"><a class="wa" href="#" data-k="${k}">${ICON_CART}<span>أضف</span></a><a class="call" href="tel:${CALL}" aria-label="اتصال">${ICON_CALL}</a></div>`;
 }
 
 const imgUrl=v=>{if(!v)return'';const p=/[\/.]/.test(v)?v:'img/'+v+'.jpg';return (window.IMGS&&IMGS[p])||p};
@@ -447,11 +444,11 @@ menuEl.innerHTML=MENU.map(sec=>{
   const body=sec.items.map(it=>{
     const k=n++; it.sel=0; it.sec=sec.t; all[k]=it;
     if(sec.list||!it.img) return `<div class="row" data-name="${esc(it.n)}"><div class="nm"><h3>${esc(it.n)}</h3>${it.d?`<p class="desc" style="margin:2px 0 0">${esc(it.d)}</p>`:''}<div class="prices">${priceHtml(it,k)}</div></div>
-      <a class="wa" href="#" data-k="${k}">${ICON_CART}<span>أضف</span></a><button class="pdfb" data-pdf="${k}" aria-label="أرسل الصنف PDF">📄</button><a class="call" href="tel:${CALL}" aria-label="اتصال">${ICON_CALL}</a></div>`;
+      <a class="wa" href="#" data-k="${k}">${ICON_CART}<span>أضف</span></a><a class="call" href="tel:${CALL}" aria-label="اتصال">${ICON_CALL}</a></div>`;
     return `<article class="card" data-name="${esc(it.n)}"><div class="ph"><img src="${esc(imgUrl(it.img))}" alt="${esc(it.n)}" loading="lazy" decoding="async" width="360" height="360"></div>
       <div class="bd"><h3>${esc(it.n)}</h3>${it.d?`<p class="desc">${esc(it.d)}</p>`:''}<div class="prices">${priceHtml(it,k)}</div>${actions(k)}</div></article>`;
   }).join('');
-  return `<section class="sec" id="${sec.id}"><div class="sec-h"><h2>${esc(sec.t)}</h2><i></i><button class="sec-pdf" data-secpdf="${sec.id}" aria-label="أرسل القسم PDF">📄 PDF</button></div>${sec.note?`<p class="note">${esc(sec.note)}</p>`:''}<div class="${sec.list?'list':'grid'}">${body}</div></section>`;
+  return `<section class="sec" id="${sec.id}"><div class="sec-h"><h2>${esc(sec.t)}</h2><i></i><button class="sec-pdf" data-secpdf="${sec.id}" aria-label="أرسل القسم PDF">📄 أرسل القسم PDF</button></div>${sec.note?`<p class="note">${esc(sec.note)}</p>`:''}<div class="${sec.list?'list':'grid'}">${body}</div></section>`;
 }).join('');
 tabsEl.innerHTML=MENU.map((s,i)=>`<button class="tab${i?'':' on'}" data-id="${s.id}">${esc(s.t)}</button>`).join('');
 document.querySelectorAll('.sec').forEach(s=>io.observe(s));
@@ -463,7 +460,6 @@ menuEl.addEventListener('click',e=>{
   if(b){const k=+b.dataset.k; all[k].sel=+b.dataset.i;
     b.parentNode.querySelectorAll('button.price').forEach(x=>{const on=x===b;x.classList.toggle('sel',on);x.setAttribute('aria-pressed',on)});
     const sw=b.parentNode.querySelector('[data-skw]');if(sw){const t=all[k].sizes[all[k].sel][2];sw.hidden=!t;sw.textContent='🍢 '+t;}return;}
-  const pb=e.target.closest('[data-pdf]');if(pb){e.preventDefault();menuPdf('item',all[+pb.dataset.pdf]);return;}
   const sp=e.target.closest('[data-secpdf]');if(sp){e.preventDefault();const sc=(window.TK_MENU||[]).find(x=>x.id===sp.dataset.secpdf);if(sc)menuPdf('sec',sc);return;}
   const w=e.target.closest('.wa');
   if(w){e.preventDefault(); addToCart(all[+w.dataset.k],w);}
