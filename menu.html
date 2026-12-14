@@ -67,6 +67,7 @@ main{max-width:980px;margin:0 auto;padding:6px 14px 40px}
 .price small{font-size:12px;font-weight:700}
 .price s{font-size:12px;color:var(--muted);font-weight:700}
 button.price{cursor:pointer}
+.skw[hidden]{display:none}.skw{flex-basis:100%;justify-content:center;display:inline-flex;align-items:center;gap:4px;border:1.5px dashed var(--pill-line);border-radius:12px;padding:4px 10px;font-size:13px;font-weight:800}
 button.price.sel{background:var(--orange);border-color:var(--orange);color:#fff}
 button.price.sel s{color:#ffe2d2}
 .acts{display:flex;gap:8px;margin-top:auto}
@@ -417,9 +418,10 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 const all=[]; let n=0;
 
 function priceHtml(it,k){
-  if(it.sizes) return it.sizes.map((s,i)=>`<button class="price${i?'':' sel'}" data-k="${k}" data-i="${i}" aria-pressed="${!i}"><small>${esc(s[0])}</small>${s[1]} <small>درهم</small></button>`).join('');
-  if(it.txt) return `<span class="price"><small>${esc(it.txt)}</small></span>`;
-  return `<span class="price">${it.p} <small>درهم</small>${it.old?` <s>${it.old}</s>`:''}</span>`;
+  const skw=it.sk?`<span class="skw">🍢 ${esc(it.sk)}</span>`:'';
+  if(it.sizes) return it.sizes.map((s,i)=>`<button class="price${i?'':' sel'}" data-k="${k}" data-i="${i}" aria-pressed="${!i}"><small>${esc(s[0])}</small>${s[1]} <small>درهم</small></button>`).join('')+(it.sizes.some(s=>s[2])?`<span class="skw" data-skw="${k}"${it.sizes[0][2]?'':' hidden'}>🍢 ${esc(it.sizes[0][2])}</span>`:'')+skw;
+  if(it.txt) return `<span class="price"><small>${esc(it.txt)}</small></span>`+skw;
+  return `<span class="price">${it.p} <small>درهم</small>${it.old?` <s>${it.old}</s>`:''}</span>`+skw;
 }
 function actions(k){
   return `<div class="acts"><a class="wa" href="#" data-k="${k}">${ICON_CART}<span>أضف</span></a><a class="call" href="tel:${CALL}" aria-label="اتصال">${ICON_CALL}</a></div>`;
@@ -446,7 +448,8 @@ document.querySelectorAll('.sec').forEach(s=>io.observe(s));
 menuEl.addEventListener('click',e=>{
   const b=e.target.closest('button.price');
   if(b){const k=+b.dataset.k; all[k].sel=+b.dataset.i;
-    b.parentNode.querySelectorAll('button.price').forEach(x=>{const on=x===b;x.classList.toggle('sel',on);x.setAttribute('aria-pressed',on)});return;}
+    b.parentNode.querySelectorAll('button.price').forEach(x=>{const on=x===b;x.classList.toggle('sel',on);x.setAttribute('aria-pressed',on)});
+    const sw=b.parentNode.querySelector('[data-skw]');if(sw){const t=all[k].sizes[all[k].sel][2];sw.hidden=!t;sw.textContent='🍢 '+t;}return;}
   const w=e.target.closest('.wa');
   if(w){e.preventDefault(); addToCart(all[+w.dataset.k],w);}
 });
@@ -629,7 +632,7 @@ q.addEventListener('input',()=>{filter(q.value);window.scrollTo({top:menuEl.offs
 function fromDb(secs,items){
   return secs.map(s=>({id:'s-'+s.id,t:s.title,note:s.note||'',list:!!s.is_list,
     items:items.filter(i=>i.section_id===s.id).map(i=>({n:i.name,p:i.price,old:i.old_price,
-      sizes:(i.sizes&&i.sizes.length)?i.sizes.map(z=>[z.label,z.price]):null,txt:i.price_text||'',d:i.description||'',img:i.image_url||''}))
+      sizes:(i.sizes&&i.sizes.length)?i.sizes.map(z=>[z.label,z.price,z.sk||'']):null,txt:i.price_text||'',d:i.description||'',img:i.image_url||'',sk:i.skewers||''}))
   })).filter(s=>s.items.length);
 }
 async function loadMenu(){
