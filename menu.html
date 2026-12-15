@@ -84,6 +84,7 @@ button.price.sel s{color:#ffe2d2}
 .row:first-child{border-top:0}
 .row .nm{flex:1;min-width:0}
 .row h3{font-size:15.5px;font-weight:800;line-height:1.4}
+.grid>.row{grid-column:1/-1;background:var(--card,#fff);border:1.5px solid var(--line,#eee);border-radius:18px;padding:12px}
 .row .prices{margin:4px 0 0}
 .row .price{font-size:13.5px;padding:3px 10px}
 .row .wa{flex:none;font-size:14px;padding:8px 12px;border-radius:12px}
@@ -91,6 +92,13 @@ button.price.sel s{color:#ffe2d2}
 .row .call{width:40px;height:38px;border-radius:12px}
 .row .call svg{width:18px;height:18px}
 
+.sec-pdf{flex:none;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:6px 10px;font:inherit;font-size:13px;font-weight:800;color:var(--ink);cursor:pointer}
+.pdfall{display:flex;align-items:center;justify-content:center;gap:8px;margin:10px 16px 0;width:calc(100% - 32px);padding:12px;border:1.5px dashed var(--orange);border-radius:16px;background:var(--card);color:var(--ink);font:inherit;font-size:15px;font-weight:900;cursor:pointer}
+.pdfwait{position:fixed;inset:0;z-index:90;background:rgba(30,18,10,.55);display:flex;align-items:center;justify-content:center;padding:20px}
+.pdfwait div{background:#fff;border-radius:18px;padding:18px 22px;font-weight:900;font-size:16px;text-align:center;max-width:320px;line-height:1.7}
+.pdfwait small{display:block;font-size:13px;color:var(--muted);font-weight:700}
+.pdfdlg .bt{display:flex;gap:8px;margin-top:12px;justify-content:center}.pdfdlg .bt button{border:0;border-radius:12px;padding:10px 16px;font:inherit;font-weight:900;cursor:pointer;background:var(--pill)}.pdfdlg .bt .go{background:var(--green);color:#fff}
+#pdfRoot{position:fixed;left:-10000px;top:0;width:794px;direction:rtl}
 .empty{display:none;text-align:center;font-weight:800;color:var(--muted);padding:40px 10px}
 .bfx{display:flex;align-items:center;gap:12px;margin:14px 16px 0;padding:13px 14px;background:var(--card);border:1.5px solid var(--line);border-radius:18px;color:var(--ink);text-decoration:none}
 .bfx .ic{width:46px;height:46px;border-radius:14px;background:var(--pill);display:grid;place-items:center;font-size:24px;flex:none}
@@ -186,6 +194,8 @@ body.has-cart footer{padding-bottom:110px}
   <span class="tx"><b>بوفيهات تنوركو</b><small>منيو البوفيهات للمناسبات · <span dir="ltr">+971 50 088 8916</span></small></span>
   <span class="go">افتح المنيو</span>
 </a>
+
+<button class="pdfall" id="pdfAll" type="button">📄 أرسل المنيو كامل PDF — بالصور والأسعار</button>
 
 <div class="bar">
   <div class="bar-in">
@@ -438,7 +448,7 @@ menuEl.innerHTML=MENU.map(sec=>{
     return `<article class="card" data-name="${esc(it.n)}"><div class="ph"><img src="${esc(imgUrl(it.img))}" alt="${esc(it.n)}" loading="lazy" decoding="async" width="360" height="360"></div>
       <div class="bd"><h3>${esc(it.n)}</h3>${it.d?`<p class="desc">${esc(it.d)}</p>`:''}<div class="prices">${priceHtml(it,k)}</div>${actions(k)}</div></article>`;
   }).join('');
-  return `<section class="sec" id="${sec.id}"><div class="sec-h"><h2>${esc(sec.t)}</h2><i></i></div>${sec.note?`<p class="note">${esc(sec.note)}</p>`:''}<div class="${sec.list?'list':'grid'}">${body}</div></section>`;
+  return `<section class="sec" id="${sec.id}"><div class="sec-h"><h2>${esc(sec.t)}</h2><i></i><button class="sec-pdf" data-secpdf="${sec.id}" aria-label="أرسل القسم PDF">📄 أرسل القسم PDF</button></div>${sec.note?`<p class="note">${esc(sec.note)}</p>`:''}<div class="${sec.list?'list':'grid'}">${body}</div></section>`;
 }).join('');
 tabsEl.innerHTML=MENU.map((s,i)=>`<button class="tab${i?'':' on'}" data-id="${s.id}">${esc(s.t)}</button>`).join('');
 document.querySelectorAll('.sec').forEach(s=>io.observe(s));
@@ -450,10 +460,90 @@ menuEl.addEventListener('click',e=>{
   if(b){const k=+b.dataset.k; all[k].sel=+b.dataset.i;
     b.parentNode.querySelectorAll('button.price').forEach(x=>{const on=x===b;x.classList.toggle('sel',on);x.setAttribute('aria-pressed',on)});
     const sw=b.parentNode.querySelector('[data-skw]');if(sw){const t=all[k].sizes[all[k].sel][2];sw.hidden=!t;sw.textContent='🍢 '+t;}return;}
+  const sp=e.target.closest('[data-secpdf]');if(sp){e.preventDefault();const sc=(window.TK_MENU||[]).find(x=>x.id===sp.dataset.secpdf);if(sc)menuPdf('sec',sc);return;}
   const w=e.target.closest('.wa');
   if(w){e.preventDefault(); addToCart(all[+w.dataset.k],w);}
 });
 
+
+
+/* ===================== PDF: صنف لوحده / قسم / المنيو كامل (بالصور والأسعار) ===================== */
+function loadLib(src,test){return new Promise((res,rej)=>{if(test())return res();const s=document.createElement('script');s.src=src;s.onload=()=>test()?res():rej(new Error('lib'));s.onerror=()=>rej(new Error('تعذر تحميل أداة PDF — تأكد من الإنترنت'));document.head.appendChild(s)})}
+const PDF_LOGO=(document.querySelector('.hero img')||{}).src||'';
+const imgCache={};
+function toDataUrl(u){
+  if(!u)return Promise.resolve('');if(/^data:/.test(u))return Promise.resolve(u);
+  if(imgCache[u])return imgCache[u];
+  return imgCache[u]=fetch(u,{mode:'cors'}).then(r=>r.ok?r.blob():null).then(b=>b?new Promise(res=>{const f=new FileReader();f.onload=()=>res(f.result);f.onerror=()=>res('');f.readAsDataURL(b)}):'').catch(()=>'');
+}
+const skTxt=v=>{v=String(v||'').trim();return /^[\d+ ]+$/.test(v)?v+' سيخ':v};
+function pricesBlock(it,big){
+  const fs=big?20:15;
+  if(it.sizes)return it.sizes.map(z=>`<span style="display:inline-block;margin:3px;border:1.5px solid #f0d2bc;background:#fff5ec;border-radius:12px;padding:5px 12px;font-size:${fs}px;font-weight:900">${esc(z[0])}: ${z[1]} <small style="font-size:${fs-4}px">درهم</small>${z[2]?` <small style="font-size:${fs-4}px;color:#b4501f">· 🍢 ${esc(skTxt(z[2]))}</small>`:''}</span>`).join('');
+  if(it.txt)return `<span style="font-size:${fs}px;font-weight:800">${esc(it.txt)}</span>`;
+  return `<span style="display:inline-block;margin:3px;border:1.5px solid #f0d2bc;background:#fff5ec;border-radius:12px;padding:5px 12px;font-size:${fs}px;font-weight:900">${it.p} <small style="font-size:${fs-4}px">درهم</small></span>${it.sk?` <span style="font-size:${fs-3}px;font-weight:800;color:#b4501f">🍢 ${esc(skTxt(it.sk))}</span>`:''}`;
+}
+const PDF_HEAD=t=>`<div style="display:flex;align-items:center;gap:16px;background:linear-gradient(135deg,#e8692f,#b8401a);color:#fff;border-radius:20px;padding:16px 22px">${PDF_LOGO?`<img src="${PDF_LOGO}" style="width:74px;height:74px;border-radius:16px;object-fit:cover;background:#fff">`:''}<div style="flex:1"><div style="font-size:30px;font-weight:900">مطعم ومطبخ تنوركو</div><div style="font-size:16px;font-weight:700;opacity:.95">${esc(t)}</div></div></div>`;
+const PDF_FOOT=`<div style="text-align:center;background:#2a1a0e;color:#fff;border-radius:16px;padding:12px;font-size:15px;font-weight:800;line-height:1.8">📞 للطلب: <span dir="ltr">050 088 8917</span> · <span dir="ltr">050 088 8916</span> · <span dir="ltr">03 732 5055</span><br>📍 العين – بالقرب من بوادي مول · الأسعار بالدرهم الإماراتي</div>`;
+function itemCell(it,img){
+  return `<div style="flex:1;min-width:0;background:#fff;border:1.5px solid #f0dfd0;border-radius:18px;overflow:hidden">${img?`<img src="${img}" style="width:100%;height:185px;object-fit:cover;display:block">`:''}<div style="padding:12px 14px"><div style="font-size:19px;font-weight:900;line-height:1.4">${esc(it.n)}</div>${it.d?`<div style="font-size:13px;font-weight:700;color:#7a6555;margin-top:3px;line-height:1.5">${esc(it.d)}</div>`:''}<div style="margin-top:6px">${pricesBlock(it,false)}</div></div></div>`;
+}
+async function menuPdf(kind,obj){
+  const wait=document.createElement('div');wait.className='pdfwait';wait.innerHTML='<div>⏳ جاري تجهيز ملف PDF…<small>لحظات، نجهّز الصور والأسعار</small></div>';document.body.appendChild(wait);
+  const root=document.createElement('div');root.id='pdfRoot';root.style.fontFamily=getComputedStyle(document.body).fontFamily;root.style.color='#2a1a0e';document.body.appendChild(root);
+  try{
+    await Promise.all([
+      loadLib('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js',()=>!!window.html2canvas),
+      loadLib('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js',()=>!!(window.jspdf&&window.jspdf.jsPDF))]);
+    const blocks=[];let title,fname;
+    if(kind==='item'){
+      const it=obj,img=await toDataUrl(imgUrl(it.img));
+      title=it.n;fname='تنوركو - '+it.n;
+      blocks.push(PDF_HEAD(it.sec||'المنيو'));
+      blocks.push(`<div style="background:#fff;border:1.5px solid #f0dfd0;border-radius:22px;overflow:hidden">${img?`<img src="${img}" style="width:100%;height:520px;object-fit:cover;display:block">`:''}<div style="padding:20px 24px"><div style="font-size:32px;font-weight:900">${esc(it.n)}</div>${it.d?`<div style="font-size:18px;font-weight:700;color:#7a6555;margin-top:6px;line-height:1.6">${esc(it.d)}</div>`:''}<div style="margin-top:12px">${pricesBlock(it,true)}</div></div></div>`);
+      const sec=(window.TK_MENU||[]).find(x=>x.t===it.sec);if(sec&&sec.note)blocks.push(`<div style="background:#fff5ec;border:1.5px solid #f0d2bc;border-radius:14px;padding:10px 16px;font-size:16px;font-weight:800">📝 ${esc(sec.note)}</div>`);
+      blocks.push(PDF_FOOT);
+    }else{
+      const secs=kind==='sec'?[obj]:(window.TK_MENU||[]);
+      title=kind==='sec'?obj.t:'المنيو كامل';fname='تنوركو - '+(kind==='sec'?obj.t.replace(/\s+/g,' '):'المنيو كامل');
+      blocks.push(PDF_HEAD(kind==='sec'?obj.t:'المنيو كامل — بالصور والأسعار'));
+      for(const sec of secs){
+        blocks.push(`<div style="font-size:26px;font-weight:900;border-bottom:3px solid #e8692f;padding:6px 4px">${esc(sec.t)}</div>`+(sec.note?`<div style="font-size:14px;font-weight:700;color:#7a6555;padding:6px 4px 0">${esc(sec.note)}</div>`:''));
+        const imgs=await Promise.all(sec.items.map(it=>sec.list?'':toDataUrl(imgUrl(it.img))));
+        for(let i=0;i<sec.items.length;i+=2){
+          const a=sec.items[i],b=sec.items[i+1];
+          blocks.push(`<div style="display:flex;gap:14px">${itemCell(a,imgs[i])}${b?itemCell(b,imgs[i+1]):'<div style="flex:1"></div>'}</div>`);
+        }
+      }
+      blocks.push(PDF_FOOT);
+    }
+    const pdf=new window.jspdf.jsPDF({unit:'pt',format:'a4',compress:true}),PW=595.28,PH=841.89,M=22,W=PW-2*M;let y=M;
+    for(const html of blocks){
+      root.innerHTML=`<div style="padding:4px;background:#fdf4ec">${html}</div>`;
+      await Promise.all([...root.querySelectorAll('img')].map(im=>im.complete?0:new Promise(r=>{im.onload=im.onerror=r})));
+      const cv=await window.html2canvas(root.firstChild,{scale:2,backgroundColor:'#fdf4ec',useCORS:true,logging:false});
+      const h=cv.height*W/cv.width;
+      if(y+h>PH-M&&y>M){pdf.addPage();y=M}
+      if(y===M){pdf.setFillColor(253,244,236);pdf.rect(0,0,PW,PH,'F')}
+      pdf.addImage(cv.toDataURL('image/jpeg',.86),'JPEG',M,y,W,Math.min(h,PH-2*M));y+=h+8;
+    }
+    const blob=pdf.output('blob'),file=new File([blob],fname+'.pdf',{type:'application/pdf'});
+    wait.remove();
+    pdfDialog(file,title);
+  }catch(err){wait.remove();alert('ما قدرنا نجهّز الملف: '+(err.message||err))}
+  finally{root.remove()}
+}
+function pdfDialog(file,title){
+  const d=document.createElement('div');d.className='pdfwait pdfdlg';
+  const canShare=!!(navigator.canShare&&navigator.canShare({files:[file]}));
+  d.innerHTML=`<div>✅ الملف جاهز<small>${esc(title)}</small><div class="bt">${canShare?'<button class="go" data-a="share">📤 أرسل</button>':''}<button ${canShare?'':'class="go"'} data-a="dl">⬇️ تحميل</button><button data-a="x">إغلاق</button></div></div>`;
+  d.onclick=async e=>{const a=e.target.dataset&&e.target.dataset.a;if(!a&&e.target!==d)return;
+    if(a==='share'){try{await navigator.share({files:[file],title:'تنوركو — '+title})}catch(_){}}
+    else if(a==='dl'){const u=URL.createObjectURL(file),l=document.createElement('a');l.href=u;l.download=file.name;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
+    d.remove()};
+  document.body.appendChild(d);
+}
+document.getElementById('pdfAll').onclick=()=>{if(!(window.TK_MENU||[]).length)return alert('المنيو لسا يتحمّل…');menuPdf('all')};
 
 /* ===================== الطلب ===================== */
 const REST={lat:CONFIG.REST_LAT||24.160075,lng:CONFIG.REST_LNG||55.825521};
