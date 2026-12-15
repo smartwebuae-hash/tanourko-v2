@@ -185,11 +185,14 @@ body.has-cart footer{padding-bottom:110px}
 .ups .tabs button{flex:none;border:1.5px solid var(--pill-line);background:#fff;border-radius:20px;padding:6px 14px;font-size:13.5px;font-weight:800;color:var(--ink)}
 .ups .tabs button.on{background:var(--orange);border-color:var(--orange);color:#fff}
 .ups .lst{overflow-y:auto;padding:0 14px 10px;flex:1}
-.ups .it{display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:8px;margin-bottom:8px}
-.ups .it img,.ups .it .ph0{width:58px;height:58px;border-radius:12px;object-fit:cover;flex:none;background:var(--pill)}
-.ups .it .nm{flex:1;min-width:0;font-size:14.5px;font-weight:800;line-height:1.4}
-.ups .it .pr{display:flex;flex-wrap:wrap;gap:5px;justify-content:flex-end;max-width:52%}
-.ups .it .pr button{border:1.5px solid var(--pill-line);background:var(--pill);border-radius:12px;padding:4px 10px;font-size:13px;font-weight:900;color:var(--ink);position:relative}
+.ups .lst{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:max-content;gap:10px;align-content:start;min-height:0}
+.ups .hd,.ups .tabs,.ups .ft{flex:none}
+.ups .it{background:#fff;border:1.5px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.ups .it img,.ups .it .ph0{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--pill)}
+.ups .it .tg{position:absolute;top:8px;right:8px;background:rgba(42,26,14,.78);color:#fff;font-size:11px;font-weight:800;border-radius:10px;padding:2px 8px}
+.ups .it .nm{padding:8px 10px 2px;font-size:14px;font-weight:900;line-height:1.4;flex:1}
+.ups .it .pr{display:flex;flex-wrap:wrap;gap:5px;padding:4px 8px 10px}
+.ups .it .pr button{flex:1 1 auto;border:1.5px solid var(--pill-line);background:var(--pill);border-radius:12px;padding:5px 8px;font-size:13px;font-weight:900;color:var(--ink)}
 .ups .it .pr button.got{background:var(--green);border-color:var(--green);color:#fff}
 .ups .it .pr button i{font-style:normal;font-size:11px;font-weight:800;opacity:.8}
 .ups .ft{display:flex;gap:8px;padding:10px 14px 14px;border-top:1px solid var(--line)}
@@ -617,25 +620,30 @@ function addToCart(it,btn){
 /* ===================== كمّل وجبتك ===================== */
 const UPS_MAIN=['s-1','s-2','s-3','s-20','s-18'];            // الأقسام الرئيسية: لحم، دجاج، سمك، مشاوي، صالونة
 const UPS_ADD=[['s-4','🥗 مقبلات وسلطات'],['s-5','🔥 مقبلات ساخنة'],['s-8','🥤 مشروبات'],['s-7','🧃 عصائر'],['s-6','🍰 حلويات']];
+const upsTop=it=>it.sizes?Math.max(...it.sizes.map(z=>+z[1]||0)):(+it.p||0);
 function openUpsell(main){
   if(document.querySelector('.ups'))return;
   const M=window.TK_MENU||[];
-  const tabs=UPS_ADD.map(([id,t])=>{const sc=M.find(x=>x.id===id);return sc&&sc.items.some(i=>!i.txt)?{id,t,items:sc.items.filter(i=>!i.txt)}:null}).filter(Boolean);
-  if(!tabs.length)return;
+  /* كل قسم مرتب من الأغلى للأرخص */
+  const cats=UPS_ADD.map(([id,t])=>{const sc=M.find(x=>x.id===id);const items=sc?sc.items.filter(i=>!i.txt).slice().sort((x,y)=>upsTop(y)-upsTop(x)):[];return items.length?{id,t,items}:null}).filter(Boolean);
+  if(!cats.length)return;
+  /* «⭐ مقترح لك»: أغلى طبقين من كل قسم */
+  const sug=[];cats.forEach(c=>c.items.slice(0,2).forEach(it=>sug.push({it,tag:c.t})));
+  const tabs=[{t:'⭐ مقترح لك',items:sug}].concat(cats.map(c=>({t:c.t,items:c.items.map(it=>({it}))})));
   let added=0;
   const d=document.createElement('div');d.className='ups';
-  const row=(it,ti,ii)=>{const im=imgUrl(it.img);
+  const card=(o,ti,ii)=>{const it=o.it,im=imgUrl(it.img);
     const opts=it.sizes?it.sizes.map((z,zi)=>`<button data-u="${ti}:${ii}:${zi}"><i>${esc(z[0])}</i> ${z[1]} درهم</button>`).join(''):`<button data-u="${ti}:${ii}:-1">+ ${it.p} درهم</button>`;
-    return `<div class="it">${im?`<img src="${im}" alt="" loading="lazy">`:'<span class="ph0"></span>'}<div class="nm">${esc(it.n)}</div><div class="pr">${opts}</div></div>`};
-  const show=ti=>{d.querySelectorAll('.tabs button').forEach((b,i)=>b.classList.toggle('on',i===ti));d.querySelector('.lst').innerHTML=tabs[ti].items.map((it,ii)=>row(it,ti,ii)).join('');d.querySelector('.lst').scrollTop=0};
-  d.innerHTML=`<div class="box" role="dialog" aria-label="كمّل وجبتك"><div class="hd"><b>😋 كمّل وجبتك</b><small>أضفنا «${esc(main.n)}» — تبي معها مقبلات أو مشروب أو حلى؟</small></div>
+    return `<div class="it">${im?`<img src="${im}" alt="" loading="lazy">`:'<span class="ph0"></span>'}${o.tag?`<span class="tg">${o.tag}</span>`:''}<div class="nm">${esc(it.n)}</div><div class="pr">${opts}</div></div>`};
+  const show=ti=>{d.querySelectorAll('.tabs button').forEach((b,i)=>b.classList.toggle('on',i===ti));const l=d.querySelector('.lst');l.innerHTML=tabs[ti].items.map((o,ii)=>card(o,ti,ii)).join('');l.scrollTop=0};
+  d.innerHTML=`<div class="box" role="dialog" aria-label="كمّل وجبتك"><div class="hd"><b>😋 كمّل وجبتك</b><small>أضفنا «${esc(main.n)}» — هذي اقتراحاتنا لك مع وجبتك</small></div>
     <div class="tabs">${tabs.map((t,i)=>`<button data-tab="${i}">${t.t}</button>`).join('')}</div><div class="lst"></div>
     <div class="ft"><button class="no" data-x>لا شكراً</button><button class="ok" data-x>تم ✓</button></div></div>`;
   d.onclick=e=>{
     if(e.target===d||e.target.closest('[data-x]')){d.remove();return}
     const tb=e.target.closest('[data-tab]');if(tb)return show(+tb.dataset.tab);
     const u=e.target.closest('[data-u]');if(!u)return;
-    const [ti,ii,zi]=u.dataset.u.split(':').map(Number),it=tabs[ti].items[ii];
+    const [ti,ii,zi]=u.dataset.u.split(':').map(Number),it=tabs[ti].items[ii].it;
     window.tkAddToCart(it,zi);added++;
     u.classList.add('got');const c=(+u.dataset.c||0)+1;u.dataset.c=c;
     if(!u.dataset.t)u.dataset.t=u.innerHTML;u.innerHTML=`✓ ${c>1?c+' × ':''}`+u.dataset.t.replace('+ ','');
