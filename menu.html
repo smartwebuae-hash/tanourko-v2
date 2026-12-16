@@ -489,15 +489,18 @@ let pdfLibsP=null;const warmPdf=()=>{if(!pdfLibsP)pdfLibsP=PDF_LIBS().catch(e=>{
 ['pointerdown','mouseover','touchstart','focusin'].forEach(ev=>document.addEventListener(ev,e=>{if(e.target.closest&&e.target.closest('#pdfAll,[data-secpdf]'))warmPdf()},{passive:true}));
 const skTxt=v=>{v=String(v||'').trim();return /^[\d+ ]+$/.test(v)?v+' سيخ':v};
 function pricesBlock(it,big){
+  /* كل سعر بسطر: الاسم يمين والسعر يسار — مرتب ومتساوي بكل البطاقات */
   const fs=big?20:15;
-  if(it.sizes)return it.sizes.map(z=>`<span style="display:inline-block;margin:3px;border:1.5px solid #f0d2bc;background:#fff5ec;border-radius:12px;padding:5px 12px;font-size:${fs}px;font-weight:900">${esc(z[0])}: ${z[1]} <small style="font-size:${fs-4}px">درهم</small>${z[2]?` <small style="font-size:${fs-4}px;color:#b4501f">· 🍢 ${esc(skTxt(z[2]))}</small>`:''}</span>`).join('');
-  if(it.txt)return `<span style="font-size:${fs}px;font-weight:800">${esc(it.txt)}</span>`;
-  return `<span style="display:inline-block;margin:3px;border:1.5px solid #f0d2bc;background:#fff5ec;border-radius:12px;padding:5px 12px;font-size:${fs}px;font-weight:900">${it.p} <small style="font-size:${fs-4}px">درهم</small></span>${it.sk?` <span style="font-size:${fs-3}px;font-weight:800;color:#b4501f">🍢 ${esc(skTxt(it.sk))}</span>`:''}`;
+  const line=(l,v,sk)=>`<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:3px 2px;border-top:1px dashed #ecd5c2;font-size:${fs}px;font-weight:800"><span>${esc(l)}${sk?` <small style="font-size:${fs-3}px;color:#b4501f">🍢 ${esc(skTxt(sk))}</small>`:''}</span><span style="white-space:nowrap;font-weight:900;color:#b8401a">${esc(v)} <small style="font-size:${fs-4}px;color:#2a1a0e">درهم</small></span></div>`;
+  if(it.sizes)return it.sizes.map(z=>line(z[0],z[1],z[2])).join('');
+  if(it.txt)return `<div style="padding:5px 2px;border-top:1px dashed #ecd5c2;font-size:${fs}px;font-weight:800">${esc(it.txt)}</div>`;
+  return line('السعر',it.p,it.sk);
 }
-const PDF_HEAD=t=>`<div style="display:flex;align-items:center;gap:16px;background:linear-gradient(135deg,#e8692f,#b8401a);color:#fff;border-radius:20px;padding:16px 22px">${PDF_LOGO?`<img src="${PDF_LOGO}" style="width:74px;height:74px;border-radius:16px;object-fit:cover;background:#fff">`:''}<div style="flex:1"><div style="font-size:30px;font-weight:900">مطعم ومطبخ تنوركو</div><div style="font-size:16px;font-weight:700;opacity:.95">${esc(t)}</div></div></div>`;
+const PDF_HEAD=t=>`<div style="display:flex;align-items:center;gap:16px;background:linear-gradient(135deg,#e8692f,#b8401a);color:#fff;border-radius:20px;padding:10px 18px">${PDF_LOGO?`<img src="${PDF_LOGO}" style="width:58px;height:58px;border-radius:16px;object-fit:cover;background:#fff">`:''}<div style="flex:1"><div style="font-size:25px;font-weight:900">مطعم ومطبخ تنوركو</div><div style="font-size:16px;font-weight:700;opacity:.95">${esc(t)}</div></div></div>`;
 const PDF_FOOT=`<div style="text-align:center;background:#2a1a0e;color:#fff;border-radius:16px;padding:12px;font-size:15px;font-weight:800;line-height:1.8">📞 للطلب: <span dir="ltr">050 088 8917</span> · <span dir="ltr">050 088 8916</span> · <span dir="ltr">03 732 5055</span><br>📍 العين – بالقرب من بوادي مول · الأسعار بالدرهم الإماراتي</div>`;
+const PDF_PF=`<div class="pf"><span>📞 للطلب: <span dir="ltr">050 088 8917</span> · <span dir="ltr">050 088 8916</span> · <span dir="ltr">03 732 5055</span></span><span>📍 العين – بالقرب من بوادي مول</span></div>`;
 function itemCell(it,img){
-  return `<div style="flex:1;min-width:0;background:#fff;border:1.5px solid #f0dfd0;border-radius:18px;overflow:hidden">${img?`<img src="${img}" style="width:100%;height:185px;object-fit:cover;display:block">`:''}<div style="padding:12px 14px"><div style="font-size:19px;font-weight:900;line-height:1.4">${esc(it.n)}</div>${it.d?`<div style="font-size:13px;font-weight:700;color:#7a6555;margin-top:3px;line-height:1.5">${esc(it.d)}</div>`:''}<div style="margin-top:6px">${pricesBlock(it,false)}</div></div></div>`;
+  return `<div style="flex:1;min-width:0;background:#fff;border:1.5px solid #f0dfd0;border-radius:18px;overflow:hidden">${img?`<img src="${img}" style="width:100%;height:128px;object-fit:cover;display:block">`:''}<div style="padding:10px 14px 8px"><div style="font-size:18px;font-weight:900;line-height:1.4">${esc(it.n)}</div>${it.d?`<div style="font-size:12.5px;font-weight:700;color:#7a6555;margin-top:2px;line-height:1.5">${esc(it.d)}</div>`:''}<div style="margin-top:6px">${pricesBlock(it,false)}</div></div></div>`;
 }
 async function menuPdf(kind,obj){
   if(menuPdf.busy)return;menuPdf.busy=true;
@@ -510,7 +513,7 @@ async function menuPdf(kind,obj){
     const secs=kind==='sec'?[obj]:(window.TK_MENU||[]);
     const title=kind==='sec'?obj.t:'المنيو كامل',fname='تنوركو - '+(kind==='sec'?obj.t.replace(/\s+/g,' '):'المنيو كامل');
     const fontLink=(document.querySelector('link[href*="fonts.googleapis"][href*="Cairo"]')||{}).href||'';
-    fr.srcdoc=`<!doctype html><html dir="rtl"><head><meta charset="utf-8">${fontLink?`<link rel="stylesheet" href="${fontLink}">`:''}<style>*{box-sizing:border-box}html,body{margin:0;background:#fdf4ec}body{font-family:Cairo,system-ui,sans-serif;color:#2a1a0e;width:794px}.pg{width:794px;height:1123px;padding:26px;background:#fdf4ec;overflow:hidden}.pg>*+*,#m>*+*{margin-top:10px}#m{width:742px}</style></head><body><div id="m"></div><div id="p"></div></body></html>`;
+    fr.srcdoc=`<!doctype html><html dir="rtl"><head><meta charset="utf-8">${fontLink?`<link rel="stylesheet" href="${fontLink}">`:''}<style>*{box-sizing:border-box}html,body{margin:0;background:#fdf4ec}body{font-family:Cairo,system-ui,sans-serif;color:#2a1a0e;width:794px}.pg{position:relative;width:794px;height:1123px;padding:18px 26px 0;background:#fdf4ec;overflow:hidden}.pf{position:absolute;left:26px;right:26px;bottom:14px;height:36px;display:flex;align-items:center;justify-content:center;gap:10px;background:#2a1a0e;color:#fff;border-radius:12px;font-size:13.5px;font-weight:800}.pg>*+*,#m>*+*{margin-top:10px}#m{width:742px}</style></head><body><div id="m"></div><div id="p"></div></body></html>`;
     const frReady=new Promise(r=>{fr.onload=r});document.body.appendChild(fr);
     /* الصور: مصغّرة وبالتوازي */
     const list=[];secs.forEach(sec=>sec.items.forEach(it=>{if(!sec.list&&it.img)list.push(it)}));
@@ -525,24 +528,30 @@ async function menuPdf(kind,obj){
         blocks.push(`<div style="display:flex;gap:14px">${itemCell(a,ia)}${b?itemCell(b,ib):'<div style="flex:1"></div>'}</div>`);
       }
     }
-    blocks.push(PDF_FOOT);
     const fd=fr.contentDocument,m=fd.getElementById('m');
     m.innerHTML=blocks.join('');
     try{await fr.contentWindow.document.fonts.ready}catch(_){}
     await Promise.all([...m.querySelectorAll('img')].map(im=>im.complete?0:new Promise(r=>{im.onload=im.onerror=r})));
     /* نوزّع الأجزاء على صفحات A4 — ونصوّر كل صفحة مرة وحدة بس */
-    const AV=1123-52,G=10,pages=[];let cur=[],h=0;
-    for(const el of [...m.children]){const eh=el.offsetHeight;
-      if(cur.length&&h+G+eh>AV){pages.push(cur);cur=[];h=0}
-      h+=(cur.length?G:0)+eh;cur.push(el);}
-    if(cur.length)pages.push(cur);
-    /* عنوان القسم ما يبقى لحاله آخر الصفحة */
-    for(let i=0;i<pages.length-1;i++){const pg=pages[i],last=pg[pg.length-1];if(pg.length>1&&last.hasAttribute('data-t')){pages[i+1].unshift(pg.pop())}}
-    const P=fd.getElementById('p');m.remove();
+    /* نوزّع الأجزاء على صفحات A4 بالقياس الفعلي — وكل صفحة تتصور مرة وحدة بس */
+    const P=fd.getElementById('p'),LIM=1123-14-36-6,pages=[];
+    const newPage=()=>{const pg=fd.createElement('div');pg.className='pg';P.appendChild(pg);pages.push(pg);return pg};
+    let pg=newPage();
+    for(const el of [...m.children]){
+      pg.appendChild(el);
+      if(el.offsetTop+el.offsetHeight>LIM&&pg.children.length>1){
+        const move=[el];pg.removeChild(el);
+        /* عنوان القسم ما يبقى لحاله آخر الصفحة */
+        const prev=pg.lastElementChild;if(prev&&prev.hasAttribute('data-t')&&pg.children.length>1){pg.removeChild(prev);move.unshift(prev)}
+        pg=newPage();move.forEach(x=>pg.appendChild(x));
+      }
+    }
+    m.remove();
     const pdf=new window.jspdf.jsPDF({unit:'pt',format:'a4',compress:true}),PW=595.28,PH=841.89;
     for(let i=0;i<pages.length;i++){
       if(pages.length>1)prog(`نجهّز الصفحة ${i+1}/${pages.length}`);
-      const pg=fd.createElement('div');pg.className='pg';pages[i].forEach(el=>pg.appendChild(el));P.innerHTML='';P.appendChild(pg);
+      pages.forEach((x,j)=>x.style.display=j===i?'':'none');
+      const pg=pages[i];pg.insertAdjacentHTML('beforeend',PDF_PF+(pages.length>1?`<span style="position:absolute;left:44px;bottom:24px;color:#fff;font-size:12px;font-weight:800">${i+1}/${pages.length}</span>`:''));
       const cv=await window.html2canvas(pg,{scale:1.6,backgroundColor:'#fdf4ec',useCORS:true,logging:false,width:794,height:1123,windowWidth:794,windowHeight:1123});
       if(i)pdf.addPage();
       pdf.addImage(cv.toDataURL('image/jpeg',.85),'JPEG',0,0,PW,PH);
