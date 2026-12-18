@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#E8692F">
+<title>فواتير الموردين — تنوركو</title>
+<link rel="icon" href="favicon-64.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FDF4EC;--card:#fff;--line:#F0DFD0;--ink:#2A1A0E;--muted:#7A6555;--orange:#E8692F;--orange-d:#B8401A;--green:#3F9A57;--red:#D64545;--amber:#D98A12;--pill:#FBEDE2}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Cairo",system-ui,Tahoma,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;padding-bottom:env(safe-area-inset-bottom,0px)}
+button,input,select,textarea{font-family:inherit;font-size:15px;color:inherit}
+button{cursor:pointer}
+.hide{display:none!important}
+.wrap{max-width:900px;margin:0 auto;padding:14px 14px 90px}
+.login{max-width:380px;margin:10vh auto 0;background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:26px 22px;text-align:center}
+.login img{width:78px;height:78px;border-radius:18px;margin:0 auto 10px;display:block}
+.login h1{font-size:21px;font-weight:900}.login p{font-size:13px;color:var(--muted);font-weight:700;margin-bottom:14px}
+label{display:block;text-align:right;font-size:13.5px;font-weight:800;margin:11px 0 5px}
+input,select,textarea{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--orange)}
+textarea{min-height:60px;resize:vertical}
+.btn{border:0;border-radius:12px;padding:10px 16px;font-weight:900;background:var(--orange);color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn.full{width:100%;margin-top:16px;padding:12px}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn.green{background:var(--green)}.btn.red{background:#fff;color:var(--red);border:1.5px solid #f3c9c9}
+.btn.sm{padding:6px 11px;font-size:13px;border-radius:10px}
+.err{color:var(--red);font-weight:800;font-size:13px;margin-top:10px;min-height:18px}
+.top{position:sticky;top:0;z-index:20;background:var(--orange);color:#fff;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px}
+.top-in{max-width:900px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.top img{width:40px;height:40px;border-radius:10px;background:#fff}
+.top h1{font-size:17px;font-weight:900;flex:1;line-height:1.3}.top h1 small{display:block;font-size:12px;opacity:.9;font-weight:700}
+.top .btn{background:rgba(255,255,255,.18)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.stat{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:10px 12px}
+.stat small{display:block;font-size:12px;font-weight:800;color:var(--muted)}
+.stat b{font-size:19px;font-weight:900;display:block;line-height:1.4}.stat i{font-style:normal;font-size:12px;font-weight:800;color:var(--muted)}
+.stat.r b{color:var(--red)}.stat.a b{color:var(--amber)}.stat.g b{color:var(--green)}
+@media(max-width:640px){.stats{grid-template-columns:1fr 1fr}}
+.alert{border-radius:16px;padding:11px 14px;margin-bottom:10px;font-weight:800;font-size:14px;line-height:1.6;display:flex;gap:10px;align-items:flex-start}
+.alert.r{background:#fdeaea;border:1.5px solid #f3c1c1;color:#8f2020}.alert.a{background:#fff4df;border:1.5px solid #f2d39a;color:#7a4a00}
+.alert ul{list-style:none}.alert li{margin-top:2px}
+.tabs{display:flex;gap:6px;margin:4px 0 10px}
+.tabs button{flex:1;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:9px;font-weight:900}
+.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tools{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.tools input{flex:1;min-width:160px}.tools select{width:auto}
+.chips{display:flex;gap:6px;overflow-x:auto;margin-bottom:10px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;border:1.5px solid var(--line);background:#fff;border-radius:20px;padding:5px 13px;font-weight:800;font-size:13px}
+.chips button.on{background:var(--orange);border-color:var(--orange);color:#fff}
+.card{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:12px 14px;margin-bottom:10px;border-right:6px solid var(--line)}
+.card.st-over{border-right-color:var(--red)}.card.st-soon{border-right-color:var(--amber)}.card.st-paid{border-right-color:var(--green);opacity:.85}.card.st-later{border-right-color:#9bb4d6}
+.ch{display:flex;align-items:flex-start;gap:8px}
+.ch h3{font-size:16px;font-weight:900;flex:1;line-height:1.4}.ch h3 small{display:block;font-size:12.5px;color:var(--muted);font-weight:700}
+.badge{flex:none;font-size:12px;font-weight:900;border-radius:10px;padding:3px 9px;white-space:nowrap}
+.b-over{background:#fdeaea;color:var(--red)}.b-soon{background:#fff1d6;color:#9a5a00}.b-paid{background:#e4f4e8;color:var(--green)}.b-later{background:#e9f0fa;color:#3d5f8f}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:9px 0}
+.nums div{background:var(--pill);border-radius:12px;padding:6px 8px;text-align:center}
+.nums small{display:block;font-size:11.5px;font-weight:800;color:var(--muted)}.nums b{font-size:15px;font-weight:900}
+.nums .rem b{color:var(--red)}.nums .pd b{color:var(--green)}
+.bar{height:6px;background:#f1e4d8;border-radius:4px;overflow:hidden;margin-bottom:8px}.bar i{display:block;height:100%;background:var(--green)}
+.meta{font-size:13px;font-weight:700;color:var(--muted);line-height:1.7}
+.meta b{color:var(--ink)}
+.acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.empty{text-align:center;color:var(--muted);font-weight:800;padding:30px 10px}
+.fab{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;border:0;border-radius:18px;background:var(--orange);color:#fff;font-weight:900;font-size:16px;padding:14px 18px;box-shadow:0 8px 22px rgba(232,105,47,.4)}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(42,26,14,.45);display:flex;align-items:flex-end;justify-content:center}
+.modal .box{background:var(--bg);width:100%;max-width:560px;max-height:92vh;overflow-y:auto;border-radius:22px 22px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom,0px))}
+@media(min-width:700px){.modal{align-items:center}.modal .box{border-radius:22px}}
+.mh{display:flex;align-items:center;margin-bottom:4px}.mh h2{flex:1;font-size:18px;font-weight:900}
+.x{border:0;background:#fff;border:1.5px solid var(--line);width:34px;height:34px;border-radius:50%;font-size:18px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.plist{margin-top:12px}.plist div{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:7px 10px;margin-top:6px;font-size:13.5px;font-weight:800}
+.plist div span{flex:1}.plist div button{border:0;background:none;color:var(--red);font-size:16px}
+.toast{position:fixed;top:14px;left:50%;transform:translate(-50%,-80px);background:var(--ink);color:#fff;border-radius:14px;padding:10px 16px;font-weight:800;z-index:80;transition:.3s}
+.toast.show{transform:translate(-50%,0)}
+.hint{font-size:12px;color:var(--muted);font-weight:700;margin-top:4px}
+</style>
+</head>
+<body>
+
+<div id="loginView" class="wrap">
+  <form class="login" id="loginForm">
+    <img src="logo.webp" alt="تنوركو">
+    <h1>فواتير الموردين</h1>
+    <p>مطعم ومطبخ تنوركو — للإدارة فقط</p>
+    <input id="em" type="hidden" value="admin@tanourko-menu.com" autocomplete="username">
+    <label for="pw">كلمة المرور</label>
+    <input id="pw" type="password" required autocomplete="current-password">
+    <button class="btn full" id="loginBtn">دخول</button>
+    <div class="err" id="loginErr"></div>
+  </form>
+</div>
+
+<div id="appView" class="hide">
+  <div class="top"><div class="top-in">
+    <img src="logo.webp" alt="">
+    <h1>فواتير الموردين<small id="today"></small></h1>
+    <button class="btn sm" id="refresh" title="تحديث">↻</button>
+    <button class="btn sm" id="logout">خروج</button>
+  </div></div>
+  <div class="wrap">
+    <div id="alerts"></div>
+    <div class="stats" id="stats"></div>
+    <div class="tabs"><button data-tab="bills" class="on">🧾 الفواتير</button><button data-tab="sup">🚚 الموردين</button></div>
+
+    <div id="billsTab">
+      <div class="tools"><input id="q" type="search" placeholder="🔎 ابحث باسم المورد أو رقم الفاتورة"></div>
+      <div class="chips" id="chips">
+        <button data-f="open" class="on">غير مدفوعة</button><button data-f="over">متأخرة</button><button data-f="soon">خلال 7 أيام</button><button data-f="paid">مدفوعة</button><button data-f="all">الكل</button>
+      </div>
+      <div id="bills"></div>
+    </div>
+
+    <div id="supTab" class="hide">
+      <div class="tools"><input id="qs" type="search" placeholder="🔎 ابحث عن مورد"><button class="btn" id="addSup">+ مورد جديد</button></div>
+      <div id="sups"></div>
+    </div>
+  </div>
+  <button class="fab" id="addBill">+ فاتورة جديدة</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.79.0/dist/umd/supabase.js"></script>
+<script>
+const SUPABASE_URL="https://iekotptltmkjmieauhqc.supabase.co", SUPABASE_KEY="sb_publishable_35u5V1apSr2-DCpjp8ltmg_gIJzhXEN";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2600)};
+const money=v=>(Math.round((+v||0)*100)/100).toLocaleString('en-US',{maximumFractionDigits:2})+' درهم';
+const DAY=864e5, SOON=7;
+const fmtDate=d=>new Date(d).toLocaleDateString('ar-AE-u-nu-latn',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const fmtTime=d=>new Date(d).toLocaleTimeString('ar-AE-u-nu-latn',{hour:'numeric',minute:'2-digit'});
+const fmtDT=d=>fmtDate(d)+' — '+fmtTime(d);
+const pad=n=>String(n).padStart(2,'0');
+const toLocalInput=d=>{d=new Date(d);return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`};
+const fromLocalInput=v=>new Date(v).toISOString();
+const cleanPhone=p=>{let d=String(p||'').replace(/\D/g,'');if(d.startsWith('00'))d=d.slice(2);if(d.startsWith('0'))d='971'+d.slice(1);return d};
+
+let sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY), SUP=[], BILLS=[], PAY=[], filter='open', tab='bills';
+sb.auth.getSession().then(({data})=>{if(data.session)enter(data.session.user)});
+$('loginForm').onsubmit=async e=>{
+  e.preventDefault();$('loginErr').textContent='';$('loginBtn').disabled=true;
+  const {data,error}=await sb.auth.signInWithPassword({email:$('em').value.trim(),password:$('pw').value});
+  $('loginBtn').disabled=false;
+  if(error){$('loginErr').textContent=/Invalid/i.test(error.message)?'كلمة المرور غلط':error.message;return}
+  enter(data.user);
+};
+$('logout').onclick=async()=>{await sb.auth.signOut();location.reload()};
+$('refresh').onclick=()=>load().then(()=>toast('تم التحديث'));
+
+async function enter(user){
+  const {data,error}=await sb.from('menu_admins').select('email').ilike('email',user.email).maybeSingle();
+  if(error||!data){await sb.auth.signOut();$('loginErr').textContent='هذا الحساب ما عنده صلاحية';return}
+  $('loginView').classList.add('hide');$('appView').classList.remove('hide');
+  await load();
+  setInterval(draw,60000);           // تحديث العدّاد كل دقيقة
+  setInterval(load,5*60000);         // جلب البيانات كل 5 دقائق
+}
+async function load(){
+  const [s,b,p]=await Promise.all([
+    sb.from('bill_suppliers').select('*').order('name'),
+    sb.from('bills').select('*').order('due_at'),
+    sb.from('bill_payments').select('*').order('paid_at',{ascending:false})]);
+  const err=s.error||b.error||p.error;if(err){toast('خطأ في التحميل: '+err.message);return}
+  SUP=s.data;BILLS=b.data;PAY=p.data;draw();
+}
+
+/* حساب حالة كل فاتورة */
+function calc(b){
+  const pays=PAY.filter(p=>p.bill_id===b.id), paid=pays.reduce((a,p)=>a+(+p.amount),0), rem=Math.max(0,+b.amount-paid);
+  const due=new Date(b.due_at), now=new Date(), diff=due-now;
+  let st='later';
+  if(rem<=0.001)st='paid';else if(diff<0)st='over';else if(diff<=SOON*DAY)st='soon';
+  return{pays,paid,rem,due,diff,st,sup:SUP.find(s=>s.id===b.supplier_id)||{name:'—'}};
+}
+function whenText(c){
+  if(c.st==='paid')return'✅ مدفوعة بالكامل';
+  const d=Math.abs(c.diff),days=Math.floor(d/DAY),hrs=Math.floor(d%DAY/36e5);
+  const span=days?`${days} ${days===1?'يوم':days===2?'يومين':days<=10?'أيام':'يوم'}`:hrs?`${hrs} ساعة`:'أقل من ساعة';
+  if(c.st==='over')return`⛔ متأخرة ${span}`;
+  const today=new Date().toDateString()===c.due.toDateString();
+  return today?`⏰ اليوم الساعة ${fmtTime(c.due)}`:`⏳ باقي ${span}`;
+}
+
+function draw(){
+  const now=new Date();$('today').textContent=fmtDate(now);
+  const all=BILLS.map(b=>({b,c:calc(b)}));
+  const open=all.filter(x=>x.c.st!=='paid'), over=open.filter(x=>x.c.st==='over'), soon=open.filter(x=>x.c.st==='soon');
+  const sum=a=>a.reduce((s,x)=>s+x.c.rem,0);
+  const mStart=new Date(now.getFullYear(),now.getMonth(),1);
+  const paidMonth=PAY.filter(p=>new Date(p.paid_at)>=mStart).reduce((a,p)=>a+(+p.amount),0);
+  $('stats').innerHTML=`
+    <div class="stat"><small>إجمالي المتبقي</small><b>${money(sum(open))}</b><i>${open.length} فاتورة غير مدفوعة</i></div>
+    <div class="stat r"><small>متأخرة</small><b>${money(sum(over))}</b><i>${over.length} فاتورة</i></div>
+    <div class="stat a"><small>مستحقة خلال 7 أيام</small><b>${money(sum(soon))}</b><i>${soon.length} فاتورة</i></div>
+    <div class="stat g"><small>مدفوع هذا الشهر</small><b>${money(paidMonth)}</b><i>${PAY.filter(p=>new Date(p.paid_at)>=mStart).length} دفعة</i></div>`;
+  /* التذكيرات */
+  const li=x=>`<li>• <b>${esc(x.c.sup.name)}</b>${x.b.title?' ('+esc(x.b.title)+')':''} — باقي ${money(x.c.rem)} · ${whenText(x.c)}</li>`;
+  let al='';
+  if(over.length)al+=`<div class="alert r"><span>🔴</span><div>عندك ${over.length} فاتورة متأخرة لازم تندفع:<ul>${over.map(li).join('')}</ul></div></div>`;
+  const s3=soon.filter(x=>x.c.diff<=3*DAY);
+  if(s3.length)al+=`<div class="alert a"><span>🟠</span><div>فواتير مستحقة خلال 3 أيام:<ul>${s3.map(li).join('')}</ul></div></div>`;
+  $('alerts').innerHTML=al;
+  document.title=(over.length?`(${over.length}) `:'')+'فواتير الموردين — تنوركو';
+  drawBills(all);drawSups();
+}
+
+function drawBills(all){
+  const q=$('q').value.trim().toLowerCase();
+  let L=all.filter(x=>filter==='all'||(filter==='open'&&x.c.st!=='paid')||(filter==='soon'&&x.c.st==='soon')||x.c.st===filter);
+  if(q)L=L.filter(x=>(x.c.sup.name+' '+(x.b.title||'')+' '+(x.b.notes||'')).toLowerCase().includes(q));
+  if(filter==='paid'||filter==='all')L.sort((a,b)=>(a.c.st==='paid')-(b.c.st==='paid')||a.c.due-b.c.due);
+  const lbl={over:'متأخرة',soon:'قريبة',paid:'مدفوعة',later:'لاحقاً'};
+  $('bills').innerHTML=L.length?L.map(({b,c})=>{
+    const pct=+b.amount?Math.min(100,c.paid/b.amount*100):100, ph=cleanPhone(c.sup.phone);
+    return `<div class="card st-${c.st}">
+      <div class="ch"><h3>${esc(c.sup.name)}<small>${b.title?'🧾 '+esc(b.title):'فاتورة'}</small></h3><span class="badge b-${c.st}">${lbl[c.st]}</span></div>
+      <div class="nums"><div><small>المبلغ</small><b>${money(b.amount)}</b></div><div class="pd"><small>المدفوع</small><b>${money(c.paid)}</b></div><div class="rem"><small>المتبقي</small><b>${money(c.rem)}</b></div></div>
+      <div class="bar"><i style="width:${pct}%"></i></div>
+      <div class="meta">📅 الاستحقاق: <b>${fmtDT(b.due_at)}</b><br>${whenText(c)}${c.pays.length?` · آخر دفعة: ${fmtDT(c.pays[0].paid_at)}`:''}${b.notes?`<br>📝 ${esc(b.notes)}`:''}</div>
+      <div class="acts">
+        ${c.st!=='paid'?`<button class="btn green sm" data-a="pay" data-id="${b.id}">💵 تسجيل دفعة</button>`:''}
+        <button class="btn ghost sm" data-a="hist" data-id="${b.id}">📋 الدفعات (${c.pays.length})</button>
+        ${c.st!=='paid'?`<button class="btn ghost sm" data-a="ics" data-id="${b.id}">🔔 تذكير بالتقويم</button>`:''}
+        ${ph?`<a class="btn ghost sm" href="tel:+${ph}">📞</a><a class="btn ghost sm" href="https://wa.me/${ph}" target="_blank" rel="noopener">💬</a>`:''}
+        <button class="btn ghost sm" data-a="edit" data-id="${b.id}">✏️ تعديل</button>
+        <button class="btn red sm" data-a="del" data-id="${b.id}">🗑️</button>
+      </div></div>`}).join(''):`<div class="empty">${BILLS.length?'ما في فواتير بهذا الفلتر 👌':'ما في فواتير للحين — اضغط «+ فاتورة جديدة»'}</div>`;
+}
+
+function drawSups(){
+  const q=$('qs').value.trim().toLowerCase();
+  const L=SUP.filter(s=>!q||(s.name+' '+(s.phone||'')).toLowerCase().includes(q));
+  $('sups').innerHTML=L.length?L.map(s=>{
+    const bs=BILLS.filter(b=>b.supplier_id===s.id).map(b=>calc(b));
+    const tot=BILLS.filter(b=>b.supplier_id===s.id).reduce((a,b)=>a+(+b.amount),0), pd=bs.reduce((a,c)=>a+c.paid,0), rem=bs.reduce((a,c)=>a+c.rem,0);
+    const next=bs.filter(c=>c.st!=='paid').sort((a,b)=>a.due-b.due)[0], ph=cleanPhone(s.phone);
+    const st=bs.some(c=>c.st==='over')?'over':next&&next.st==='soon'?'soon':rem>0?'later':'paid';
+    return `<div class="card st-${st}">
+      <div class="ch"><h3>${esc(s.name)}<small>${s.phone?'📱 <span dir="ltr">'+esc(s.phone)+'</span>':'بدون رقم'}</small></h3><span class="badge b-${st}">${bs.length} فاتورة</span></div>
+      <div class="nums"><div><small>إجمالي الفواتير</small><b>${money(tot)}</b></div><div class="pd"><small>المدفوع</small><b>${money(pd)}</b></div><div class="rem"><small>المتبقي</small><b>${money(rem)}</b></div></div>
+      <div class="meta">${next?`أقرب استحقاق: <b>${fmtDT(next.due)}</b> · ${whenText(next)}`:'✅ ما عليه شي مستحق'}${s.notes?`<br>📝 ${esc(s.notes)}`:''}</div>
+      <div class="acts">
+        <button class="btn sm" data-a="billfor" data-id="${s.id}">+ فاتورة له</button>
+        <button class="btn ghost sm" data-a="showsup" data-id="${s.id}">🧾 فواتيره</button>
+        ${ph?`<a class="btn ghost sm" href="tel:+${ph}">📞 اتصال</a><a class="btn ghost sm" href="https://wa.me/${ph}" target="_blank" rel="noopener">💬 واتساب</a>`:''}
+        <button class="btn ghost sm" data-a="supedit" data-id="${s.id}">✏️ تعديل</button>
+        <button class="btn red sm" data-a="supdel" data-id="${s.id}">🗑️</button>
+      </div></div>`}).join(''):`<div class="empty">${SUP.length?'ما في نتيجة':'ما في موردين للحين — اضغط «+ مورد جديد»'}</div>`;
+}
+
+/* ===== النوافذ ===== */
+function modal(html,onMount){
+  const m=document.createElement('div');m.className='modal';m.innerHTML=`<div class="box">${html}</div>`;
+  m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-close]'))m.remove()});
+  document.body.appendChild(m);onMount&&onMount(m);return m;
+}
+const supOptions=sel=>`<option value="">— اختر المورد —</option>`+SUP.map(s=>`<option value="${s.id}" ${s.id===sel?'selected':''}>${esc(s.name)}</option>`).join('')+`<option value="new">+ مورد جديد…</option>`;
+
+function billForm(b,supId){
+  const ed=!!b;b=b||{};
+  const def=new Date();def.setDate(def.getDate()+7);def.setHours(12,0,0,0);
+  modal(`<div class="mh"><h2>${ed?'تعديل فاتورة':'فاتورة جديدة'}</h2><button class="x" data-close>×</button></div>
+    <form id="bf">
+      <label>المورد</label><select id="bSup" required>${supOptions(b.supplier_id||supId)}</select>
+      <div id="newSup" class="hide"><div class="row2"><div><label>اسم المورد الجديد</label><input id="nsName"></div><div><label>رقم هاتفه</label><input id="nsPhone" type="tel" dir="ltr" placeholder="05xxxxxxxx"></div></div></div>
+      <label>رقم / وصف الفاتورة (اختياري)</label><input id="bTitle" value="${esc(b.title)}" placeholder="مثلاً: فاتورة 1023 — لحوم">
+      <div class="row2"><div><label>مبلغ الفاتورة (درهم)</label><input id="bAmt" type="number" step="0.01" min="0" inputmode="decimal" required value="${b.amount??''}"></div>
+      ${ed?'':`<div><label>دفعت منها الحين (اختياري)</label><input id="bPaid" type="number" step="0.01" min="0" inputmode="decimal" placeholder="0"></div>`}</div>
+      <label>موعد الدفع (التاريخ والوقت)</label><input id="bDue" type="datetime-local" required value="${toLocalInput(b.due_at||def)}">
+      <label>ملاحظات</label><textarea id="bNotes">${esc(b.notes)}</textarea>
+      <button class="btn full" id="bSave">${ed?'حفظ التعديل':'حفظ الفاتورة'}</button>
+    </form>`,m=>{
+      const sel=m.querySelector('#bSup');sel.onchange=()=>m.querySelector('#newSup').classList.toggle('hide',sel.value!=='new');
+      m.querySelector('#bf').onsubmit=async e=>{
+        e.preventDefault();const btn=m.querySelector('#bSave');btn.disabled=true;
+        try{
+          let sid=sel.value;
+          if(sid==='new'){const n=m.querySelector('#nsName').value.trim();if(!n)throw new Error('اكتب اسم المورد');
+            const r=await sb.from('bill_suppliers').insert({name:n,phone:m.querySelector('#nsPhone').value.trim()||null}).select().single();if(r.error)throw r.error;sid=r.data.id}
+          if(!sid)throw new Error('اختر المورد');
+          const row={supplier_id:+sid,title:m.querySelector('#bTitle').value.trim()||null,amount:+m.querySelector('#bAmt').value,due_at:fromLocalInput(m.querySelector('#bDue').value),notes:m.querySelector('#bNotes').value.trim()||null};
+          if(ed){const r=await sb.from('bills').update(row).eq('id',b.id);if(r.error)throw r.error}
+          else{const r=await sb.from('bills').insert(row).select().single();if(r.error)throw r.error;
+            const pv=+(m.querySelector('#bPaid').value||0);
+            if(pv>0){const p=await sb.from('bill_payments').insert({bill_id:r.data.id,amount:Math.min(pv,row.amount),note:'دفعة عند تسجيل الفاتورة'});if(p.error)throw p.error}}
+          m.remove();toast(ed?'تم حفظ التعديل':'تمت إضافة الفاتورة ✅');load();
+        }catch(err){btn.disabled=false;toast('ما انحفظ: '+(err.message||err))}
+      };
+    });
+}
+
+function payForm(b){
+  const c=calc(b);
+  modal(`<div class="mh"><h2>تسجيل دفعة</h2><button class="x" data-close>×</button></div>
+    <div class="meta"><b>${esc(c.sup.name)}</b>${b.title?' — '+esc(b.title):''}<br>المبلغ ${money(b.amount)} · المدفوع ${money(c.paid)} · <b style="color:var(--red)">المتبقي ${money(c.rem)}</b></div>
+    <form id="pf">
+      <div class="row2"><div><label>المبلغ المدفوع (درهم)</label><input id="pAmt" type="number" step="0.01" min="0.01" max="${c.rem}" inputmode="decimal" required value="${c.rem}"></div>
+      <div><label>تاريخ ووقت الدفع</label><input id="pAt" type="datetime-local" required value="${toLocalInput(new Date())}"></div></div>
+      <label>ملاحظة (اختياري)</label><input id="pNote" placeholder="مثلاً: كاش / تحويل بنكي">
+      <button class="btn green full" id="pSave">💵 حفظ الدفعة</button>
+    </form>`,m=>{
+      m.querySelector('#pf').onsubmit=async e=>{
+        e.preventDefault();const btn=m.querySelector('#pSave');btn.disabled=true;
+        const r=await sb.from('bill_payments').insert({bill_id:b.id,amount:+m.querySelector('#pAmt').value,paid_at:fromLocalInput(m.querySelector('#pAt').value),note:m.querySelector('#pNote').value.trim()||null});
+        if(r.error){btn.disabled=false;toast('ما انحفظت: '+r.error.message);return}
+        m.remove();toast('تم تسجيل الدفعة ✅');load();
+      };
+    });
+}
+
+function histView(b){
+  const c=calc(b);
+  modal(`<div class="mh"><h2>سجل الدفعات</h2><button class="x" data-close>×</button></div>
+    <div class="meta"><b>${esc(c.sup.name)}</b>${b.title?' — '+esc(b.title):''}<br>المبلغ ${money(b.amount)} · المدفوع ${money(c.paid)} · المتبقي ${money(c.rem)}</div>
+    <div class="plist">${c.pays.length?c.pays.map(p=>`<div><span>💵 ${money(p.amount)}<br><small style="color:var(--muted)">${fmtDT(p.paid_at)}${p.note?' · '+esc(p.note):''}</small></span><button data-delpay="${p.id}" title="حذف الدفعة">🗑️</button></div>`).join(''):'<div class="empty">ما في دفعات للحين</div>'}</div>`,m=>{
+      m.addEventListener('click',async e=>{const d=e.target.closest('[data-delpay]');if(!d)return;
+        if(!confirm('تحذف هذي الدفعة؟'))return;
+        const r=await sb.from('bill_payments').delete().eq('id',+d.dataset.delpay);if(r.error)return toast(r.error.message);
+        m.remove();toast('تم حذف الدفعة');await load();histView(BILLS.find(x=>x.id===b.id));});
+    });
+}
+
+function supForm(s){
+  const ed=!!s;s=s||{};
+  modal(`<div class="mh"><h2>${ed?'تعديل مورد':'مورد جديد'}</h2><button class="x" data-close>×</button></div>
+    <form id="sf"><label>اسم المورد</label><input id="sName" required value="${esc(s.name)}">
+    <label>رقم الهاتف</label><input id="sPhone" type="tel" dir="ltr" placeholder="05xxxxxxxx" value="${esc(s.phone)}">
+    <label>ملاحظات (مثلاً: يدفع كل أسبوع / رقم الحساب)</label><textarea id="sNotes">${esc(s.notes)}</textarea>
+    <button class="btn full" id="sSave">حفظ</button></form>`,m=>{
+      m.querySelector('#sf').onsubmit=async e=>{e.preventDefault();const btn=m.querySelector('#sSave');btn.disabled=true;
+        const row={name:m.querySelector('#sName').value.trim(),phone:m.querySelector('#sPhone').value.trim()||null,notes:m.querySelector('#sNotes').value.trim()||null};
+        const r=ed?await sb.from('bill_suppliers').update(row).eq('id',s.id):await sb.from('bill_suppliers').insert(row);
+        if(r.error){btn.disabled=false;toast('ما انحفظ: '+r.error.message);return}
+        m.remove();toast('تم الحفظ ✅');load();};
+    });
+}
+
+/* تذكير في تقويم الجوال: تنبيه قبل يوم + وقت الاستحقاق */
+function icsFor(b){
+  const c=calc(b),d=new Date(b.due_at),z=x=>x.toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+  const e=s=>String(s||'').replace(/[\\,;]/g,m=>'\\'+m).replace(/\n/g,'\\n');
+  const sum=`دفع فاتورة ${c.sup.name}${b.title?' ('+b.title+')':''} — ${money(c.rem)}`;
+  const desc=`المورد: ${c.sup.name}${c.sup.phone?' — '+c.sup.phone:''}\nالمبلغ: ${money(b.amount)}\nالمتبقي: ${money(c.rem)}`;
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Tanourko//Bills//AR','BEGIN:VEVENT',`UID:tanourko-bill-${b.id}@tanourko`,`DTSTAMP:${z(new Date())}`,`DTSTART:${z(d)}`,`DTEND:${z(new Date(+d+30*60000))}`,`SUMMARY:${e(sum)}`,`DESCRIPTION:${e(desc)}`,
+    'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+e(sum),'TRIGGER:-P1D','END:VALARM','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+e(sum),'TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const u=URL.createObjectURL(new Blob([ics],{type:'text/calendar'})),a=document.createElement('a');
+  a.href=u;a.download=`tanourko-bill-${b.id}.ics`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);
+  toast('افتح الملف وأضفه للتقويم 🔔');
+}
+
+document.addEventListener('click',async e=>{
+  const t=e.target.closest('[data-tab]');
+  if(t){tab=t.dataset.tab;document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('on',x===t));$('billsTab').classList.toggle('hide',tab!=='bills');$('supTab').classList.toggle('hide',tab!=='sup');return}
+  const f=e.target.closest('[data-f]');
+  if(f){filter=f.dataset.f;document.querySelectorAll('[data-f]').forEach(x=>x.classList.toggle('on',x===f));draw();return}
+  const a=e.target.closest('[data-a]');if(!a)return;
+  const id=+a.dataset.id,b=BILLS.find(x=>x.id===id),s=SUP.find(x=>x.id===id);
+  switch(a.dataset.a){
+    case'pay':payForm(b);break;
+    case'hist':histView(b);break;
+    case'ics':icsFor(b);break;
+    case'edit':billForm(b);break;
+    case'del':if(confirm('تحذف هذي الفاتورة وكل دفعاتها؟')){const r=await sb.from('bills').delete().eq('id',id);r.error?toast(r.error.message):(toast('تم الحذف'),load())}break;
+    case'billfor':billForm(null,id);break;
+    case'showsup':document.querySelector('[data-tab=bills]').click();$('q').value=s.name;document.querySelector('[data-f=all]').click();break;
+    case'supedit':supForm(s);break;
+    case'supdel':{const n=BILLS.filter(x=>x.supplier_id===id).length;
+      if(confirm(n?`تحذف المورد «${s.name}» مع ${n} فاتورة ودفعاتها؟`:`تحذف المورد «${s.name}»؟`)){const r=await sb.from('bill_suppliers').delete().eq('id',id);r.error?toast(r.error.message):(toast('تم الحذف'),load())}}break;
+  }
+});
+$('addBill').onclick=()=>billForm();
+$('addSup').onclick=()=>supForm();
+$('q').oninput=draw;$('qs').oninput=drawSups;
+</script>
+</body>
+</html>
