@@ -312,9 +312,7 @@ function render(){
     h+='<div class="card"><div class="card-h"><span class="ttl">الشعار</span><img class="thumb" alt="" src="'+esc(s.logo||'tanourko-stamp.png')+'" style="border-radius:12px"><button class="btn sm" data-a="logo">تغيير الشعار</button>'+(s.logo?'<button class="btn sm danger" data-a="logodel">رجوع للشعار الأصلي</button>':'')+'</div>'+
       '<div class="grid">'+fld('الجملة تحت الشعار (عربي)','settings.tagline_ar',s.tagline_ar,{area:1})+fld('(English)','settings.tagline_en',s.tagline_en,{area:1,ltr:1})+
       fld('عنوان قسم الأزرار (عربي)','settings.divider_ar',s.divider_ar)+fld('(English)','settings.divider_en',s.divider_en,{ltr:1})+
-      fld('العنوان تحت زر الخريطة','settings.address',s.address,{full:1})+'</div></div>'+
-      '<div class="card"><div class="card-h"><span class="ttl">🎁 شريط بطاقة الولاء</span><label class="sw"><input type="checkbox" data-p="settings.loyalty.show"'+(s.loyalty.show!==false?' checked':'')+'> ظاهر</label></div>'+
-      '<div class="grid">'+fld('النص (عربي)','settings.loyalty.ar',s.loyalty.ar)+fld('(English)','settings.loyalty.en',s.loyalty.en,{ltr:1})+fld('الرابط','settings.loyalty.url',s.loyalty.url,{ltr:1,full:1})+'</div></div>';
+      fld('العنوان تحت زر الخريطة','settings.address',s.address,{full:1})+'</div></div>';
   }
   $('main').innerHTML=h;
 }
