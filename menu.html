@@ -762,7 +762,12 @@ async function loadMenu(){
   return window.DEFAULT_MENU;
 }
 menuEl.innerHTML='<p class="empty" style="display:block">جاري تحميل المنيو…</p>';
-loadMenu().then(m=>{render(m);window.TK_MENU=m;if(window.tkChatSetMenu)tkChatSetMenu(m)}); drawFab(false);
+/* فتح قسم مباشرة من الرابط (مثل menu.html#s-10 للعروض والصواني) */
+function goHash(){const id=decodeURIComponent(location.hash.slice(1));if(!/^s-\d+$/.test(id))return;
+  const t=tabsEl.querySelector('.tab[data-id="'+id+'"]');if(!t)return;
+  t.click();setTimeout(()=>t.click(),350);setTimeout(()=>t.click(),1200);}
+addEventListener('hashchange',goHash);
+loadMenu().then(m=>{render(m);window.TK_MENU=m;if(window.tkChatSetMenu)tkChatSetMenu(m);goHash()}); drawFab(false);
 /* ربط مساعد تنوركو (chat.js): صور الأطباق وإضافة الطبق للسلة من داخل الشات */
 window.tkImg=imgUrl;
 window.tkGetCart=()=>cart.map(c=>Object.assign({},c));
