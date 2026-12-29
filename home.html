@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مطعم ومطبخ تنوركو | المأكولات الشعبية والبحرية – العين</title>
+<meta name="description" content="مطعم ومطبخ تنوركو للمأكولات الشعبية والبحرية في العين – لحم تنور، مخمود، حمسة حوار، أسماك، مشاوي، ولائم وعزائم، توصيل واستلام.">
+<meta name="theme-color" content="#c94d1c">
+<link rel="icon" href="favicon-64.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Amiri:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--o:#e8692f;--o2:#c94d1c;--br:#3a2414;--br2:#5a3317;--cr:#fbf5ef;--cr2:#f4e9de;--ink:#2a1a0e;--mut:#8a6a52;--line:#ead9c8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:'Tajawal',system-ui,sans-serif;color:var(--ink);background:var(--cr);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:13px 26px;font-weight:800;font-size:16px;border:2px solid transparent;transition:.2s;cursor:pointer;font-family:inherit}
+.btn-o{background:var(--o);color:#fff;box-shadow:0 8px 22px rgba(232,105,47,.35)}.btn-o:hover{background:var(--o2)}
+.btn-w{background:#fff;color:var(--br)}.btn-w:hover{background:var(--cr2)}
+.btn-l{border-color:rgba(255,255,255,.7);color:#fff}.btn-l:hover{background:rgba(255,255,255,.12)}
+/* شريط علوي */
+.top{background:var(--br);color:#f4dcc6;font-size:13.5px}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;height:38px;gap:12px}
+.top a{display:inline-flex;gap:6px;align-items:center}.top .soc{display:flex;gap:14px}
+/* الهيدر */
+header{position:sticky;top:0;z-index:50;background:rgba(251,245,239,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:78px;gap:16px}
+.brand{display:flex;align-items:center;gap:12px}.brand img{width:54px;height:54px;border-radius:14px;box-shadow:0 4px 12px rgba(58,36,20,.2)}
+.brand b{display:block;font-size:19px;font-weight:900;color:var(--br)}.brand small{font-size:12.5px;color:var(--mut);font-weight:600}
+nav{display:flex;gap:4px}nav a{padding:10px 14px;border-radius:12px;font-weight:700;font-size:15.5px;color:var(--br2)}
+nav a:hover,nav a.on{background:var(--cr2);color:var(--o2)}
+.hd-cta{display:flex;gap:10px;align-items:center}.hd-cta .btn{padding:11px 22px;font-size:15px}
+.burger{display:none;width:46px;height:46px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:22px;color:var(--br)}
+/* الهيرو */
+.hero{position:relative;min-height:600px;display:flex;align-items:center;color:#fff;overflow:hidden;background:var(--br)}
+.hero .sl{position:absolute;inset:0;opacity:0;transition:opacity 1.2s;background-size:cover;background-position:center}
+.hero .sl.on{opacity:1}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(30,16,6,.88) 0%,rgba(30,16,6,.6) 45%,rgba(30,16,6,.15) 100%)}
+.hero .wrap{position:relative;z-index:2;width:100%}
+.hero .tag{display:inline-block;background:rgba(232,105,47,.9);padding:7px 16px;border-radius:999px;font-weight:800;font-size:14px;margin-bottom:18px}
+.hero h1{font-family:'Amiri',serif;font-size:62px;line-height:1.25;margin:0 0 12px;max-width:640px}
+.hero h1 span{color:#ffb98f}
+.hero p{font-size:20px;line-height:1.8;max-width:560px;margin:0 0 30px;color:#f6e6d8}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap}
+.dots{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:3;display:flex;gap:8px}
+.dots i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.45);cursor:pointer}.dots i.on{background:var(--o);width:28px;border-radius:6px}
+/* مزايا سريعة */
+.feats{margin-top:-46px;position:relative;z-index:5}
+.feats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.feat{background:#fff;border-radius:20px;padding:20px;display:flex;gap:14px;align-items:center;box-shadow:0 12px 30px rgba(58,36,20,.1)}
+.feat b{font-size:30px;width:58px;height:58px;flex:none;border-radius:16px;background:var(--cr2);display:grid;place-items:center}
+.feat h4{margin:0 0 3px;font-size:17px;color:var(--br)}.feat p{margin:0;font-size:14px;color:var(--mut);line-height:1.5}
+/* الأقسام */
+section{padding:84px 0}
+.sh{text-align:center;margin-bottom:42px}
+.sh small{color:var(--o);font-weight:800;font-size:15px;letter-spacing:.5px}
+.sh h2{font-family:'Amiri',serif;font-size:44px;margin:6px 0 8px;color:var(--br)}
+.sh p{color:var(--mut);font-size:17px;margin:0}
+.sh .ln{width:70px;height:4px;border-radius:3px;background:var(--o);margin:14px auto 0}
+/* أقسام المنيو */
+.cats{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.cat{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:1/1.1;background:var(--cr2);box-shadow:0 8px 22px rgba(58,36,20,.1)}
+.cat img{width:100%;height:100%;object-fit:cover;transition:transform .5s}.cat:hover img{transform:scale(1.07)}
+.cat::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(30,16,6,.85),transparent 60%)}
+.cat span{position:absolute;bottom:14px;right:14px;left:14px;z-index:2;color:#fff;font-weight:800;font-size:18px}
+.cat em{display:block;font-style:normal;font-size:13px;font-weight:600;color:#ffcfb3}
+/* بطاقات الأطباق */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.dish{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 10px 26px rgba(58,36,20,.08);display:flex;flex-direction:column;transition:.25s}
+.dish:hover{transform:translateY(-5px);box-shadow:0 18px 36px rgba(58,36,20,.14)}
+.dish .im{aspect-ratio:4/3;overflow:hidden;background:var(--cr2);position:relative}.dish .im img{width:100%;height:100%;object-fit:cover}
+.dish .bd{position:absolute;top:12px;right:12px;background:var(--o);color:#fff;font-size:12.5px;font-weight:800;padding:5px 12px;border-radius:999px}
+.dish .tx{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.dish h3{margin:0 0 6px;font-size:18.5px;color:var(--br);line-height:1.45}
+.dish p{margin:0 0 14px;color:var(--mut);font-size:14px;line-height:1.65;flex:1}
+.dish .ft{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.price{font-weight:900;color:var(--o2);font-size:19px}.price s{color:#b9a08c;font-size:14px;font-weight:600;margin:0 6px}
+.price small{font-size:13px;font-weight:700}
+.dish .add{background:var(--cr2);color:var(--o2);border-radius:999px;padding:8px 16px;font-weight:800;font-size:14px}
+.dish .add:hover{background:var(--o);color:#fff}
+.more{text-align:center;margin-top:38px}
+.alt{background:#fff}
+/* من نحن */
+.about{display:grid;grid-template-columns:1.05fr 1fr;gap:60px;align-items:center}
+.about .pics{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.about .pics img{border-radius:22px;width:100%;height:230px;object-fit:cover}
+.about .pics img:first-child{grid-row:span 2;height:474px}
+.about h2{font-family:'Amiri',serif;font-size:42px;color:var(--br);margin:6px 0 16px;line-height:1.35}
+.about p{font-size:17.5px;line-height:2;color:#5c4433;margin:0 0 18px}
+.about ul{list-style:none;padding:0;margin:0 0 26px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.about li{font-weight:700;color:var(--br2);display:flex;gap:8px;align-items:center}.about li::before{content:"✓";color:#fff;background:var(--o);width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;flex:none}
+/* الولائم */
+.ban{position:relative;border-radius:30px;overflow:hidden;color:#fff;padding:70px 60px;background:var(--br) center/cover}
+.ban::before{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(201,77,28,.95),rgba(58,36,20,.75))}
+.ban>*{position:relative}.ban h2{font-family:'Amiri',serif;font-size:46px;margin:0 0 10px}
+.ban p{font-size:19px;max-width:560px;line-height:1.8;margin:0 0 26px;color:#ffe9dc}
+/* اطلب عبر */
+.apps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.app{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px 20px;text-align:center;transition:.2s}
+.app:hover{border-color:var(--o);transform:translateY(-4px)}
+.app .ic{width:74px;height:74px;margin:0 auto 14px;border-radius:20px;display:grid;place-items:center;font-size:34px;background:var(--cr2);overflow:hidden}
+.app .ic img{width:100%;height:100%;object-fit:cover}
+.app h4{margin:0 0 4px;font-size:18px;color:var(--br)}.app p{margin:0;color:var(--mut);font-size:14px}
+/* تقييم */
+.rev{display:flex;align-items:center;justify-content:space-between;gap:30px;background:linear-gradient(135deg,#fff,var(--cr2));border:1px solid var(--line);border-radius:28px;padding:40px 46px}
+.rev h3{font-family:'Amiri',serif;font-size:34px;margin:0 0 6px;color:var(--br)}.rev p{margin:0;color:var(--mut);font-size:17px}
+.stars{color:#f5a623;font-size:30px;letter-spacing:3px;margin-bottom:6px}
+/* الموقع */
+.loc{display:grid;grid-template-columns:1fr 1.3fr;gap:28px;align-items:stretch}
+.info{background:var(--br);color:#f4dcc6;border-radius:26px;padding:36px}
+.info h3{color:#fff;font-size:26px;margin:0 0 22px}
+.row{display:flex;gap:14px;margin-bottom:20px;align-items:flex-start}.row b{font-size:22px;width:46px;height:46px;flex:none;border-radius:14px;background:rgba(255,255,255,.1);display:grid;place-items:center}
+.row h5{margin:0 0 3px;color:#fff;font-size:16px}.row p,.row a{margin:0;font-size:15.5px;line-height:1.7;color:#f4dcc6}
+.map{border-radius:26px;overflow:hidden;min-height:380px;background:var(--cr2);border:1px solid var(--line)}.map iframe{width:100%;height:100%;min-height:380px;border:0}
+/* الفوتر */
+footer{background:#24160b;color:#cdb39d;padding:60px 0 0;margin-top:20px}
+footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:34px}
+footer h4{color:#fff;font-size:18px;margin:0 0 16px}footer a{display:block;margin-bottom:10px;font-size:15px}footer a:hover{color:var(--o)}
+footer .fb{display:flex;gap:12px;align-items:center;margin-bottom:14px}footer .fb img{width:58px;height:58px;border-radius:14px}
+footer .fb b{color:#fff;font-size:19px}footer p{line-height:1.9;font-size:14.5px;margin:0}
+footer .soc{display:flex;gap:10px;margin-top:16px}footer .soc a{width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.08);display:grid;place-items:center;margin:0;font-size:13px;font-weight:800}
+footer .soc a:hover{background:var(--o);color:#fff}
+.copy{border-top:1px solid rgba(255,255,255,.08);margin-top:40px;padding:20px 0;text-align:center;font-size:13.5px}
+/* أزرار عائمة */
+.fl{position:fixed;left:18px;bottom:18px;z-index:60;display:flex;flex-direction:column;gap:10px}
+.fl a{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.25);color:#fff;font-size:24px}
+.fl .wa{background:#25d366}.fl .ph{background:var(--o)}
+.sk{background:linear-gradient(90deg,var(--cr2),#fff,var(--cr2));background-size:200% 100%;animation:sk 1.2s infinite}
+@keyframes sk{to{background-position:-200% 0}}
+/* جوال */
+@media(max-width:1000px){
+  nav,.hd-cta .btn-o{display:none}.burger{display:block}
+  nav.open{display:flex;flex-direction:column;position:absolute;top:78px;right:0;left:0;background:#fff;padding:12px 20px 18px;border-bottom:1px solid var(--line);box-shadow:0 12px 24px rgba(0,0,0,.08)}
+  .feats .wrap{grid-template-columns:1fr 1fr}.cats{grid-template-columns:repeat(3,1fr)}.grid{grid-template-columns:repeat(2,1fr)}
+  .about,.loc{grid-template-columns:1fr}.apps{grid-template-columns:1fr 1fr}footer .cols{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+  .top .addr{display:none}.wrap{padding:0 16px}
+  header .wrap{height:68px}.brand img{width:46px;height:46px}.brand b{font-size:17px}nav.open{top:68px}
+  .hero{min-height:560px}.hero h1{font-size:40px}.hero p{font-size:17px}.hero .btn{padding:12px 20px;font-size:15px}
+  .hero::after{background:linear-gradient(0deg,rgba(30,16,6,.92) 10%,rgba(30,16,6,.45) 100%)}.hero{align-items:flex-end;padding-bottom:70px}
+  .feats{margin-top:-30px}.feat{padding:14px;flex-direction:column;text-align:center;gap:8px}.feat b{width:50px;height:50px;font-size:26px}.feat h4{font-size:15px}.feat p{font-size:12.5px}
+  section{padding:60px 0}.sh h2{font-size:34px}
+  .cats{grid-template-columns:repeat(2,1fr);gap:12px}.cat span{font-size:16px}
+  .grid{gap:12px}.dish .tx{padding:12px}.dish h3{font-size:15.5px}.dish p{display:none}.price{font-size:16px}.dish .add{padding:6px 12px;font-size:13px}.dish .ft{flex-wrap:wrap}
+  .about .pics img{height:170px}.about .pics img:first-child{height:354px}.about h2{font-size:32px}.about ul{grid-template-columns:1fr}
+  .ban{padding:44px 26px;border-radius:24px}.ban h2{font-size:34px}
+  .rev{flex-direction:column;text-align:center;padding:30px 22px}.info{padding:26px}
+  footer .cols{grid-template-columns:1fr}
+  .fl{left:12px;bottom:12px}.fl a{width:48px;height:48px;font-size:20px}
+}
+</style>
+</head>
+<body>
+
+<div class="top"><div class="wrap">
+  <div class="addr">📍 العين – بالقرب من بوادي مول</div>
+  <a href="tel:+971500888917" dir="ltr">☎ 050 088 8917</a>
+  <div class="soc">
+    <a href="https://www.instagram.com/tanourko.ae" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://www.tiktok.com/@tanourko" target="_blank" rel="noopener">TikTok</a>
+    <a href="https://www.snapchat.com/add/tanourko" target="_blank" rel="noopener">Snapchat</a>
+  </div>
+</div></div>
+
+<header><div class="wrap">
+  <a class="brand" href="#home"><img src="icon-192.png" alt="تنوركو"><div><b>مطعم ومطبخ تنوركو</b><small>للمأكولات الشعبية والبحرية</small></div></a>
+  <nav id="nav">
+    <a href="#home" class="on">الرئيسية</a>
+    <a href="#menu">المنيو</a>
+    <a href="#offers">العروض</a>
+    <a href="#about">من نحن</a>
+    <a href="buffets.html">الولائم والعزائم</a>
+    <a href="#contact">تواصل معنا</a>
+  </nav>
+  <div class="hd-cta"><a class="btn btn-o" href="menu.html">🛒 اطلب الآن</a><button class="burger" id="burger" aria-label="القائمة">☰</button></div>
+</div></header>
+
+<div class="hero" id="home">
+  <div id="slides"></div>
+  <div class="wrap">
+    <span class="tag">🔥 من التنور إلى سفرتك</span>
+    <h1>طعم البيت الإماراتي<br><span>في مطعم تنوركو</span></h1>
+    <p>أطباق شعبية وبحرية مطبوخة على أصولها في العين – لحم تنور، مخمود، حمسة حوار، أسماك طازجة ومشاوي. توصيل واستلام، وولائم لكل المناسبات.</p>
+    <div class="acts">
+      <a class="btn btn-o" href="menu.html">🍽️ تصفّح المنيو واطلب</a>
+      <a class="btn btn-l" href="buffets.html">🎉 احجز وليمتك</a>
+    </div>
+  </div>
+  <div class="dots" id="dots"></div>
+</div>
+
+<div class="feats"><div class="wrap">
+  <div class="feat"><b>🔥</b><div><h4>طبخ على التنور</h4><p>أكلات شعبية على أصولها</p></div></div>
+  <div class="feat"><b>🐟</b><div><h4>مأكولات بحرية</h4><p>سمك وروبيان وصالونة</p></div></div>
+  <div class="feat"><b>🚗</b><div><h4>توصيل واستلام</h4><p>اطلب من المنيو مباشرة</p></div></div>
+  <div class="feat"><b>🎉</b><div><h4>ولائم وعزائم</h4><p>صواني لكل المناسبات</p></div></div>
+</div></div>
+
+<section id="menu"><div class="wrap">
+  <div class="sh"><small>المنيو</small><h2>أقسام قائمة الطعام</h2><p>اختر القسم وتصفّح الأطباق واطلب مباشرة</p><div class="ln"></div></div>
+  <div class="cats" id="cats"></div>
+</div></section>
+
+<section id="offers" class="alt"><div class="wrap">
+  <div class="sh"><small>لفترة محدودة</small><h2>عروض تنوركو</h2><p>صواني تكفي العائلة والضيوف</p><div class="ln"></div></div>
+  <div class="grid" id="offersGrid"></div>
+</div></section>
+
+<section id="best"><div class="wrap">
+  <div class="sh"><small>من مطبخنا</small><h2>أشهر أطباقنا</h2><p>الأطباق الشعبية اللي يطلبها زباينّا كل يوم</p><div class="ln"></div></div>
+  <div class="grid" id="bestGrid"></div>
+  <div class="more"><a class="btn btn-o" href="menu.html">شوف المنيو كامل ←</a></div>
+</div></section>
+
+<section id="about" class="alt"><div class="wrap about">
+  <div class="pics" id="aboutPics"></div>
+  <div>
+    <div class="sh" style="text-align:right;margin:0"><small>من نحن</small></div>
+    <h2>مطعم ومطبخ تنوركو<br>للمأكولات الشعبية والبحرية</h2>
+    <p>في تنوركو نطبخ الأكلات الشعبية الإماراتية والخليجية بنفس الطريقة اللي تعودنا عليها في البيت: لحم التنور، المخمود، الحمسة، الجشيد، الصالونة والسمك، مع مشاوي وحلويات ومقبلات بنكهة مميزة.</p>
+    <p>نخدمكم في العين بالتوصيل والاستلام، ونجهّز الولائم والعزائم والصواني لكل المناسبات.</p>
+    <ul><li>أكلات شعبية وبحرية</li><li>صواني للعائلة</li><li>توصيل واستلام</li><li>ولائم ومناسبات</li></ul>
+    <a class="btn btn-o" href="menu.html">اطلب الآن</a>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="ban" id="ban">
+    <h2>ولائم وعزائم تنوركو</h2>
+    <p>عندك مناسبة أو عزيمة؟ نجهّز لك الصواني والذبائح والبوفيه حسب عدد الضيوف، ونوصلها لين مكانك.</p>
+    <a class="btn btn-w" href="buffets.html">🎉 تفاصيل الولائم والأسعار</a>
+  </div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <div class="sh"><small>اطلب بالطريقة اللي تناسبك</small><h2>اطلب من تنوركو</h2><div class="ln"></div></div>
+  <div class="apps">
+    <a class="app" href="menu.html"><div class="ic">🛒</div><h4>منيو تنوركو</h4><p>اطلب مباشرة توصيل أو استلام</p></a>
+    <a class="app" href="https://wa.me/message/G4E6Y3D42IJNJ1" target="_blank" rel="noopener"><div class="ic">💬</div><h4>واتساب</h4><p>راسلنا واطلب</p></a>
+    <a class="app" href="https://www.talabat.com/uae/tanourko-restaurant" target="_blank" rel="noopener"><div class="ic"><img src="talabat.webp" alt="طلبات"></div><h4>طلبات</h4><p>اطلب عبر تطبيق طلبات</p></a>
+    <a class="app" href="https://url-eu.mykeeta.com/KIUtaKWz" target="_blank" rel="noopener"><div class="ic"><img src="keeta.webp" alt="كيتا"></div><h4>كيتا</h4><p>اطلب عبر تطبيق كيتا</p></a>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="rev">
+    <div><div class="stars">★★★★★</div><h3>رأيك يهمنا</h3><p>جربت أكلنا؟ قيّم تجربتك في تنوركو على جوجل وساعدنا نتطوّر.</p></div>
+    <a class="btn btn-o" href="https://search.google.com/local/writereview?placeid=ChIJ79DIMwC5ij4RUu2PUr16T4I" target="_blank" rel="noopener">⭐ قيّمنا على جوجل</a>
+  </div>
+</div></section>
+
+<section id="contact" class="alt"><div class="wrap">
+  <div class="sh"><small>زورونا</small><h2>موقعنا وتواصل معنا</h2><div class="ln"></div></div>
+  <div class="loc">
+    <div class="info">
+      <h3>مطعم ومطبخ تنوركو</h3>
+      <div class="row"><b>📍</b><div><h5>العنوان</h5><p>العين – بالقرب من بوادي مول</p></div></div>
+      <div class="row"><b>☎</b><div><h5>الهاتف</h5><a href="tel:+971500888917" dir="ltr">050 088 8917</a><br><a href="tel:+971500888916" dir="ltr">050 088 8916</a><br><a href="tel:+97137325055" dir="ltr">03 732 5055</a></div></div>
+      <div class="row"><b>💬</b><div><h5>واتساب</h5><a href="https://wa.me/message/G4E6Y3D42IJNJ1" target="_blank" rel="noopener">راسلنا على واتساب</a></div></div>
+      <a class="btn btn-o" style="margin-top:6px" href="https://www.google.com/maps/search/?api=1&query=tanourko&query_place_id=ChIJ79DIMwC5ij4RUu2PUr16T4I" target="_blank" rel="noopener">🗺️ الاتجاهات على الخريطة</a>
+    </div>
+    <div class="map"><iframe loading="lazy" title="موقع تنوركو" src="https://maps.google.com/maps?q=24.160075,55.825521&z=16&output=embed"></iframe></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="cols">
+    <div>
+      <div class="fb"><img src="icon-192.png" alt=""><b>مطعم ومطبخ تنوركو</b></div>
+      <p>للمأكولات الشعبية والبحرية – العين، الإمارات العربية المتحدة. أكلات شعبية على أصولها، توصيل واستلام، وولائم لكل المناسبات.</p>
+      <div class="soc">
+        <a href="https://www.instagram.com/tanourko.ae" target="_blank" rel="noopener" aria-label="Instagram">IG</a>
+        <a href="https://www.tiktok.com/@tanourko" target="_blank" rel="noopener" aria-label="TikTok">TT</a>
+        <a href="https://www.snapchat.com/add/tanourko" target="_blank" rel="noopener" aria-label="Snapchat">SC</a>
+      </div>
+    </div>
+    <div><h4>روابط</h4><a href="#home">الرئيسية</a><a href="menu.html">المنيو</a><a href="#offers">العروض</a><a href="buffets.html">الولائم والعزائم</a></div>
+    <div><h4>اطلب عبر</h4><a href="menu.html">منيو تنوركو</a><a href="https://www.talabat.com/uae/tanourko-restaurant" target="_blank" rel="noopener">طلبات</a><a href="https://url-eu.mykeeta.com/KIUtaKWz" target="_blank" rel="noopener">كيتا</a><a href="https://wa.me/message/G4E6Y3D42IJNJ1" target="_blank" rel="noopener">واتساب</a></div>
+    <div><h4>تواصل</h4><a href="tel:+971500888917" dir="ltr" style="text-align:right">050 088 8917</a><a href="tel:+971500888916" dir="ltr" style="text-align:right">050 088 8916</a><a href="tel:+97137325055" dir="ltr" style="text-align:right">03 732 5055</a><a href="https://search.google.com/local/writereview?placeid=ChIJ79DIMwC5ij4RUu2PUr16T4I" target="_blank" rel="noopener">قيّمنا على جوجل</a></div>
+  </div>
+  <div class="copy">© <span id="yr"></span> مطعم ومطبخ تنوركو للمأكولات الشعبية والبحرية – جميع الحقوق محفوظة</div>
+</div></footer>
+
+<div class="fl">
+  <a class="wa" href="https://wa.me/message/G4E6Y3D42IJNJ1" target="_blank" rel="noopener" aria-label="واتساب">💬</a>
+  <a class="ph" href="tel:+971500888917" aria-label="اتصال">☎</a>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.79.0/dist/umd/supabase.js"></script>
+<script>
+const SB_URL="https://iekotptltmkjmieauhqc.supabase.co", SB_KEY="sb_publishable_35u5V1apSr2-DCpjp8ltmg_gIJzhXEN";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$('yr').textContent=new Date().getFullYear();
+$('burger').onclick=()=>$('nav').classList.toggle('open');
+document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>$('nav').classList.remove('open')));
+
+// هياكل تحميل
+const skel=(n,cls)=>Array.from({length:n},()=>`<div class="${cls} sk" style="min-height:${cls==='cat'?'200px':'300px'}"></div>`).join('');
+$('cats').innerHTML=skel(10,'cat');$('offersGrid').innerHTML=skel(4,'dish');$('bestGrid').innerHTML=skel(8,'dish');
+
+function priceHtml(i){
+  if(i.sizes&&i.sizes.length){const ps=i.sizes.map(z=>+z.price).filter(x=>x>0);if(ps.length)return `<span class="price"><small>من </small>${Math.min(...ps)} <small>درهم</small></span>`}
+  if(i.price_text) return `<span class="price"><small>${esc(i.price_text)}</small></span>`;
+  if(+i.price>0) return `<span class="price">${i.old_price&&+i.old_price>+i.price?`<s>${+i.old_price}</s> `:''}${+i.price} <small>درهم</small></span>`;
+  return '<span></span>';
+}
+function dishCard(i,badge){
+  return `<a class="dish" href="menu.html#s-${i.section_id}"><div class="im">${i.image_url?`<img loading="lazy" src="${esc(i.image_url)}" alt="${esc(i.name)}">`:''}${badge?`<span class="bd">${esc(badge)}</span>`:''}</div>
+  <div class="tx"><h3>${esc(i.name)}</h3><p>${esc(i.description||'')}</p><div class="ft">${priceHtml(i)}<span class="add">اطلب</span></div></div></a>`;
+}
+function startHero(imgs){
+  if(!imgs.length) return;
+  $('slides').innerHTML=imgs.map((u,k)=>`<div class="sl${k?'':' on'}" style="background-image:url('${u}')"></div>`).join('');
+  $('dots').innerHTML=imgs.map((_,k)=>`<i class="${k?'':'on'}" data-k="${k}"></i>`).join('');
+  let cur=0;const go=k=>{const s=$('slides').children,d=$('dots').children;s[cur].classList.remove('on');d[cur].classList.remove('on');cur=k;s[cur].classList.add('on');d[cur].classList.add('on')};
+  let t=setInterval(()=>go((cur+1)%imgs.length),5000);
+  $('dots').onclick=e=>{const k=e.target.dataset.k;if(k!=null){clearInterval(t);go(+k);t=setInterval(()=>go((cur+1)%imgs.length),5000)}};
+}
+(async()=>{
+  try{
+    const sb=supabase.createClient(SB_URL,SB_KEY);
+    const [s,i]=await Promise.all([sb.from('menu_sections').select('*').order('sort').order('title'),
+      sb.from('menu_items').select('*').eq('active',true).order('sort').order('id')]);
+    if(s.error||i.error) throw s.error||i.error;
+    const secs=s.data, items=i.data, withImg=items.filter(x=>x.image_url);
+    const bySec=id=>items.filter(x=>x.section_id===id);
+    // أقسام المنيو
+    $('cats').innerHTML=secs.filter(x=>bySec(x.id).length).map(x=>{
+      const its=bySec(x.id), im=(its.find(y=>y.image_url)||{}).image_url;
+      return `<a class="cat" href="menu.html#s-${x.id}">${im?`<img loading="lazy" src="${esc(im)}" alt="">`:''}<span>${esc(x.title.trim())}<em>${its.length} صنف</em></span></a>`;
+    }).join('');
+    // العروض
+    const offSec=secs.find(x=>/عروض/.test(x.title));
+    const offers=offSec?bySec(offSec.id).filter(x=>x.image_url):[];
+    if(offers.length) $('offersGrid').innerHTML=offers.slice(0,8).map(x=>dishCard(x,'عرض')).join('');
+    else document.getElementById('offers').remove();
+    // أشهر الأطباق: من الأقسام الرئيسية
+    const mainIds=secs.filter(x=>/الرئيسية|الدجاج|الأسماك|الصالونة/.test(x.title)).map(x=>x.id);
+    const best=withImg.filter(x=>mainIds.includes(x.section_id)).slice(0,8);
+    $('bestGrid').innerHTML=best.map(x=>dishCard(x)).join('');
+    // الهيرو والصور
+    const heroImgs=[...offers,...best].map(x=>x.image_url).filter(Boolean).slice(0,5);
+    startHero(heroImgs);
+    const ap=[...best].slice(0,3).map(x=>x.image_url);
+    $('aboutPics').innerHTML=ap.map(u=>`<img loading="lazy" src="${esc(u)}" alt="">`).join('');
+    if(offers[0]) $('ban').style.backgroundImage=`url('${offers[0].image_url}')`;
+  }catch(e){
+    console.warn(e);
+    $('cats').innerHTML='<p style="grid-column:1/-1;text-align:center">تعذّر تحميل المنيو – <a href="menu.html" style="color:#c94d1c;font-weight:800">افتح المنيو</a></p>';
+    $('offersGrid').innerHTML='';$('bestGrid').innerHTML='';
+  }
+})();
+// تمييز الرابط النشط في القائمة
+const secEls=['home','menu','offers','about','contact'].map(id=>document.getElementById(id)).filter(Boolean);
+addEventListener('scroll',()=>{let cur='home';secEls.forEach(el=>{if(el.getBoundingClientRect().top<120)cur=el.id});
+  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur))},{passive:true});
+</script>
+</body>
+</html>
