@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مطعم ومطبخ تنوركو – للمأكولات الشعبية والبحرية | العين</title>
+<meta name="description" content="مطعم ومطبخ تنوركو للمأكولات الشعبية والبحرية في العين – منيو تنوركو، البوفيهات والولائم والعزائم، توصيل واستلام.">
+<meta name="theme-color" content="#3a2414">
+<link rel="icon" href="favicon-64.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Amiri:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--o:#e8692f;--o2:#c94d1c;--br:#3a2414;--br2:#24150b;--cr:#fbf5ef;--sand:#f3e6d8;--tx:#3b2a1e;--mu:#8a7462}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Tajawal,system-ui,sans-serif;color:var(--tx);background:var(--cr);line-height:1.8}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{width:min(1180px,92%);margin:auto}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 30px;border-radius:999px;font-weight:800;font-size:16px;transition:.25s;cursor:pointer;border:2px solid transparent}
+.btn-o{background:var(--o);color:#fff;box-shadow:0 10px 24px -10px rgba(232,105,47,.8)}
+.btn-o:hover{background:var(--o2);transform:translateY(-2px)}
+.btn-line{border-color:#fff;color:#fff}
+.btn-line:hover{background:#fff;color:var(--br)}
+.btn-dk{background:var(--br);color:#fff}.btn-dk:hover{background:var(--o)}
+.h2{font-family:Amiri,serif;font-size:clamp(30px,4.2vw,46px);line-height:1.35;color:var(--br)}
+.lead{font-weight:700;font-size:clamp(16px,1.7vw,19px);color:var(--mu)}
+.bar{width:70px;height:4px;border-radius:4px;background:var(--o);margin:16px auto 0}
+.center{text-align:center}
+
+/* الهيدر */
+header{position:fixed;inset:0 0 auto;z-index:50;transition:.3s}
+header.solid{background:rgba(36,21,11,.96);box-shadow:0 6px 24px -12px #000}
+.hd{display:flex;align-items:center;justify-content:space-between;height:84px}
+.burger{display:flex;align-items:center;gap:10px;color:#fff;font-weight:800;background:none;border:0;font:inherit;cursor:pointer;font-size:17px}
+.burger i{display:grid;gap:5px}.burger i b{display:block;width:26px;height:2.5px;background:#fff;border-radius:3px}
+.logo{display:flex;align-items:center;gap:10px;color:#fff}
+.logo img{width:52px;height:52px;border-radius:14px}
+.logo span{font-weight:800;font-size:19px;line-height:1.2}.logo small{display:block;font-size:12px;font-weight:500;color:#f6c9a8}
+.hd .btn{padding:10px 22px;font-size:15px}
+/* القائمة الجانبية */
+.drawer{position:fixed;inset:0;z-index:80;visibility:hidden}
+.drawer.on{visibility:visible}
+.drawer .bg{position:absolute;inset:0;background:rgba(0,0,0,.55);opacity:0;transition:.3s}
+.drawer.on .bg{opacity:1}
+.drawer nav{position:absolute;top:0;right:0;height:100%;width:min(340px,86%);background:var(--br2);color:#fff;padding:26px;transform:translateX(100%);transition:.35s;display:flex;flex-direction:column;gap:4px;overflow:auto}
+.drawer.on nav{transform:none}
+.drawer nav .x{align-self:flex-start;background:none;border:0;color:#fff;font-size:30px;cursor:pointer;margin-bottom:10px}
+.drawer nav img{width:120px;margin:0 auto 18px}
+.drawer nav a{padding:13px 6px;border-bottom:1px solid rgba(255,255,255,.08);font-weight:700;font-size:17px}
+.drawer nav a:hover{color:var(--o)}
+.drawer nav .btn{margin-top:18px;justify-content:center;border:0}
+
+/* الهيرو */
+.hero{position:relative;min-height:100vh;display:grid;place-items:center;text-align:center;color:#fff;overflow:hidden;background:var(--br2)}
+.hero .ph{position:absolute;inset:0;background-size:cover;background-position:center;transform:scale(1.06);animation:zoom 18s ease-in-out infinite alternate}
+@keyframes zoom{to{transform:scale(1.16)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(36,21,11,.75),rgba(36,21,11,.55) 45%,rgba(36,21,11,.9))}
+.hero .in{position:relative;z-index:2;padding:120px 0 80px;max-width:880px}
+.hero .mk{width:110px;margin:0 auto 14px}
+.hero h1{font-family:Amiri,serif;font-size:clamp(44px,7vw,82px);line-height:1.2;margin-bottom:14px}
+.hero h1 em{font-style:normal;color:var(--o)}
+.hero p{font-weight:700;font-size:clamp(16px,1.8vw,20px);color:#f1e4d8;margin-bottom:12px}
+.hero .bt{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.scroll{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:2;color:#fff;opacity:.8;font-size:13px;display:grid;justify-items:center;gap:4px}
+.scroll i{width:22px;height:36px;border:2px solid #fff;border-radius:14px;position:relative}
+.scroll i::after{content:"";position:absolute;top:6px;left:50%;width:4px;height:8px;margin-left:-2px;background:#fff;border-radius:3px;animation:sc 1.6s infinite}
+@keyframes sc{to{transform:translateY(12px);opacity:0}}
+
+/* الخدمات الثلاث */
+.svc{position:relative;z-index:3;margin-top:-70px}
+.svc .g{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.svc a{background:#fff;border-radius:22px;padding:30px 26px;text-align:center;box-shadow:0 20px 40px -24px rgba(58,36,20,.45);transition:.3s;border-bottom:4px solid transparent}
+.svc a:hover{transform:translateY(-6px);border-color:var(--o)}
+.svc .ic{width:74px;height:74px;border-radius:50%;margin:0 auto 14px;display:grid;place-items:center;font-size:32px;background:var(--sand)}
+.svc h3{font-size:21px;color:var(--br);margin-bottom:6px}
+.svc p{color:var(--mu);font-size:15px}
+
+section{padding:96px 0}
+
+/* اختر المنيو */
+.pick .g{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:46px}
+.pick a{position:relative;border-radius:26px;overflow:hidden;aspect-ratio:4/3;color:#fff;display:flex;align-items:flex-end;background:var(--br)}
+.pick a img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:.6s}
+.pick a:hover img{transform:scale(1.07)}
+.pick a::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(36,21,11,.92),rgba(36,21,11,.05) 65%)}
+.pick .t{position:relative;z-index:2;padding:30px;width:100%;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.pick h3{font-family:Amiri,serif;font-size:clamp(26px,3vw,36px);line-height:1.3}
+.pick .t p{color:#f1e4d8;font-size:15px}
+.pick .btn{padding:10px 24px;font-size:15px}
+
+/* شرائح الولائم والبوفيه */
+.split{padding:0}
+.split .row{display:grid;grid-template-columns:1fr 1fr;min-height:520px}
+.split .row:nth-child(2) .tx{order:2}
+.split .im{background-size:cover;background-position:center;min-height:340px}
+.split .tx{display:flex;flex-direction:column;justify-content:center;padding:70px clamp(26px,6vw,90px);background:var(--br);color:#fff}
+.split .row:nth-child(2) .tx{background:var(--sand);color:var(--tx)}
+.split .tag{color:var(--o);font-weight:800;margin-bottom:6px}
+.split h2{font-family:Amiri,serif;font-size:clamp(30px,3.8vw,44px);line-height:1.35;margin-bottom:16px}
+.split .row:nth-child(2) h2{color:var(--br)}
+.split .tx p{font-weight:700;font-size:17px;opacity:.92;margin-bottom:26px}
+.split ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;margin:-8px 0 26px;font-weight:700}
+.split li::before{content:"✓";color:var(--o);margin-left:8px;font-weight:800}
+.split .bt{display:flex;gap:12px;flex-wrap:wrap}
+
+/* الأقسام */
+.cats .g{display:grid;grid-template-columns:repeat(6,1fr);gap:26px 20px;margin-top:46px}
+.cat{text-align:center}
+.cat .ph{aspect-ratio:1;border-radius:50%;overflow:hidden;background:var(--sand);border:5px solid #fff;box-shadow:0 14px 30px -18px rgba(58,36,20,.6);transition:.3s}
+.cat .ph img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.cat:hover .ph{border-color:var(--o)}
+.cat:hover img{transform:scale(1.1)}
+.cat h3{margin-top:12px;font-size:16px;color:var(--br);line-height:1.4}
+.cat h3 small{color:var(--o);font-weight:800}
+.sk{background:linear-gradient(90deg,#efe3d6 25%,#f8efe6 50%,#efe3d6 75%);background-size:200% 100%;animation:sh 1.3s infinite}
+@keyframes sh{to{background-position:-200% 0}}
+
+/* من نحن */
+.about{background:#fff;text-align:center}
+.about .mk{width:84px;margin:0 auto 10px;filter:drop-shadow(0 0 0 var(--br))}
+.about p.big{font-weight:700;font-size:clamp(17px,2vw,21px);max-width:900px;margin:18px auto 0;color:var(--tx)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:46px}
+.stats div{background:var(--cr);border-radius:20px;padding:24px 10px}
+.stats b{display:block;font-size:30px;color:var(--o);font-weight:800}
+.stats span{color:var(--mu);font-weight:700}
+
+/* اطلب */
+.apps .g{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:40px}
+.apps a{background:#fff;border-radius:20px;padding:24px;text-align:center;border:1px solid #f0e2d4;transition:.3s}
+.apps a:hover{transform:translateY(-5px);box-shadow:0 18px 34px -22px rgba(58,36,20,.55)}
+.apps .ic{width:62px;height:62px;border-radius:16px;margin:0 auto 10px;display:grid;place-items:center;font-size:28px;background:var(--sand);overflow:hidden}
+.apps .ic img{width:100%;height:100%;object-fit:cover}
+.apps h4{color:var(--br);font-size:18px}.apps p{color:var(--mu);font-size:14px}
+
+/* الفوتر */
+footer{background:var(--br2);color:#e9dccf;padding:70px 0 24px}
+footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:30px}
+footer .fl img{width:110px;margin-bottom:12px}
+footer h4{color:#fff;font-size:18px;margin-bottom:12px}
+footer a{display:block;padding:3px 0;color:#d9c8b8}footer a:hover{color:var(--o)}
+footer .soc{display:flex;gap:10px;margin-top:14px}
+footer .soc a{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.08);display:grid;place-items:center;font-weight:800;font-size:12px}
+footer .soc a:hover{background:var(--o);color:#fff}
+footer .cp{border-top:1px solid rgba(255,255,255,.08);margin-top:40px;padding-top:20px;text-align:center;font-size:14px;color:#a8937f}
+.map{border-radius:16px;overflow:hidden;height:150px;margin-top:12px;background:#3a2414}
+.map iframe{width:100%;height:100%;border:0}
+
+.wa{position:fixed;left:18px;bottom:18px;z-index:60;display:flex;align-items:center;gap:8px;background:#25d366;color:#fff;font-weight:800;padding:12px 18px;border-radius:999px;box-shadow:0 12px 26px -10px rgba(0,0,0,.45)}
+.wa svg{width:22px;height:22px}
+
+.rv{opacity:0;transform:translateY(26px);transition:.8s}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:1000px){
+  .cats .g{grid-template-columns:repeat(4,1fr)}
+  .apps .g,.stats{grid-template-columns:repeat(2,1fr)}
+  footer .cols{grid-template-columns:1fr 1fr}
+}
+@media(max-width:760px){
+  .hd{height:70px}.logo span{display:none}.logo img{width:46px;height:46px}
+  .hd .btn{padding:9px 16px;font-size:14px}
+  .svc .g,.pick .g{grid-template-columns:1fr}
+  .svc{margin-top:-50px}
+  .svc a{display:flex;align-items:center;gap:16px;text-align:right;padding:18px}
+  .svc .ic{margin:0;flex:0 0 60px;width:60px;height:60px;font-size:26px}
+  .split .row{grid-template-columns:1fr}
+  .split .row:nth-child(2) .tx{order:0}
+  .split .im{min-height:260px}
+  .cats .g{grid-template-columns:repeat(3,1fr);gap:20px 12px}
+  .cat h3{font-size:14px}
+  section{padding:70px 0}
+  footer .cols{grid-template-columns:1fr}
+  .wa span{display:none}.wa{padding:14px}
+}
+</style>
+</head>
+<body>
+
+<header id="hd">
+  <div class="wrap hd">
+    <button class="burger" id="openNav" aria-label="القائمة"><i><b></b><b></b><b></b></i>القائمة</button>
+    <a class="logo" href="#home"><span>مطعم ومطبخ تنوركو<small>للمأكولات الشعبية والبحرية</small></span><img src="icon-192.png" alt="تنوركو"></a>
+    <a class="btn btn-o" href="tel:+971500888917">📞 اتصل بنا</a>
+  </div>
+</header>
+
+<div class="drawer" id="drawer">
+  <div class="bg" data-close></div>
+  <nav>
+    <button class="x" data-close aria-label="إغلاق">×</button>
+    <img src="logo.webp" alt="تنوركو" style="background:var(--br);border-radius:18px;padding:12px">
+    <a href="#home" data-close>الرئيسية</a>
+    <a href="menu.html">منيو تنوركو</a>
+    <a href="buffets.html">البوفيهات والولائم والعزائم</a>
+    <a href="menu.html#s-10">العروض</a>
+    <a href="#cats" data-close>أقسام المنيو</a>
+    <a href="#about" data-close>من نحن</a>
+    <a href="#contact" data-close>تواصل معنا</a>
+    <a class="btn btn-o" href="menu.html">🛒 اطلب الآن</a>
+  </nav>
+</div>
+
+<!-- الهيرو -->
+<section class="hero" id="home" style="padding:0">
+  <div class="ph" id="heroPh" style="background-image:url('https://iekotptltmkjmieauhqc.supabase.co/storage/v1/object/public/menu-images/seed/offer-mix.jpg')"></div>
+  <div class="wrap in">
+    <img class="mk" src="logo.webp" alt="مطعم ومطبخ تنوركو">
+    <h1>مطعم <em>تنوركو</em></h1>
+    <p>استمتع بطعم الأكلات الشعبية الإماراتية والمأكولات البحرية، مطبوخة على أصولها في العين.</p>
+    <p>من لحم التنور والمخمود وحمسة الحوار إلى الأسماك الطازجة والمشاوي، نقدّم لكم مائدة غنية بنكهة البيت، ونجهّز البوفيهات والولائم والعزائم لكل المناسبات.</p>
+    <div class="bt">
+      <a class="btn btn-o" href="menu.html">🍽️ منيو تنوركو</a>
+      <a class="btn btn-line" href="buffets.html">🎉 البوفيهات والولائم</a>
+    </div>
+  </div>
+  <div class="scroll"><i></i></div>
+</section>
+
+<!-- الخدمات الثلاث -->
+<div class="svc">
+  <div class="wrap g">
+    <a href="menu.html" class="rv"><div class="ic">🍖</div><div><h3>منيو تنوركو</h3><p>أكلات شعبية وبحرية ومشاوي بنكهة أصيلة، توصيل واستلام.</p></div></a>
+    <a href="buffets.html" class="rv"><div class="ic">🎉</div><div><h3>البوفيهات والولائم والعزائم</h3><p>نجهّز مناسباتكم وتجمعاتكم الخاصة بالذبائح والصواني والبوفيهات.</p></div></a>
+    <a href="menu.html#s-10" class="rv"><div class="ic">🔥</div><div><h3>عروض تنوركو</h3><p>صواني عائلية تكفي 5–6 أشخاص بأسعار مميزة.</p></div></a>
+  </div>
+</div>
+
+<!-- اختر المنيو -->
+<section class="pick">
+  <div class="wrap">
+    <div class="center rv"><h2 class="h2">اختر المنيو المفضل لك</h2><div class="bar"></div></div>
+    <div class="g">
+      <a href="menu.html" class="rv"><img id="pk1" src="https://iekotptltmkjmieauhqc.supabase.co/storage/v1/object/public/menu-images/seed/lahm-tannour.jpg" alt="منيو تنوركو" loading="lazy">
+        <div class="t"><div><h3>منيو تنوركو</h3><p>الأطباق الرئيسية، الدجاج، الأسماك، المشاوي والمزيد</p></div><span class="btn btn-o">عرض المنيو</span></div></a>
+      <a href="buffets.html" class="rv"><img id="pk2" src="https://iekotptltmkjmieauhqc.supabase.co/storage/v1/object/public/menu-images/seed/offer-hawar.jpg" alt="البوفيهات والولائم" loading="lazy">
+        <div class="t"><div><h3>البوفيهات والولائم والعزائم</h3><p>ذبائح، طبخ، حرارات وبوفيهات مفتوحة</p></div><span class="btn btn-o">عرض المنيو</span></div></a>
+    </div>
+  </div>
+</section>
+
+<!-- الولائم والبوفيه -->
+<section class="split">
+  <div class="row">
+    <div class="im rv" id="sp1" style="background-image:url('https://iekotptltmkjmieauhqc.supabase.co/storage/v1/object/public/menu-images/seed/lahm-makhmood.jpg')"></div>
+    <div class="tx rv">
+      <div class="tag">مناسباتكم علينا</div>
+      <h2>ولائم خاصة وعزائم</h2>
+      <p>نقدّم خدمة متكاملة للولائم والعزائم والتجمعات الخاصة، بكرم الضيافة الإماراتية الأصيلة: ذبائح تيس وخروف نعيمي، طبخ بخار وتنور ومندي ومجبوس، وحرارات شعبية… نجهّزها ونوصلها لين مكانكم.</p>
+      <ul><li>ذبائح تيس وخروف</li><li>صواني لكل العدد</li><li>حرارات شعبية</li><li>توصيل لمكان المناسبة</li></ul>
+      <div class="bt"><a class="btn btn-o" href="https://wa.me/message/G4E6Y3D42IJNJ1" target="_blank" rel="noopener">احجز الآن</a><a class="btn btn-line" href="buffets.html">التفاصيل والأسعار</a></div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="tx rv">
+      <div class="tag">لضيوفكم</div>
+      <h2>تجربة البوفيه المفتوح</h2>
+      <p>بوفيهات تنوركو مصمّمة لتليق بضيوفكم: تشكيلة غنية من الأكلات الشعبية والبحرية والمشاوي والمقبلات والحلويات، بجودة عالية وعرض أنيق.</p>
+      <div class="bt"><a class="btn btn-o" href="https://wa.me/message/G4E6Y3D42IJNJ1" target="_blank" rel="noopener">احجز الآن</a><a class="btn btn-dk" href="buffets.html">منيو البوفيهات</a></div>
+    </div>
+    <div class="im rv" id="sp2" style="background-image:url('https://iekotptltmkjmieauhqc.supabase.co/storage/v1/object/public/menu-images/seed/offer-fish.jpg')"></div>
+  </div>
+</section>
+
+<!-- الأقسام -->
+<section class="cats" id="cats">
+  <div class="wrap">
+    <div class="center rv"><h2 class="h2">أقسام المنيو</h2><p class="lead">اختر القسم وتصفّح الأطباق واطلب مباشرة</p><div class="bar"></div></div>
+    <div class="g" id="catGrid"></div>
+  </div>
+</section>
+
+<!-- من نحن -->
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="rv">
+      <img class="mk" src="icon-192.png" alt="" style="border-radius:20px">
+      <h2 class="h2">مطعم ومطبخ تنوركو</h2><div class="bar"></div>
+      <p class="big">مطعمنا مو بس مكان للأكل، هو احتفاء بالأكلات الشعبية الإماراتية والخليجية والمأكولات البحرية. من اختيار المكوّنات الطازجة إلى الطبخ على التنور بالطريقة الأصيلة، نهتم بكل تفصيل عشان نقدّم لكم طعم البيت في كل طبق.</p>
+    </div>
+    <div class="stats rv" id="stats">
+      <div><b id="stItems">—</b><span>طبق في المنيو</span></div>
+      <div><b id="stSecs">—</b><span>قسم</span></div>
+      <div><b>🚗</b><span>توصيل واستلام</span></div>
+      <div><b>🎉</b><span>بوفيهات وولائم</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- اطلب -->
+<section class="apps" id="order">
+  <div class="wrap">
+    <div class="center rv"><h2 class="h2">اطلب من تنوركو</h2><p class="lead">بالطريقة اللي تناسبك</p><div class="bar"></div></div>
+    <div class="g">
+      <a href="menu.html" class="rv"><div class="ic">🛒</div><h4>منيو تنوركو</h4><p>اطلب مباشرة توصيل أو استلام</p></a>
+      <a href="https://wa.me/message/G4E6Y3D42IJNJ1" target="_blank" rel="noopener" class="rv"><div class="ic">💬</div><h4>واتساب</h4><p>راسلنا واطلب</p></a>
+      <a href="https://www.talabat.com/uae/tanourko-restaurant" target="_blank" rel="noopener" class="rv"><div class="ic"><img src="talabat.webp" alt="طلبات"></div><h4>طلبات</h4><p>اطلب عبر تطبيق طلبات</p></a>
+      <a href="https://url-eu.mykeeta.com/KIUtaKWz" target="_blank" rel="noopener" class="rv"><div class="ic"><img src="keeta.webp" alt="كيتا"></div><h4>كيتا</h4><p>اطلب عبر تطبيق كيتا</p></a>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="cols">
+      <div class="fl">
+        <img src="logo.webp" alt="تنوركو">
+        <p>مطعم ومطبخ تنوركو للمأكولات الشعبية والبحرية – العين، الإمارات العربية المتحدة.</p>
+        <div class="soc">
+          <a href="https://www.instagram.com/tanourko.ae" target="_blank" rel="noopener" aria-label="Instagram">IG</a>
+          <a href="https://www.tiktok.com/@tanourko" target="_blank" rel="noopener" aria-label="TikTok">TT</a>
+          <a href="https://www.snapchat.com/add/tanourko" target="_blank" rel="noopener" aria-label="Snapchat">SC</a>
+        </div>
+      </div>
+      <div><h4>روابط</h4><a href="#home">الرئيسية</a><a href="menu.html">منيو تنوركو</a><a href="buffets.html">البوفيهات والولائم والعزائم</a><a href="menu.html#s-10">العروض</a><a href="https://search.google.com/local/writereview?placeid=ChIJ79DIMwC5ij4RUu2PUr16T4I" target="_blank" rel="noopener">⭐ قيّمنا على جوجل</a></div>
+      <div><h4>تواصل معنا</h4><a href="tel:+971500888917">050 088 8917</a><a href="tel:+971500888916">050 088 8916</a><a href="tel:+97137325055">03 732 5055</a><a href="https://wa.me/message/G4E6Y3D42IJNJ1" target="_blank" rel="noopener">واتساب</a></div>
+      <div><h4>موقعنا</h4><a href="https://maps.google.com/?q=24.160075,55.825521" target="_blank" rel="noopener">📍 العين – بالقرب من بوادي مول</a>
+        <div class="map"><iframe loading="lazy" title="موقع تنوركو" src="https://maps.google.com/maps?q=24.160075,55.825521&z=15&output=embed"></iframe></div></div>
+    </div>
+    <div class="cp">© <span id="yr"></span> مطعم ومطبخ تنوركو للمأكولات الشعبية والبحرية – جميع الحقوق محفوظة</div>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/message/G4E6Y3D42IJNJ1" target="_blank" rel="noopener" aria-label="واتساب">
+  <svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.5 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>
+  <span>تواصل معنا</span>
+</a>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.79.0/dist/umd/supabase.js"></script>
+<script>
+const SB_URL="https://iekotptltmkjmieauhqc.supabase.co", SB_KEY="sb_publishable_35u5V1apSr2-DCpjp8ltmg_gIJzhXEN";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$('yr').textContent=new Date().getFullYear();
+
+// الهيدر والقائمة
+const hd=$('hd');const onS=()=>hd.classList.toggle('solid',scrollY>40);addEventListener('scroll',onS,{passive:true});onS();
+const dr=$('drawer');$('openNav').onclick=()=>dr.classList.add('on');
+dr.addEventListener('click',e=>{if(e.target.closest('[data-close]'))dr.classList.remove('on')});
+
+// ظهور تدريجي
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+const watch=()=>document.querySelectorAll('.rv:not(.in)').forEach(el=>io.observe(el));watch();
+
+$('catGrid').innerHTML=Array.from({length:12},()=>'<div class="cat"><div class="ph sk"></div></div>').join('');
+
+(async()=>{
+  try{
+    const sb=supabase.createClient(SB_URL,SB_KEY);
+    const [s,i]=await Promise.all([sb.from('menu_sections').select('*').order('sort').order('title'),
+      sb.from('menu_items').select('*').eq('active',true).order('sort')]);
+    if(s.error||i.error)throw s.error||i.error;
+    const secs=s.data, items=i.data;
+    const bySec=id=>items.filter(x=>x.section_id===id);
+    const cats=secs.map(x=>{const its=bySec(x.id);return{...x,n:its.length,img:(its.find(y=>y.image_url)||{}).image_url}}).filter(x=>x.n&&x.img);
+    $('catGrid').innerHTML=cats.map(c=>`<a class="cat rv" href="menu.html#s-${c.id}"><div class="ph"><img src="${esc(c.img)}" alt="${esc(c.title)}" loading="lazy"></div><h3>${esc(c.title.replace(/\s+/g,' '))} <small>(${c.n})</small></h3></a>`).join('');
+    $('stItems').textContent=items.length+'+';$('stSecs').textContent=secs.length;
+    // صورة الهيرو تتبدّل بين أطباق العروض
+    const off=secs.find(x=>/عروض/.test(x.title));
+    const heroImgs=(off?bySec(off.id):[]).map(x=>x.image_url).filter(Boolean);
+    if(heroImgs.length>1){let k=0;heroImgs.forEach(u=>{const im=new Image();im.src=u});
+      setInterval(()=>{k=(k+1)%heroImgs.length;$('heroPh').style.backgroundImage=`url('${heroImgs[k]}')`},6000)}
+    watch();
+  }catch(e){
+    $('catGrid').innerHTML='<p class="center" style="grid-column:1/-1;color:var(--mu)">تعذّر تحميل الأقسام الآن – <a href="menu.html" style="color:var(--o);font-weight:800">افتح المنيو</a></p>';
+  }
+})();
+</script>
+</body>
+</html>
