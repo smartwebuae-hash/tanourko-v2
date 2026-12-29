@@ -1,10 +1,10 @@
-/* تطبيق تنوركو: يخلي الموقع قابل للتثبيت ويفتح صفحة الروابط بسرعة على الجوال.
-   - صفحة الروابط وصورها: تفتح فوراً من نسخة الجوال، وتتحدّث بالخلفية (أي تعديل يبان من الفتحة اللي بعدها).
+/* تطبيق تنوركو: يخلي الموقع قابل للتثبيت ويفتح الموقع بسرعة على الجوال.
+   - الموقع وصوره: تفتح فوراً من نسخة الجوال، وتتحدّث بالخلفية (أي تعديل يبان من الفتحة اللي بعدها).
    - خطوط جوجل: تُحفظ بعد أول مرة عشان ما تنتظر النت.
    باقي الصفحات (المنيو، اللوحات…) تمر مباشرة بدون أي تخزين. */
-var CACHE = 'tanourko-app-v2';
+var CACHE = 'tanourko-app-v3';
 var FONTS = 'tanourko-fonts-v1';
-var HOME = './tanourko-links.html';
+var HOME = './site.html';
 var ASSETS = [HOME, './logo.webp', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './favicon-64.png', './hamad.png.jpg', './visit.js'];
 var STATIC = /\/(logo\.webp|icon-192\.png|icon-512\.png|apple-touch-icon\.png|favicon-64\.png|hamad\.png\.jpg|talabat\.webp|keeta\.webp|visit\.js)$/;
 
@@ -43,7 +43,7 @@ self.addEventListener('fetch', function (e) {
   }
   if (url.origin !== location.origin) return;
   if (req.mode === 'navigate') {
-    if (!/tanourko-links\.html$/.test(url.pathname)) return;
+    if (!/site\.html$/.test(url.pathname)) return;
     e.respondWith(fresh(e, req, HOME));
     return;
   }
