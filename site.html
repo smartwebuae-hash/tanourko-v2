@@ -147,6 +147,30 @@ footer .cp{border-top:1px solid rgba(255,255,255,.08);margin-top:40px;padding-to
 .map{border-radius:16px;overflow:hidden;height:150px;margin-top:12px;background:#3a2414}
 .map iframe{width:100%;height:100%;border:0}
 
+
+/* مواقع التواصل */
+.sico{display:flex;gap:8px}
+.sico a{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;background:rgba(255,255,255,.12);transition:.25s}
+.sico a svg{width:18px;height:18px}
+.sico a:hover{transform:translateY(-3px)}
+.sico .ig:hover,.sc-card.ig i{background:radial-gradient(circle at 30% 107%,#fdf497 0,#fd5949 45%,#d6249f 60%,#285aeb 90%)}
+.sico .tt:hover,.sc-card.tt i{background:#111}
+.sico .sc:hover,.sc-card.sc i{background:#fffc00;color:#111}
+.sico .wa2:hover,.sc-card.wa2 i{background:#25d366}
+.sico .go:hover,.sc-card.go i{background:#4285f4}
+.hdr-r{display:flex;align-items:center;gap:14px}
+.social{background:var(--br);color:#fff}
+.social .h2{color:#fff}.social .lead{color:#e9cdb6}
+.social .g{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:40px}
+.sc-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:22px;padding:26px 12px;text-align:center;transition:.3s;display:grid;justify-items:center;gap:6px}
+.sc-card:hover{transform:translateY(-6px);background:rgba(255,255,255,.12)}
+.sc-card i{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;color:#fff;margin-bottom:6px}
+.sc-card i svg{width:32px;height:32px}
+.sc-card b{font-size:18px}.sc-card span{color:#e9cdb6;font-size:14px}
+.drawer .sico{justify-content:center;margin-top:20px}
+@media(max-width:1000px){.social .g{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){.hdr-r .sico{display:none}.social .g{grid-template-columns:repeat(2,1fr)}.sc-card:last-child{grid-column:1/-1}}
+
 .wa{position:fixed;left:18px;bottom:18px;z-index:60;display:flex;align-items:center;gap:8px;background:#25d366;color:#fff;font-weight:800;padding:12px 18px;border-radius:999px;box-shadow:0 12px 26px -10px rgba(0,0,0,.45)}
 .wa svg{width:22px;height:22px}
 
@@ -182,7 +206,7 @@ footer .cp{border-top:1px solid rgba(255,255,255,.08);margin-top:40px;padding-to
   <div class="wrap hd">
     <button class="burger" id="openNav" aria-label="القائمة"><i><b></b><b></b><b></b></i>القائمة</button>
     <a class="logo" href="#home"><span>مطعم ومطبخ تنوركو<small>للمأكولات الشعبية والبحرية</small></span><img src="icon-192.png" alt="تنوركو"></a>
-    <a class="btn btn-o" href="tel:+971500888917">📞 اتصل بنا</a>
+    <div class="hdr-r"><div class="sico"><a class="ig" href="https://www.instagram.com/tanourko.ae" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 4.7a5.1 5.1 0 1 0 0 10.2 5.1 5.1 0 0 0 0-10.2zm0 8.4a3.3 3.3 0 1 1 0-6.6 3.3 3.3 0 0 1 0 6.6zm5.3-9.8a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/></svg></a><a class="tt" href="https://www.tiktok.com/@tanourko" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.7 5.7 0 1 0 4.9 5.7V9.1a7.3 7.3 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.2-1.6z"/></svg></a><a class="sc" href="https://www.snapchat.com/add/tanourko" target="_blank" rel="noopener" aria-label="Snapchat"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.1 2c1.9 0 3.6 1 4.5 2.7.5 1 .4 2.6.3 4l.6.1c.4-.2.9-.2 1.2.1.4.3.3.8-.1 1.1-.4.3-1.1.4-1.4.7-.1.2 0 .4.1.6.7 1.4 1.9 2.6 3.4 3 .3.1.4.4.3.7-.3.6-1.5.8-2.1.9-.2.3-.1.9-.5 1-.6.1-1.3-.2-2 0-1.2.3-1.9 1.7-4.3 1.7s-3.1-1.4-4.3-1.7c-.7-.2-1.4.1-2 0-.4-.1-.3-.7-.5-1-.6-.1-1.8-.3-2.1-.9-.1-.3 0-.6.3-.7 1.5-.4 2.7-1.6 3.4-3 .1-.2.2-.4.1-.6-.3-.3-1-.4-1.4-.7-.4-.3-.5-.8-.1-1.1.3-.3.8-.3 1.2-.1l.6-.1c-.1-1.4-.2-3 .3-4C8.5 3 10.2 2 12.1 2z"/></svg></a><a class="wa2" href="https://wa.me/message/G4E6Y3D42IJNJ1" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.5 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></a><a class="go" href="https://search.google.com/local/writereview?placeid=ChIJ79DIMwC5ij4RUu2PUr16T4I" target="_blank" rel="noopener" aria-label="Google"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a></div><a class="btn btn-o" href="tel:+971500888917">📞 اتصل بنا</a></div>
   </div>
 </header>
 
@@ -197,8 +221,10 @@ footer .cp{border-top:1px solid rgba(255,255,255,.08);margin-top:40px;padding-to
     <a href="menu.html#s-10">العروض</a>
     <a href="#cats" data-close>أقسام المنيو</a>
     <a href="#about" data-close>من نحن</a>
+    <a href="#social" data-close>تابعنا</a>
     <a href="#contact" data-close>تواصل معنا</a>
     <a class="btn btn-o" href="menu.html">🛒 اطلب الآن</a>
+    <div class="sico"><a class="ig" href="https://www.instagram.com/tanourko.ae" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 4.7a5.1 5.1 0 1 0 0 10.2 5.1 5.1 0 0 0 0-10.2zm0 8.4a3.3 3.3 0 1 1 0-6.6 3.3 3.3 0 0 1 0 6.6zm5.3-9.8a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/></svg></a><a class="tt" href="https://www.tiktok.com/@tanourko" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.7 5.7 0 1 0 4.9 5.7V9.1a7.3 7.3 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.2-1.6z"/></svg></a><a class="sc" href="https://www.snapchat.com/add/tanourko" target="_blank" rel="noopener" aria-label="Snapchat"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.1 2c1.9 0 3.6 1 4.5 2.7.5 1 .4 2.6.3 4l.6.1c.4-.2.9-.2 1.2.1.4.3.3.8-.1 1.1-.4.3-1.1.4-1.4.7-.1.2 0 .4.1.6.7 1.4 1.9 2.6 3.4 3 .3.1.4.4.3.7-.3.6-1.5.8-2.1.9-.2.3-.1.9-.5 1-.6.1-1.3-.2-2 0-1.2.3-1.9 1.7-4.3 1.7s-3.1-1.4-4.3-1.7c-.7-.2-1.4.1-2 0-.4-.1-.3-.7-.5-1-.6-.1-1.8-.3-2.1-.9-.1-.3 0-.6.3-.7 1.5-.4 2.7-1.6 3.4-3 .1-.2.2-.4.1-.6-.3-.3-1-.4-1.4-.7-.4-.3-.5-.8-.1-1.1.3-.3.8-.3 1.2-.1l.6-.1c-.1-1.4-.2-3 .3-4C8.5 3 10.2 2 12.1 2z"/></svg></a><a class="wa2" href="https://wa.me/message/G4E6Y3D42IJNJ1" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.5 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></a><a class="go" href="https://search.google.com/local/writereview?placeid=ChIJ79DIMwC5ij4RUu2PUr16T4I" target="_blank" rel="noopener" aria-label="Google"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a></div>
   </nav>
 </div>
 
@@ -301,17 +327,20 @@ footer .cp{border-top:1px solid rgba(255,255,255,.08);margin-top:40px;padding-to
   </div>
 </section>
 
+<section class="social" id="social">
+  <div class="wrap">
+    <div class="center rv"><h2 class="h2">تابعنا على مواقع التواصل</h2><p class="lead">شوف أطباقنا وعروضنا أول بأول</p><div class="bar"></div></div>
+    <div class="g"><a class="sc-card ig rv" href="https://www.instagram.com/tanourko.ae" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 4.7a5.1 5.1 0 1 0 0 10.2 5.1 5.1 0 0 0 0-10.2zm0 8.4a3.3 3.3 0 1 1 0-6.6 3.3 3.3 0 0 1 0 6.6zm5.3-9.8a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/></svg></i><b>انستقرام</b><span dir="ltr">@tanourko.ae</span></a><a class="sc-card tt rv" href="https://www.tiktok.com/@tanourko" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.7 5.7 0 1 0 4.9 5.7V9.1a7.3 7.3 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.2-1.6z"/></svg></i><b>تيك توك</b><span dir="ltr">@tanourko</span></a><a class="sc-card sc rv" href="https://www.snapchat.com/add/tanourko" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.1 2c1.9 0 3.6 1 4.5 2.7.5 1 .4 2.6.3 4l.6.1c.4-.2.9-.2 1.2.1.4.3.3.8-.1 1.1-.4.3-1.1.4-1.4.7-.1.2 0 .4.1.6.7 1.4 1.9 2.6 3.4 3 .3.1.4.4.3.7-.3.6-1.5.8-2.1.9-.2.3-.1.9-.5 1-.6.1-1.3-.2-2 0-1.2.3-1.9 1.7-4.3 1.7s-3.1-1.4-4.3-1.7c-.7-.2-1.4.1-2 0-.4-.1-.3-.7-.5-1-.6-.1-1.8-.3-2.1-.9-.1-.3 0-.6.3-.7 1.5-.4 2.7-1.6 3.4-3 .1-.2.2-.4.1-.6-.3-.3-1-.4-1.4-.7-.4-.3-.5-.8-.1-1.1.3-.3.8-.3 1.2-.1l.6-.1c-.1-1.4-.2-3 .3-4C8.5 3 10.2 2 12.1 2z"/></svg></i><b>سناب شات</b><span dir="ltr">tanourko</span></a><a class="sc-card wa2 rv" href="https://wa.me/message/G4E6Y3D42IJNJ1" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.5 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></i><b>واتساب</b><span dir="ltr">راسلنا مباشرة</span></a><a class="sc-card go rv" href="https://search.google.com/local/writereview?placeid=ChIJ79DIMwC5ij4RUu2PUr16T4I" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></i><b>جوجل</b><span dir="ltr">قيّمنا ⭐</span></a></div>
+  </div>
+</section>
+
 <footer id="contact">
   <div class="wrap">
     <div class="cols">
       <div class="fl">
         <img src="logo.webp" alt="تنوركو">
         <p>مطعم ومطبخ تنوركو للمأكولات الشعبية والبحرية – العين، الإمارات العربية المتحدة.</p>
-        <div class="soc">
-          <a href="https://www.instagram.com/tanourko.ae" target="_blank" rel="noopener" aria-label="Instagram">IG</a>
-          <a href="https://www.tiktok.com/@tanourko" target="_blank" rel="noopener" aria-label="TikTok">TT</a>
-          <a href="https://www.snapchat.com/add/tanourko" target="_blank" rel="noopener" aria-label="Snapchat">SC</a>
-        </div>
+        <div class="soc sico"><a class="ig" href="https://www.instagram.com/tanourko.ae" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 4.7a5.1 5.1 0 1 0 0 10.2 5.1 5.1 0 0 0 0-10.2zm0 8.4a3.3 3.3 0 1 1 0-6.6 3.3 3.3 0 0 1 0 6.6zm5.3-9.8a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/></svg></a><a class="tt" href="https://www.tiktok.com/@tanourko" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.7 5.7 0 1 0 4.9 5.7V9.1a7.3 7.3 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.2-1.6z"/></svg></a><a class="sc" href="https://www.snapchat.com/add/tanourko" target="_blank" rel="noopener" aria-label="Snapchat"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.1 2c1.9 0 3.6 1 4.5 2.7.5 1 .4 2.6.3 4l.6.1c.4-.2.9-.2 1.2.1.4.3.3.8-.1 1.1-.4.3-1.1.4-1.4.7-.1.2 0 .4.1.6.7 1.4 1.9 2.6 3.4 3 .3.1.4.4.3.7-.3.6-1.5.8-2.1.9-.2.3-.1.9-.5 1-.6.1-1.3-.2-2 0-1.2.3-1.9 1.7-4.3 1.7s-3.1-1.4-4.3-1.7c-.7-.2-1.4.1-2 0-.4-.1-.3-.7-.5-1-.6-.1-1.8-.3-2.1-.9-.1-.3 0-.6.3-.7 1.5-.4 2.7-1.6 3.4-3 .1-.2.2-.4.1-.6-.3-.3-1-.4-1.4-.7-.4-.3-.5-.8-.1-1.1.3-.3.8-.3 1.2-.1l.6-.1c-.1-1.4-.2-3 .3-4C8.5 3 10.2 2 12.1 2z"/></svg></a><a class="wa2" href="https://wa.me/message/G4E6Y3D42IJNJ1" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.5 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></a><a class="go" href="https://search.google.com/local/writereview?placeid=ChIJ79DIMwC5ij4RUu2PUr16T4I" target="_blank" rel="noopener" aria-label="Google"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a></div>
       </div>
       <div><h4>روابط</h4><a href="#home">الرئيسية</a><a href="menu.html">منيو تنوركو</a><a href="buffets.html">البوفيهات والولائم والعزائم</a><a href="menu.html#s-10">العروض</a><a href="https://search.google.com/local/writereview?placeid=ChIJ79DIMwC5ij4RUu2PUr16T4I" target="_blank" rel="noopener">⭐ قيّمنا على جوجل</a></div>
       <div><h4>تواصل معنا</h4><a href="tel:+971500888917">050 088 8917</a><a href="tel:+971500888916">050 088 8916</a><a href="tel:+97137325055">03 732 5055</a><a href="https://wa.me/message/G4E6Y3D42IJNJ1" target="_blank" rel="noopener">واتساب</a></div>
