@@ -430,7 +430,7 @@ function priceHtml(it,k){
   return `<span class="price">${it.p} <small>درهم</small>${it.old?` <s>${it.old}</s>`:''}</span>`+skw;
 }
 function actions(k){
-  return `<div class="acts"><a class="call" href="tel:${CALL}" aria-label="اتصال">${ICON_CALL}<span>اتصل للطلب</span></a></div>`;
+  return '';
 }
 
 const imgUrl=v=>{if(!v)return'';const p=/[\/.]/.test(v)?v:'img/'+v+'.jpg';return (window.IMGS&&IMGS[p])||p};
@@ -440,7 +440,7 @@ menuEl.innerHTML=MENU.map(sec=>{
   const body=sec.items.map(it=>{
     const k=n++; it.sel=0; it.sec=sec.t; all[k]=it;
     if(sec.list||!it.img) return `<div class="row" data-name="${esc(it.n)}"><div class="nm"><h3>${esc(it.n)}</h3>${it.d?`<p class="desc" style="margin:2px 0 0">${esc(it.d)}</p>`:''}<div class="prices">${priceHtml(it,k)}</div></div>
-      <a class="call" href="tel:${CALL}" aria-label="اتصال">${ICON_CALL}</a></div>`;
+      </div>`;
     return `<article class="card" data-name="${esc(it.n)}"><div class="ph"><img src="${esc(imgUrl(it.img))}" alt="${esc(it.n)}" loading="lazy" decoding="async" width="360" height="360"></div>
       <div class="bd"><h3>${esc(it.n)}</h3>${it.d?`<p class="desc">${esc(it.d)}</p>`:''}<div class="prices">${priceHtml(it,k)}</div>${actions(k)}</div></article>`;
   }).join('');
