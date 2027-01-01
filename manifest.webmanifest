@@ -5,7 +5,7 @@
   "lang": "ar",
   "dir": "rtl",
   "id": "./tanourko-links.html",
-  "start_url": "./site.html?source=app",
+  "start_url": "./tanourko-links.html?source=app",
   "scope": "./",
   "display": "standalone",
   "background_color": "#ff7a00",
