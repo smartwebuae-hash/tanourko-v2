@@ -196,7 +196,6 @@ body.has-cart footer{padding-bottom:110px}
   <span class="go">افتح المنيو</span>
 </a>
 
-<button class="pdfall" id="pdfAll" type="button">📄 أرسل المنيو كامل PDF — بالصور والأسعار</button>
 
 <div class="bar">
   <div class="bar-in">
@@ -568,7 +567,7 @@ function pdfDialog(file,title){
     d.remove()};
   document.body.appendChild(d);
 }
-document.getElementById('pdfAll').onclick=()=>{if(!(window.TK_MENU||[]).length)return alert('المنيو لسا يتحمّل…');menuPdf('all')};
+(document.getElementById('pdfAll')||{}).onclick=()=>{if(!(window.TK_MENU||[]).length)return alert('المنيو لسا يتحمّل…');menuPdf('all')};
 
 /* ===================== الطلب ===================== */
 const REST={lat:CONFIG.REST_LAT||24.160075,lng:CONFIG.REST_LNG||55.825521};
